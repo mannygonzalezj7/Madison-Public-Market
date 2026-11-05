@@ -1,43 +1,14 @@
-"use client";
-
 import Script from "next/script";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { GoogleAdsPageViews } from "@/components/analytics/GoogleAdsPageViews";
 
 const ADS_ID = "AW-18522015643";
 const PAGE_VIEW_CONVERSION = "AW-18522015643/VuOvCPvUgaYdEJuP_v9E";
 
-declare global {
-  interface Window {
-    dataLayer?: unknown[];
-    gtag?: (...args: unknown[]) => void;
-  }
-}
-
-function sendPageViewConversion() {
-  window.gtag?.("event", "conversion", { send_to: PAGE_VIEW_CONVERSION });
-}
-
-/** Fires the page-view conversion on client navigations. The first view is sent by the inline tag. */
-function GoogleAdsPageViews() {
-  const pathname = usePathname();
-  const isFirstView = useRef(true);
-
-  useEffect(() => {
-    if (isFirstView.current) {
-      isFirstView.current = false;
-      return;
-    }
-    sendPageViewConversion();
-  }, [pathname]);
-
-  return null;
-}
-
 /**
  * Google Ads tag shared by madisonpublicmarket.org (AW-18522015643).
- * Page-view conversion fires on each page because the action is a page view,
- * not a checkout thank-you page. This site is not AMP.
+ * Loaded on every page. The page-view conversion fires with each view because
+ * the shared action is a page view, not a checkout thank-you page.
+ * This site is not AMP, so no AMP tags are included.
  */
 export function GoogleAds() {
   return (
