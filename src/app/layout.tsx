@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Koulen, Lalezar } from "next/font/google";
+import { GoogleAds } from "@/components/analytics/GoogleAds";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import { siteMeta } from "@/content/home";
@@ -84,6 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${koulen.variable} ${lalezar.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-body">
+        <GoogleAds />
         <JsonLd data={buildOrganizationJsonLd()} />
         {children}
         <ScrollToTop />
