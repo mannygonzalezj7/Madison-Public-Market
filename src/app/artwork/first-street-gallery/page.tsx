@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { NewsletterSection } from "@/components/about/NewsletterSection";
 import { SiteFooter } from "@/components/home/SiteFooter";
@@ -6,20 +7,20 @@ import { SiteHeader } from "@/components/home/SiteHeader";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { firstStreetGallery } from "@/content/artwork";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "First Street Art Gallery | Madison Public Market",
   description: firstStreetGallery.paragraphs[0],
-};
-
-const purchaseHref =
-  "mailto:info@madisonpublicmarket.org?subject=Interest%20in%20purchasing%20artwork";
+  path: "/artwork/first-street-gallery",
+  image: "/images/artwork/gallery-hero.jpg",
+  imageAlt: "First Street Art Gallery interior",
+});
 
 export default function FirstStreetGalleryPage() {
   return (
     <>
       <SiteHeader />
       <main id="main" className="flex-1">
-        <section className="relative isolate min-h-[280px] overflow-hidden md:min-h-[340px]">
+        <section className="page-hero relative isolate overflow-hidden">
           <Image
             src="/images/artwork/gallery-hero.jpg"
             alt="First Street Art Gallery interior"
@@ -28,9 +29,9 @@ export default function FirstStreetGalleryPage() {
             sizes="100vw"
             priority
           />
-          <div className="absolute inset-0 bg-accent/65" aria-hidden="true" />
-          <div className="relative mx-auto flex min-h-[280px] max-w-[1100px] flex-col items-center justify-end px-6 py-12 text-center md:min-h-[340px] md:px-16 md:py-16">
-            <h1 className="text-style-secondary text-text-inverse">
+          <div className="page-hero-overlay-accent absolute inset-0" aria-hidden="true" />
+          <div className="relative z-10 mx-auto flex h-full w-full max-w-[1280px] flex-col items-start justify-end px-6 pb-12 text-left md:px-16 md:pb-16">
+            <h1 className="text-style-secondary leading-none text-text-inverse">
               {firstStreetGallery.title}
             </h1>
           </div>
@@ -69,6 +70,10 @@ export default function FirstStreetGalleryPage() {
             <h2 className="text-style-primary text-mpm-text">
               {firstStreetGallery.currentShow}
             </h2>
+            <p className="text-style-body mt-4 max-w-[70ch] text-mpm-text">
+              <strong className="font-bold">ArtWorking</strong>{" "}
+              {firstStreetGallery.artWorkingBlurb.replace(/^ArtWorking\s+/, "")}
+            </p>
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {firstStreetGallery.works.map((work) => (
                 <article
@@ -95,7 +100,9 @@ export default function FirstStreetGalleryPage() {
                       {work.meta}
                     </p>
                     <ButtonLink
-                      href={`${purchaseHref}&body=${encodeURIComponent(`I'm interested in purchasing "${work.title}" by ${work.artist} (${work.meta}).`)}`}
+                      href={work.purchaseUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="mt-4 w-full text-sm md:text-base"
                     >
                       Click to Purchase

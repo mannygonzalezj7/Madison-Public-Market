@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/home/SiteFooter";
@@ -6,10 +7,11 @@ import { SiteHeader } from "@/components/home/SiteHeader";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { hoursPage, hoursPageMeta } from "@/content/hours";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: hoursPageMeta.title,
   description: hoursPageMeta.description,
-};
+  path: "/hours",
+});
 
 /**
  * Matches live WP /hours/ — no hero, circular logos + hours rows, coming-soon CTA.
@@ -37,7 +39,7 @@ export default function HoursPage() {
                     <div className="relative mx-auto size-24 shrink-0 overflow-hidden rounded-full bg-surface sm:mx-0">
                       <Image
                         src={merchant.logo}
-                        alt=""
+                        alt={`${merchant.name} logo`}
                         fill
                         className="object-cover"
                         sizes="96px"

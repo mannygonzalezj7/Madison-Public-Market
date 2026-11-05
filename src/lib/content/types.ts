@@ -72,7 +72,11 @@ export type HomeContent = {
   };
   about: {
     title: string;
+    lead: string;
     body: string;
+    weDoThisByLabel: string;
+    pillars: { title: string; body: string }[];
+    closing: string;
     cta: { label: string; href: string };
     image: MediaAsset;
   };
@@ -96,6 +100,7 @@ export type HomeContent = {
   };
   footer: {
     logo: MediaAsset;
+    nonprofit: string;
     links: Array<{ label: string; href: string }>;
     social: Array<{ label: string; href: string }>;
   };

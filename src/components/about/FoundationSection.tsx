@@ -10,13 +10,9 @@ export function FoundationSection() {
         <div className="flex flex-1 flex-col gap-4">
           <h2 className="text-style-primary text-mpm-text">{foundation.title}</h2>
           <p className="text-style-body text-mpm-text">{foundation.body}</p>
-          <p className="text-style-body text-mpm-text">
-            We encourage those who are interested in getting involved to join
-            one of our workgroups and committees.{" "}
-            <strong className="font-bold">
-              Please fill out the Community Interest Form to be considered.
-            </strong>
-          </p>
+          {foundation.invite ? (
+            <p className="text-style-body text-mpm-text">{foundation.invite}</p>
+          ) : null}
         </div>
 
         <div className="flex flex-1 bg-surface">

@@ -62,7 +62,7 @@ export function MerchantCard({
               alt=""
               width={25}
               height={25}
-              aria-hidden
+              aria-hidden="true"
               className="size-[25px] shrink-0"
             />
             <Image
@@ -70,7 +70,7 @@ export function MerchantCard({
               alt=""
               width={25}
               height={25}
-              aria-hidden
+              aria-hidden="true"
               className="size-[25px] shrink-0"
             />
           </div>
@@ -106,6 +106,7 @@ export function MerchantCard({
                   fill
                   className="object-contain"
                   sizes={`${size}px`}
+                  aria-hidden="true"
                 />
               </a>
             );

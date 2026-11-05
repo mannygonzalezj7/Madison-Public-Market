@@ -13,10 +13,14 @@ export function DownloadAppView() {
         <div className="flex gap-5 md:gap-8">
           <AccentBar orientation="vertical" className="min-h-[280px] w-[10px]" />
           <div>
-            <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,6vw,4.5rem)] leading-none uppercase text-mpm-text">
+            <h1 className="text-style-primary leading-none text-mpm-text">
               {downloadApp.title}
             </h1>
-            <ol className="mt-8 space-y-3">
+            <p className="text-style-body mt-6 text-mpm-text">{downloadApp.intro}</p>
+            <p className="mt-6 font-[family-name:var(--font-body)] text-lg font-bold text-mpm-text md:text-xl">
+              {downloadApp.leadIn}
+            </p>
+            <ol className="mt-4 space-y-3">
               {downloadApp.steps.map((step, index) => (
                 <li
                   key={step}
@@ -26,9 +30,6 @@ export function DownloadAppView() {
                 </li>
               ))}
             </ol>
-            <p className="mt-4 font-[family-name:var(--font-body)] text-lg text-mpm-text md:text-xl">
-              · {downloadApp.tagline}
-            </p>
             <div className="mt-10">
               <ButtonLink
                 href={downloadApp.cta.href}

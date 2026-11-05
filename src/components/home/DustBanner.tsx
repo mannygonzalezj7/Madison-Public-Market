@@ -13,9 +13,10 @@ export function DustBanner() {
         fill
         className="object-cover"
         sizes="100vw"
+        aria-hidden="true"
       />
       <div
-        className="absolute inset-0 bg-accent/80"
+        className="page-hero-overlay-accent absolute inset-0"
         aria-hidden="true"
       />
       <div className="relative z-10 mx-auto max-w-[900px]">

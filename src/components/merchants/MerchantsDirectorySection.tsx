@@ -1,36 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  getMerchantBySlug,
   getMerchantHref,
+  merchantDirectoryOrder,
+  merchants,
   type Merchant,
 } from "@/content/merchants";
 
 /** Order and grouping match https://madisonpublicmarket.org/our-merchants/ */
-const foodMerchantSlugs = [
-  "the-chowpati",
-  "cervato-wine-bar",
-  "caracas-empanadas-y-mas",
-  "cinn-city-smash",
-  "melly-mells",
-  "chocolate-shoppe-ice-cream",
-] as const;
-
-const retailMerchantSlugs = [
-  "unique-hair-accessories-more",
-  "ancestral-tribe-custom-apparel",
-  "love-u-madison",
-  "isthmus-yarns",
-  "qbs-magnetic-creations",
-  "the-greenery",
-  "caed-confections",
-  "fortune-favors",
-  "artworking",
-] as const;
+const foodMerchantSlugs = merchantDirectoryOrder.slice(0, 6);
+const retailMerchantSlugs = merchantDirectoryOrder.slice(6);
 
 function merchantsFromSlugs(slugs: readonly string[]): Merchant[] {
   return slugs
-    .map((slug) => getMerchantBySlug(slug))
+    .map((slug) => merchants.find((merchant) => merchant.slug === slug))
     .filter((merchant): merchant is Merchant => Boolean(merchant));
 }
 
@@ -73,7 +56,7 @@ function MerchantGroup({
 
 function OrgMerchantRow({ merchant }: { merchant: Merchant }) {
   const href = getMerchantHref(merchant.slug);
-  const hours = merchant.hours ?? [];
+  const hours = merchant.directoryHours ?? [];
 
   return (
     <article className="grid items-center gap-8 sm:grid-cols-[minmax(140px,220px)_1fr] sm:gap-10 md:gap-14">

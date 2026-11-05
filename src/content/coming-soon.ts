@@ -3,25 +3,22 @@
  */
 
 export const comingSoonPageMeta = {
-  title: "Coming Soon | Madison Public Market",
+  title: "Coming Soon Merchants | Madison Public Market",
   description:
-    "More merchants are coming soon to the Madison Public Market Main Hall.",
+    "See who’s coming next to Madison Public Market Main Hall — upcoming permanent merchants joining Madison, WI’s year-round indoor market.",
 } as const;
 
 export const comingSoon = {
   title: "More Merchants Coming Soon to Main Hall",
   merchants: [
-    { name: "Melly Mell's Soul Food", season: "Fall 2026" },
-    { name: "Little Tibet Kitchenette", season: "Fall 2026" },
-    { name: "Cervato Pizza", season: "Fall 2026" },
+    { name: "Little Tibet Kitchenette", season: "November 2026" },
     { name: "Crepuw", season: "Winter 2026/27" },
-    { name: "Eloura Cafe", season: "Winter 2026/27" },
     { name: "Market Bar", season: "Winter 2026/27" },
     { name: "Can D", season: "Winter 2026/27" },
   ],
   image: {
-    src: "/images/merchants/cards/eloura.jpg",
-    alt: "Eloura Cafe beverage and lifestyle photo",
+    src: "/images/merchants/cards/coming-soon-little-tibet.jpg",
+    alt: "Little Tibet Kitchenette food and branding",
   },
   directoryCta: {
     label: "Merchant Directory",

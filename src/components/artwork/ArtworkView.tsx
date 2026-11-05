@@ -15,8 +15,8 @@ import {
 export function ArtworkView() {
   return (
     <>
-      <section className="bg-accent px-6 py-16 md:px-16 md:py-20">
-        <div className="mx-auto max-w-[1100px] text-text-inverse">
+      <section className="page-hero flex bg-accent px-6 md:px-16">
+        <div className="mx-auto flex h-full w-full max-w-[1100px] flex-col justify-end py-12 text-text-inverse md:py-16">
           <h1 className="text-style-secondary leading-none">
             {artworkHero.title}
           </h1>

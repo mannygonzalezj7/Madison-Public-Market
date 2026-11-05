@@ -1,11 +1,11 @@
 /**
- * Merchant hours — https://madisonpublicmarket.org/hours/
+ * Merchant hours — Workers-only page; sync with merchant detail hours.
  */
 
 export const hoursPageMeta = {
-  title: "Hours | Madison Public Market",
+  title: "Merchant Hours | Madison Public Market",
   description:
-    "Individual merchant hours at Madison Public Market — food and retail shops.",
+    "Current hours for Madison Public Market food and retail merchants at 202 N. First St — plan your visit to local shops and eateries.",
 } as const;
 
 export const hoursPage = {
@@ -16,52 +16,61 @@ export const hoursPage = {
       merchants: [
         {
           name: "The Chowpati",
-          logo: "/images/merchants/cards/chowpati.png",
+          logo: "/images/merchants/the-chowpati/Chowpati-1.jpg",
           href: "/merchants/the-chowpati",
           hours: [
-            "Wednesday – Friday: 5:00pm – 9:00pm",
-            "Saturday: 10:00am – 3:00pm and 5:00pm – 8:00pm",
-            "Sunday: 11:00am – 7:00pm",
+            "Wednesday - Friday: 11:00am - 7:00pm",
+            "Saturday: 10:00am - 8:00pm",
+            "Sunday: 10:00am - 7:00pm",
           ],
         },
         {
-          name: "Cervato Wine and Tapas",
-          logo: "/images/merchants/cards/cervato.webp",
+          name: "Cervato Wine Bar",
+          logo: "/images/merchants/cervato-wine-bar/Logo-1.png",
           href: "/merchants/cervato-wine-bar",
           hours: [
-            "Wednesday – Friday: 5:00pm – 9:00pm",
-            "Saturday: 11:00am – 8:00pm",
-            "Sunday: 12:00pm – 6:00pm",
+            "Wednesday - Friday: 11:00am - 8:00pm",
+            "Saturday: 10:00am - 8:00pm",
+            "Sunday: 10:00am - 7:00pm",
           ],
         },
         {
           name: "Caracas Empanadas Y Más",
-          logo: "/images/merchants/cards/caracas.webp",
+          logo: "/images/merchants/caracas-empanadas-y-mas/thumbnail.webp",
           href: "/merchants/caracas-empanadas-y-mas",
           hours: [
-            "Wednesday – Friday: 5:00pm – 9:00pm",
-            "Saturday: 10:00am – 8:00pm",
-            "Sunday: 10:00am – 7:00pm",
+            "Wednesday - Friday: 11:00am - 8:00pm",
+            "Saturday: 10:00am - 8:00pm",
+            "Sunday: 10:00am - 7:00pm",
           ],
         },
         {
           name: "Cinn City Smash",
-          logo: "/images/merchants/cards/cinn-city.webp",
+          logo: "/images/merchants/cinn-city-smash/logo1.webp",
           href: "/merchants/cinn-city-smash",
           hours: [
-            "Wednesday – Friday: 5:00pm – 9:00pm",
-            "Saturday: 12:00pm – 8:00pm",
-            "Sunday: 11:00am – 7:00pm",
+            "Wednesday - Friday: 11:00am - 8:00pm",
+            "Saturday: 10:00am - 8:00pm",
+            "Sunday: 10:00am - 7:00pm",
           ],
         },
         {
           name: "Melly Mell's",
-          logo: "/images/merchants/cards/melly-mells.jpg",
+          logo: "/images/merchants/melly-mells/mellylogo.jpg",
           href: "/merchants/melly-mells",
           hours: [
-            "Wednesday – Friday: 5:00pm – 9:00pm",
-            "Saturday: 12:30pm – 8:00pm",
-            "Sunday: 11:30am – 6:00pm",
+            "Wednesday - Friday: 11:00am - 8:00pm",
+            "Saturday: 10:00am - 8:00pm",
+            "Sunday: 10:00am - 7:00pm",
+          ],
+        },
+        {
+          name: "Chocolate Shoppe Ice Cream",
+          logo: "/images/merchants/chocolate-shoppe-ice-cream/Logo-transparent-2.webp",
+          href: "/merchants/chocolate-shoppe-ice-cream",
+          hours: [
+            "Wednesday - Saturday: 11:00am - 8:00pm",
+            "Sunday: 11:00am - 7:00pm",
           ],
         },
       ],
@@ -71,82 +80,90 @@ export const hoursPage = {
       merchants: [
         {
           name: "Unique Hair Accessories and More",
-          logo: "/images/merchants/cards/unique-hair.webp",
+          logo: "/images/merchants/unique-hair-accessories-more/logo.webp",
           href: "/merchants/unique-hair-accessories-more",
           hours: [
-            "Wednesday – Friday: 5:00pm – 9:00pm",
-            "Saturday: 10:00am – 8:00pm",
-            "Sunday: 10:00am – 6:00pm",
+            "Wednesday - Friday: 11:00am - 8:00pm",
+            "Saturday: 10:00am - 8:00pm",
+            "Sunday: 10:00am - 7:00pm",
           ],
         },
         {
-          name: "Ancestral Tribe",
-          logo: "/images/merchants/cards/ancestral-tribe.png",
+          name: "Ancestral Tribe Custom Apparel",
+          logo: "/images/merchants/ancestral-tribe-custom-apparel/Logo-Ancestral-Tribe-Custom-Apparel.png",
           href: "/merchants/ancestral-tribe-custom-apparel",
           hours: [
-            "Wednesday – Friday: 5:00pm – 9:00pm",
-            "Saturday: 10:00am – 8:00pm",
-            "Sunday: 10:00am – 6:00pm",
+            "Wednesday - Friday: 11:00am - 8:00pm",
+            "Saturday: 10:00am - 8:00pm",
+            "Sunday: 10:00am - 7:00pm",
+          ],
+        },
+        {
+          name: "Love U Madison",
+          logo: "/images/merchants/love-u-madison/LOGO-love-u-madison.webp",
+          href: "/merchants/love-u-madison",
+          hours: [
+            "Wednesday - Friday: 11:00am - 8:00pm",
+            "Saturday: 10:00am - 8:00pm",
+            "Sunday: 10:00am - 7:00pm",
           ],
         },
         {
           name: "Isthmus Yarns",
-          logo: "/images/merchants/cards/isthmus-yarns.webp",
+          logo: "/images/merchants/isthmus-yarns/isthmus-yarns-small-square-e1785084184133.webp",
           href: "/merchants/isthmus-yarns",
           hours: [
-            "Wednesday – Friday: 5:00pm – 9:00pm",
-            "Saturday: 10:00am – 8:00pm",
-            "Sunday: 10:00am – 6:00pm",
+            "Wednesday - Friday: 11:00am - 8:00pm",
+            "Saturday: 10:00am - 8:00pm",
+            "Sunday: 10:00am - 7:00pm",
           ],
         },
         {
           name: "QB's Magnetic Creations",
-          logo: "/images/merchants/cards/qbs.webp",
+          logo: "/images/merchants/qbs-magnetic-creations/logo-new-black.jpg",
           href: "/merchants/qbs-magnetic-creations",
           hours: [
-            "Wednesday – Friday: 5:00pm – 8:00pm",
-            "Saturday: 10:00am – 8:00pm",
-            "Sunday: 10:00am – 5:00pm",
+            "Wednesday - Friday: 5:00pm - 8:00pm",
+            "Saturday: 10:00am - 8:00pm",
+            "Sunday: 10:00am - 7:00pm",
           ],
         },
         {
           name: "The Greenery",
-          logo: "/images/merchants/cards/greenery.webp",
+          logo: "/images/merchants/the-greenery/TheGreeneryWI.webp",
           href: "/merchants/the-greenery",
           hours: [
-            "Wednesday – Friday: 5:00pm – 8:00pm",
-            "Saturday: 10:00am – 8:00pm",
-            "Sunday: 10:00am – 5:00pm",
+            "Wednesday - Friday: 5:00pm - 8:00pm",
+            "Saturday: 10:00am - 8:00pm",
+            "Sunday: 10:00am - 5:00pm",
           ],
         },
         {
           name: "Caed Confections",
-          logo: "/images/merchants/cards/caed.webp",
+          logo: "/images/merchants/caed-confections/caed-text-leaves-1.png",
           href: "/merchants/caed-confections",
           hours: [
-            "Wednesday – Friday: 5:00pm – 8:00pm",
-            "Saturday: 9:00am – 8:00pm",
-            "Sunday: 11:00am – 5:00pm",
+            "Wednesday - Friday: 11:00am - 8:00pm",
+            "Saturday: 10:00am - 8:00pm",
+            "Sunday: 10:00am - 7:00pm",
           ],
         },
         {
           name: "Fortune Favors",
-          logo: "/images/merchants/cards/fortune-favors.png",
+          logo: "/images/merchants/fortune-favors/Fortune-Favors-500-x-415-px.png",
           href: "/merchants/fortune-favors",
           hours: [
-            "Wednesday – Friday: 11:00am – 8:00pm",
-            "Saturday: 10:00am – 6:00pm",
-            "Sunday: 10:00am – 4:00pm",
+            "Wednesday - Friday: 11:00am - 8:00pm",
+            "Saturday: 10:00am - 6:00pm",
+            "Sunday: 10:00am - 4:00pm",
           ],
         },
         {
           name: "ArtWorking",
-          logo: "/images/merchants/cards/artworking.webp",
+          logo: "/images/merchants/artworking/artworking-logo.webp",
           href: "/merchants/artworking",
           hours: [
-            "Wednesday – Friday: 5:00pm – 9:00pm",
-            "Saturday: 10:00am – 8:00pm",
-            "Sunday: 10:00am – 7:00pm",
+            "You can find art created by these artists in the ArtWorking vending machine in the First Street Art Gallery whenever the Madison Public Market is open.",
           ],
         },
       ],

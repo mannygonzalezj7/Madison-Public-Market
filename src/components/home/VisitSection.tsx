@@ -30,7 +30,7 @@ function LocationCard() {
       <div className="flex items-start gap-3">
         <VisitIcon src="/icons/icon-pin.svg" />
         <div>
-          <p className="text-style-accent font-black">{visit.location.label}</p>
+          <p className="text-style-body !font-bold">{visit.location.label}</p>
           <p className="text-style-body mt-1 whitespace-pre-line">
             {visit.location.address}
           </p>
@@ -46,11 +46,11 @@ function HoursCard() {
       <div className="flex items-start gap-3">
         <VisitIcon src="/icons/icon-clock.svg" />
         <div className="w-full">
-          <p className="text-style-accent font-black uppercase">
+          <p className="text-style-body !font-bold uppercase">
             {visit.hours.label}
           </p>
           {visit.hours.closedNote ? (
-            <p className="mt-2 font-[family-name:var(--font-display)] text-base uppercase leading-tight text-mpm-text md:text-lg">
+            <p className="mt-2 font-[family-name:var(--font-display)] text-base !font-bold uppercase leading-tight text-mpm-text md:text-lg">
               {visit.hours.closedNote}
             </p>
           ) : null}
@@ -58,7 +58,7 @@ function HoursCard() {
             {visit.hours.rows.map((row) => (
               <li key={row.day}>
                 <div className="grid grid-cols-[4.5rem_1fr] gap-2">
-                  <span className="font-medium">{row.day}:</span>
+                  <span className="!font-bold">{row.day}:</span>
                   <span>{row.time}</span>
                 </div>
                 {row.note ? (
@@ -69,12 +69,6 @@ function HoursCard() {
               </li>
             ))}
           </ul>
-          <a
-            href="/hours"
-            className="mt-4 inline-block font-[family-name:var(--font-body)] text-sm font-medium text-primary underline-offset-4 hover:underline"
-          >
-            Individual merchant hours →
-          </a>
         </div>
       </div>
     </div>
@@ -87,13 +81,13 @@ function GettingThereCard() {
       <div className="flex items-start gap-3">
         <VisitIcon src="/icons/icon-car.svg" />
         <div>
-          <p className="text-style-accent font-black">
+          <p className="text-style-body !font-bold">
             {visit.gettingThere.title}
           </p>
           <div className="mt-3 space-y-3">
             {visit.gettingThere.modes.map((mode) => (
               <div key={mode.label}>
-                <p className="text-style-accent font-bold">{mode.label}</p>
+                <p className="text-style-body !font-bold">{mode.label}</p>
                 <ul className="text-style-body mt-1 space-y-0.5">
                   {mode.details.map((detail) => (
                     <li key={detail}>{detail}</li>
@@ -103,7 +97,7 @@ function GettingThereCard() {
             ))}
           </div>
           {visit.gettingThere.petsNote ? (
-            <p className="text-style-body mt-4 font-bold uppercase">
+            <p className="text-style-body mt-4 !font-bold uppercase">
               {visit.gettingThere.petsNote}
             </p>
           ) : null}

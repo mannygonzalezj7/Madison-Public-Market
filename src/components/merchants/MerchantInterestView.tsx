@@ -7,7 +7,7 @@ export function MerchantInterestView() {
     <>
       <section className="bg-accent px-6 py-16 md:px-16 md:py-24">
         <div className="mx-auto max-w-[800px] text-center text-text-inverse">
-          <h1 className="font-[family-name:var(--font-display)] text-[clamp(2rem,6vw,4rem)] leading-none uppercase">
+          <h1 className="text-style-secondary leading-none uppercase">
             {merchantInterest.title}
           </h1>
           <p className="mt-4 font-[family-name:var(--font-body)] text-lg md:text-xl">

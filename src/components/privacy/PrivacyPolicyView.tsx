@@ -5,7 +5,7 @@ export function PrivacyPolicyView() {
   return (
     <section className="bg-secondary px-6 py-16 md:px-16 md:py-24">
       <article className="mx-auto max-w-[800px]">
-        <h1 className="font-[family-name:var(--font-display)] text-[clamp(2rem,5vw,3.5rem)] leading-none uppercase text-mpm-text">
+        <h1 className="text-style-primary leading-none text-mpm-text">
           {privacy.title}
         </h1>
         <div className="mt-4">

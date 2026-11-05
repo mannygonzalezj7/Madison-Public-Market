@@ -14,7 +14,7 @@ export function ComingSoonView() {
         <div className="flex gap-5 md:gap-8">
           <AccentBar orientation="vertical" className="min-h-[280px] self-stretch" />
           <div>
-            <h1 className="font-[family-name:var(--font-display)] text-[clamp(1.75rem,4vw,3rem)] leading-none uppercase text-mpm-text">
+            <h1 className="text-style-primary leading-none text-mpm-text">
               {comingSoon.title}
             </h1>
             <ul className="mt-8 space-y-3">

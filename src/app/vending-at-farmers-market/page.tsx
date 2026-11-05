@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { SiteFooter } from "@/components/home/SiteFooter";
 import { SiteHeader } from "@/components/home/SiteHeader";
@@ -8,10 +9,11 @@ import {
   vendingFarmersMarketPageMeta,
 } from "@/content/vending-farmers-market";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: vendingFarmersMarketPageMeta.title,
   description: vendingFarmersMarketPageMeta.description,
-};
+  path: "/vending-at-farmers-market",
+});
 
 /**
  * Desktop layout: photo hero → photo left + copy right → two sage CTA bands.
@@ -21,7 +23,7 @@ export default function VendingFarmersMarketPage() {
     <>
       <SiteHeader />
       <main id="main" className="flex-1">
-        <section className="relative isolate min-h-[280px] overflow-hidden md:min-h-[360px]">
+        <section className="page-hero relative isolate overflow-hidden">
           <Image
             src={vendingFarmersMarket.image.src}
             alt={vendingFarmersMarket.image.alt}
@@ -30,9 +32,9 @@ export default function VendingFarmersMarketPage() {
             sizes="100vw"
             priority
           />
-          <div className="absolute inset-0 bg-primary/70" aria-hidden="true" />
-          <div className="relative mx-auto flex min-h-[280px] max-w-[1100px] flex-col justify-end gap-3 px-6 py-12 md:min-h-[360px] md:px-16 md:py-16">
-            <h1 className="font-[family-name:var(--font-display)] text-[clamp(2rem,6vw,4.5rem)] leading-none text-text-inverse uppercase">
+          <div className="page-hero-overlay-brand absolute inset-0" aria-hidden="true" />
+          <div className="relative mx-auto flex h-full max-w-[1100px] flex-col justify-end gap-3 px-6 py-12 md:px-16 md:py-16">
+            <h1 className="text-style-secondary leading-none text-text-inverse">
               {vendingFarmersMarket.title}
             </h1>
             <p className="text-style-body max-w-2xl text-text-inverse">

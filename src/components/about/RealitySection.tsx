@@ -46,6 +46,7 @@ export function RealitySection() {
                   width={72}
                   height={70}
                   className="object-contain"
+                  aria-hidden="true"
                 />
               </div>
               <h3 className="font-[family-name:var(--font-display)] text-center text-[clamp(1.75rem,3vw,2.6rem)] uppercase leading-tight">

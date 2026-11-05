@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import { AboutHero } from "@/components/about/AboutHero";
 import { ArtworkCta } from "@/components/about/ArtworkCta";
 import { EquitySection } from "@/components/about/EquitySection";
@@ -10,10 +11,13 @@ import { SiteFooter } from "@/components/home/SiteFooter";
 import { SiteHeader } from "@/components/home/SiteHeader";
 import { aboutPageMeta } from "@/content/about";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: aboutPageMeta.title,
   description: aboutPageMeta.description,
-};
+  path: "/about",
+  image: "/images/about/hero.jpg",
+  imageAlt: "Shoppers browsing a busy market aisle",
+});
 
 /**
  * Live WP /about/ desktop order:
@@ -22,12 +26,6 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-secondary focus:px-4 focus:py-2"
-      >
-        Skip to content
-      </a>
       <SiteHeader />
       <main id="main" className="flex-1">
         <AboutHero />

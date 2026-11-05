@@ -8,7 +8,7 @@ import { jobListings, jobsHero } from "@/content/jobs";
 export function JobsView() {
   return (
     <>
-      <section className="relative isolate min-h-[260px] overflow-hidden md:min-h-[320px]">
+      <section className="page-hero relative isolate overflow-hidden">
         <Image
           src={jobsHero.image.src}
           alt={jobsHero.image.alt}
@@ -17,12 +17,12 @@ export function JobsView() {
           sizes="100vw"
           priority
         />
-        <div className="absolute inset-0 bg-primary/70" aria-hidden="true" />
-        <div className="relative mx-auto flex min-h-[260px] max-w-[1100px] flex-col justify-end px-6 py-12 md:min-h-[320px] md:px-16 md:py-16">
-          <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,7vw,5rem)] leading-none text-text-inverse uppercase">
+        <div className="page-hero-overlay-brand absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto flex h-full max-w-[1100px] flex-col justify-end px-6 py-12 md:px-16 md:py-16">
+          <h1 className="text-style-secondary leading-none text-text-inverse">
             {jobsHero.title}
           </h1>
-          <p className="mt-3 max-w-xl font-[family-name:var(--font-body)] text-lg text-text-inverse md:text-xl">
+          <p className="text-style-body mt-3 max-w-xl text-text-inverse">
             {jobsHero.subtitle}
           </p>
         </div>
@@ -40,7 +40,7 @@ export function JobsView() {
                   <div className="relative mx-auto size-20 shrink-0 overflow-hidden rounded-full bg-secondary sm:mx-0">
                     <Image
                       src={job.logo}
-                      alt=""
+                      alt={`${job.employer} logo`}
                       fill
                       className="object-contain p-1"
                       sizes="80px"
@@ -55,13 +55,41 @@ export function JobsView() {
                     {job.employer}
                   </p>
                   <p className="text-style-body mt-4 text-mpm-text">{job.body}</p>
-                  <ul className="text-style-body mt-3 list-disc space-y-1 pl-5 text-mpm-text">
-                    {job.details.map((detail) => (
-                      <li key={detail}>{detail}</li>
-                    ))}
-                  </ul>
+                  {job.details?.length ? (
+                    <ul className="text-style-body mt-3 list-disc space-y-1 pl-5 text-mpm-text">
+                      {job.details.map((detail) => (
+                        <li key={detail}>{detail}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {job.sections?.map((section) => (
+                    <div key={section.title || section.items[0]} className="mt-4">
+                      {section.title ? (
+                        <p className="font-[family-name:var(--font-body)] font-bold text-mpm-text">
+                          {section.title}
+                        </p>
+                      ) : null}
+                      <ul className="text-style-body mt-2 list-disc space-y-1 pl-5 text-mpm-text">
+                        {section.items.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                  {job.closing ? (
+                    <p className="text-style-body mt-4 font-bold text-mpm-text">
+                      {job.closing}
+                    </p>
+                  ) : null}
                   <div className="mt-6">
-                    <ButtonLink href={job.cta.href}>{job.cta.label}</ButtonLink>
+                    <ButtonLink
+                      href={job.cta.href}
+                      {...(job.cta.href.startsWith("http")
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
+                    >
+                      {job.cta.label}
+                    </ButtonLink>
                   </div>
                 </div>
               </div>

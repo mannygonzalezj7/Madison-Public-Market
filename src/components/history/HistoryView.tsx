@@ -20,8 +20,8 @@ const accentBg = {
 export function HistoryView() {
   return (
     <>
-      <section className="bg-primary px-6 py-12 md:px-16 md:py-16">
-        <div className="mx-auto flex max-w-[1280px] flex-col gap-10 lg:flex-row lg:items-center lg:gap-14">
+      <section className="page-hero bg-primary px-6 md:px-16">
+        <div className="mx-auto flex h-full max-w-[1280px] flex-col justify-center gap-8 py-8 lg:flex-row lg:items-center lg:gap-14">
           <div className="flex-1 text-text-inverse">
             <Link
               href="/about"
@@ -30,7 +30,7 @@ export function HistoryView() {
             >
               ←
             </Link>
-            <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,6vw,5rem)] leading-none uppercase">
+            <h1 className="text-style-secondary leading-none uppercase">
               {historyHero.title}
             </h1>
             <p className="mt-4 max-w-xl font-[family-name:var(--font-body)] text-lg md:text-xl">

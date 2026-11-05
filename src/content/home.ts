@@ -7,9 +7,9 @@ import type { HomeContent } from "@/lib/content/types";
 
 export const homeContent: HomeContent = {
   siteMeta: {
-    title: "Madison Public Market | Local Food & Artisan Merchants",
+    title: "Madison Public Market | Local Food & Artisan Merchants in Madison, WI",
     description:
-      "Madison Public Market is a year-round indoor market at 202 N. First St. featuring Wisconsin produce, local food, and handcrafted goods from small businesses.",
+      "Visit Madison Public Market at 202 N. First St — a year-round indoor market with Wisconsin produce, local food, handcrafted goods, events, and the Wednesday Farmers’ Market.",
     url: "https://madisonpublicmarket.org",
   },
   nav: {
@@ -24,7 +24,7 @@ export const homeContent: HomeContent = {
         children: [
           { label: "About us", href: "/about" },
           { label: "Our Leadership", href: "/our-leadership" },
-          { label: "Download App", href: "/download" },
+          { label: "MPM Passport", href: "/download" },
         ],
       },
       {
@@ -48,7 +48,17 @@ export const homeContent: HomeContent = {
           { label: "Winter Art Market", href: "/artwork/winter-art-market" },
         ],
       },
-      { label: "Events", href: "/events" },
+      {
+        label: "Events",
+        href: "/events",
+        children: [
+          { label: "Market Events", href: "/events" },
+          {
+            label: "Madison Public Farmers' Market",
+            href: "/farmers-market",
+          },
+        ],
+      },
       { label: "Jobs", href: "/jobs" },
     ],
     donate: {
@@ -71,16 +81,16 @@ export const homeContent: HomeContent = {
       address: "202 N First St\nMadison, WI 53704",
     },
     hours: {
-      label: "FALL HOURS (Starting Oct 14)",
+      label: "FALL HOURS (Starting Nov 4)",
       closedNote: "CLOSED ON MONDAYS AND TUESDAYS",
       rows: [
         {
           day: "Wed",
-          time: "5:00pm - 9:00pm",
+          time: "11:00am - 8:00pm",
           note: "Farmers' Market 4:00pm-7:00pm",
         },
-        { day: "Thurs", time: "5:00pm - 9:00pm" },
-        { day: "Fri", time: "5:00pm - 9:00pm" },
+        { day: "Thurs", time: "11:00am - 8:00pm" },
+        { day: "Fri", time: "11:00am - 8:00pm" },
         { day: "Sat", time: "10:00am - 8:00pm" },
         { day: "Sun", time: "10:00am - 7:00pm" },
       ],
@@ -125,7 +135,25 @@ export const homeContent: HomeContent = {
   },
   about: {
     title: "About US",
-    body: "Located at the corner of First and East Johnson Streets, the Madison Public Market is a vibrant, year-round community hub celebrating regional food, art, and culture. A partnership between the City of Madison and the Madison Public Market Foundation, this project transforms a former municipal building into an inclusive marketplace anchored by 28 permanent merchants. Beyond these full-time shops, the market empowers startup entrepreneurs and minority-owned businesses by offering flexible temporary vending spaces and rotating pop-up markets. Visitors can explore a bustling Main Hall filled with diverse prepared foods and handcrafted retail, alongside a dedicated event space for community gatherings.",
+    lead: "Madison Public Market is a nonprofit working to build an inclusive local food economy where every entrepreneur has a path to success.",
+    body: "Operated by the Madison Public Market Foundation in partnership with the City of Madison, the Market turns a former municipal building at First and East Johnson Streets into a year-round community hub. Our mission is to open doors for startup entrepreneurs, minority-owned businesses, and neighborhood food makers who have been shut out of traditional commercial space, and to make fresh, regionally grown, culturally diverse food accessible to our whole community.",
+    weDoThisByLabel: "We do this by:",
+    pillars: [
+      {
+        title: "Lowering barriers to entry.",
+        body: "Flexible temporary vending spaces and rotating pop-up markets let new entrepreneurs test ideas and build a customer base before committing to a lease.",
+      },
+      {
+        title: "Supporting small businesses.",
+        body: "Our 28 permanent merchants, from prepared foods to handcrafted goods, are local businesses that benefit from shared infrastructure and nonprofit support.",
+      },
+      {
+        title: "Bringing people together.",
+        body: "Our dedicated event space hosts community gatherings, and the Main Hall is a place for neighbors of every background to share food, art, and culture.",
+      },
+    ],
+    closing:
+      "Every purchase, visit, and donation supports local entrepreneurs and strengthens food equity in Madison.",
     cta: {
       label: "Learn About the Market",
       href: "/about",
@@ -149,7 +177,7 @@ export const homeContent: HomeContent = {
       },
       {
         src: "/images/home/merchant-prep.webp",
-        alt: "Overhead view of hands preparing food at a market stall",
+        alt: "Overhead view of hands preparing empanadas on a table",
       },
       {
         src: "/images/home/merchant-burger.webp",
@@ -197,6 +225,8 @@ export const homeContent: HomeContent = {
       src: "/images/logo-brown.png",
       alt: "Madison Public Market brown logo",
     },
+    nonprofit:
+      "Madison Public Market Foundation, Inc. is a registered 501(c)(3) nonprofit organization. EIN: 82-2666213",
     links: [
       { label: "Give", href: "/donate" },
       {

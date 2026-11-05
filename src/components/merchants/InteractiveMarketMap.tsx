@@ -72,7 +72,7 @@ export function InteractiveMarketMap() {
                 fill={fill}
                 stroke={stroke}
                 strokeWidth={isSelected ? 2 : stall.kiosk ? 1 : 0}
-                className="cursor-pointer transition-[fill,stroke] duration-150 hover:fill-[rgba(194,79,46,0.4)] focus:outline-none"
+                className="cursor-pointer transition-[fill,stroke] duration-150 hover:fill-[rgba(194,79,46,0.4)] focus:outline-none focus-visible:stroke-primary focus-visible:stroke-[3]"
                 role="button"
                 tabIndex={0}
                 aria-label={label}

@@ -6,7 +6,7 @@
 export const merchantFaqPageMeta = {
   title: "Merchant FAQs | Madison Public Market",
   description:
-    "Frequently asked questions for prospective merchants at Madison Public Market.",
+    "Answers for prospective merchants and vendors at Madison Public Market — space assignment, marketing support, kiosks, mentorship, and how to apply in Madison, WI.",
 } as const;
 
 export type FaqItem = {

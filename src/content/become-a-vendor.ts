@@ -6,7 +6,7 @@
 export const becomeVendorPageMeta = {
   title: "Become a Vendor | Madison Public Market",
   description:
-    "Permanent and temporary vending at Madison Public Market — suites, Farmers’ Market booths, weekly kiosks, and more. Submit your interest today.",
+    "Sell at Madison Public Market — Main Hall suites, Wednesday Farmers’ Market booths, weekly kiosks, and product shelves. Submit your vendor interest for Madison, WI.",
 } as const;
 
 export const becomeVendorHero = {
@@ -67,7 +67,12 @@ export const becomeVendorBands = [
     cta: { label: "Learn More", href: "/vending-at-farmers-market" },
   },
   {
-    title: "Apply for Nov 14 Winter Art Market by Oct 27",
-    cta: { label: "Learn More", href: "/artwork/winter-art-market" },
+    title:
+      "Apply to be a vendor at the small business saturday market\nSaturday Nov 28",
+    cta: {
+      label: "Apply today",
+      href: "https://airtable.com/appmhsRHXEF5SCjF5/pagaN52A1rkuf6tuW/form",
+      external: true,
+    },
   },
 ] as const;

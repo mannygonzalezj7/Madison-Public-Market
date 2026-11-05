@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { MerchantAdjacentNav } from "@/components/merchants/MerchantAdjacentNav";
 import { MerchantDetailView } from "@/components/merchants/MerchantDetailView";
 import { SiteFooter } from "@/components/home/SiteFooter";
 import { SiteHeader } from "@/components/home/SiteHeader";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { getMerchantBySlug, merchants } from "@/content/merchants";
+import {
+  buildBreadcrumbJsonLd,
+  buildMerchantJsonLd,
+  createPageMetadata,
+} from "@/lib/seo";
 
 type MerchantPageProps = {
   params: Promise<{ slug: string }>;
@@ -23,12 +30,17 @@ export async function generateMetadata({
     return { title: "Merchant Not Found | Madison Public Market" };
   }
 
-  return {
+  const description =
+    merchant.about?.replace(/\s+/g, " ").trim().slice(0, 160) ||
+    `Visit ${merchant.name} at Madison Public Market — local food, artisans, and shopping at 202 N. First St in Madison, WI.`;
+
+  return createPageMetadata({
     title: `${merchant.name} | Madison Public Market`,
-    description:
-      merchant.about ??
-      `Visit ${merchant.name} at the Madison Public Market.`,
-  };
+    description,
+    path: `/merchants/${merchant.slug}`,
+    image: merchant.image.src,
+    imageAlt: merchant.image.alt,
+  });
 }
 
 export default async function MerchantDetailPage({ params }: MerchantPageProps) {
@@ -41,15 +53,18 @@ export default async function MerchantDetailPage({ params }: MerchantPageProps) 
 
   return (
     <>
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-secondary focus:px-4 focus:py-2"
-      >
-        Skip to content
-      </a>
+      <JsonLd data={buildMerchantJsonLd(merchant)} />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Merchants", path: "/merchants" },
+          { name: merchant.name, path: `/merchants/${merchant.slug}` },
+        ])}
+      />
       <SiteHeader />
       <main id="main" className="flex-1">
         <MerchantDetailView merchant={merchant} />
+        <MerchantAdjacentNav slug={merchant.slug} />
       </main>
       <SiteFooter />
     </>

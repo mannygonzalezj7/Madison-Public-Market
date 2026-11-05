@@ -11,7 +11,7 @@ export function MerchantFaqView() {
     <>
       <section className="bg-surface px-6 py-16 md:px-16 md:py-24">
         <div className="mx-auto max-w-[800px]">
-          <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,6vw,4.5rem)] leading-none uppercase text-mpm-text">
+          <h1 className="text-style-primary leading-none text-mpm-text">
             {merchantFaq.title}
           </h1>
           <div className="mt-4">

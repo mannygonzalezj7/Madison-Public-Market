@@ -29,8 +29,9 @@ export function LearnMoreSection() {
                 fill
                 className="object-cover"
                 sizes="280px"
+                aria-hidden="true"
               />
-              <div className="absolute inset-0 bg-black/35" aria-hidden="true" />
+              <div className="absolute inset-0 bg-mpm-text/55" aria-hidden="true" />
               <p className="relative z-10 p-4 font-[family-name:var(--font-display)] text-[1.8rem] uppercase leading-none text-text-inverse drop-shadow-[0_4px_4px_rgba(0,0,0,0.25)]">
                 {card.label}
               </p>

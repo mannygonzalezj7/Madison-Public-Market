@@ -11,7 +11,21 @@ export function AboutSection() {
           <AccentBar orientation="vertical" className="min-h-[12rem]" />
           <div className="min-w-0 flex-1">
             <h2 className="text-style-primary">{about.title}</h2>
+            <p className="text-style-body mt-4 max-w-[54ch] font-bold">
+              {about.lead}
+            </p>
             <p className="text-style-body mt-4 max-w-[54ch]">{about.body}</p>
+            <p className="text-style-body mt-4 max-w-[54ch] font-medium">
+              {about.weDoThisByLabel}
+            </p>
+            <ul className="text-style-body mt-3 max-w-[54ch] list-disc space-y-3 pl-5">
+              {about.pillars.map((pillar) => (
+                <li key={pillar.title}>
+                  <span className="font-bold">{pillar.title}</span> {pillar.body}
+                </li>
+              ))}
+            </ul>
+            <p className="text-style-body mt-4 max-w-[54ch]">{about.closing}</p>
             <ButtonLink href={about.cta.href} className="mt-6 w-full tablet:w-auto">
               {about.cta.label}
             </ButtonLink>

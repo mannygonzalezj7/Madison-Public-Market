@@ -1,13 +1,14 @@
 /**
- * Extended merchant detail content from live merchant pages + Airtable ZebraDog
- * share (bios, suite numbers, socials).
- * https://airtable.com/app8rkw4mK2Q0mv0G/shry64VObJuMqc98O/tbl8L0qkFP4w6cXC3
+ * Extended merchant detail content synced from live merchant pages.
+ * Source: https://madisonpublicmarket.org/merchants/{slug}/
  */
 
 export type MerchantDetailContent = {
   about?: string | null;
   location?: string | null;
   hours?: string[];
+  website?: string;
+  displayName?: string;
   gallery?: { src: string; alt: string }[];
   social?: {
     instagram?: string;
@@ -19,59 +20,63 @@ export type MerchantDetailContent = {
 function gallery(urls: string[], name: string) {
   return urls.map((src, index) => ({
     src,
-    alt: `${name} photo ${index + 1}`,
+    alt:
+      index === 0
+        ? `${name} featured image`
+        : `${name} gallery image ${index + 1}`,
   }));
 }
 
 export const merchantDetails: Record<string, MerchantDetailContent> = {
   "the-chowpati": {
-    location: "540",
+    displayName: "The Chowpati",
+    about: "The Chowpati - A Place for Chai, Chaat and Chow is a women-owned, minority enterprise specializing in authentic Indian street food. Their mission is to transport guests through a variety of Chai and Chaat items, offering unique meal combos and seasonal delicacies at an accessible price point. By sourcing high-quality ingredients and crafting a menu that represents diverse regions of India, The Chowpati aims to provide Madisonians an immersive experience with an authentic taste of home—or a global adventure-without leaving the city. Owner: Shraddha Tilloo",
+    location: "540 Carson Gulley Way",
     hours: [
-      "Wednesday - Friday: 5:00pm - 9:00pm",
-      "Saturday: 10:00am - 3:00pm and 5:00pm - 8:00pm",
-      "Sunday: 11:00am - 7:00pm",
+      "Wednesday - Friday: 11:00am - 7:00pm",
+      "Saturday: 10:00am - 8:00pm",
+      "Sunday: 10:00am - 7:00pm",
     ],
     social: {
       instagram: "https://www.instagram.com/thechowpatimadison/",
-      facebook: "https://www.facebook.com/profile.php?id=61573339347451",
+      facebook: "https://www.facebook.com/profile.php/",
     },
     gallery: gallery(
       [
-        "/images/merchants/cards/chowpati.png",
-        "/images/merchants/cards/chowpati-white.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/Chowpati.webp",
+        "/images/merchants/the-chowpati/chowpati-white-background.webp",
+        "/images/merchants/the-chowpati/Chowpati.webp",
       ],
       "The Chowpati",
     ),
   },
   "cervato-wine-bar": {
-    about:
-      "Cervato Wine & Tapas Bar is a fresh, flavorful extension of Timber Hill Winery—bringing Wisconsin-crafted wines, creative small plates, and a warm communal atmosphere to the heart of the upcoming Madison Public Market. Named after the Spanish word for fawn, Cervato celebrates curiosity, discovery, and the joy of savoring life one sip and bite at a time. Our wine list blends the best of Timber Hill's fan-favorite bottles with exclusive Cervato-only selections inspired by global flavors and the region's woodland roots. Paired with chef-crafted tapas, charcuterie, and seasonal features, every visit feels like a tasting adventure—whether you're grabbing a glass after work, meeting friends for a cozy date night, or exploring the market's vibrant food scene.",
-    location: "470",
+    displayName: "Cervato Wine Bar",
+    about: "Cervato Wine & Tapas Bar is a fresh, flavorful extension of Timber Hill Winery—bringing Wisconsin-crafted wines, creative small plates, and a warm communal atmosphere to the heart of the upcoming Madison Public Market. Named after the Spanish word for fawn, Cervato celebrates curiosity, discovery, and the joy of savoring life one sip and bite at a time. From crisp whites and bold blends to shareable plates and rotating culinary specials, Cervato invites you to slow down, explore, and stay awhile. Owner: Amanda Stefl",
+    location: "470 Carson Gulley Way",
+    website: "https://www.cervatowine.com",
     hours: [
-      "Wednesday - Friday: 5:00pm - 9:00pm",
-      "Saturday: 11:00am - 8:00pm",
-      "Sunday: 12:00pm - 6:00pm",
+      "Wednesday - Friday: 11:00am - 8:00pm",
+      "Saturday: 10:00am - 8:00pm",
+      "Sunday: 10:00am - 7:00pm",
     ],
     social: {
-      instagram: "https://www.instagram.com/CervatoWine",
-      facebook: "https://www.facebook.com/profile.php?id=61585899626368",
+      instagram: "https://www.instagram.com/CervatoWine/",
+      facebook: "https://www.facebook.com/profile.php/",
     },
     gallery: gallery(
       [
-        "/images/merchants/cards/cervato.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/IMG_5715-1-1024x683.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/Cervato.jpg",
+        "/images/merchants/cervato-wine-bar/Logo-1-scaled.webp",
+        "/images/merchants/cervato-wine-bar/IMG_5715-1-scaled.webp",
       ],
-      "Cervato Wine and Tapas",
+      "Cervato Wine Bar",
     ),
   },
   "caracas-empanadas-y-mas": {
-    about:
-      "Luis de Dompablo (founder) was born in the city of Punto Fijo, on the northwestern coast of Venezuela. Like all Venezolanos, he grew up eating Venezuela's two main staples–empanadas and arepas–for breakfast, lunch, and dinner. Dompablo eventually moved to the nation's capital, Caracas. When he moved to the United States in 1982, his knowledge and experience working with tropical plants served him well. In Wisconsin, he built up his own indoor plant care service. But that all changed in 2008 when his plant business was hit hard by the recession. In 2010 Dompablo opened his first food cart Caracas Empanadas, featuring some of the very same recipes his mother prepared for him as a young boy.",
-    location: "560",
+    displayName: "Caracas Empanadas Y Más",
+    about: "Caracas Empanadas is a Madison favorite rooted in Venezuelan tradition. Founded in 2010 by Luis de Dompablo, the business brings the flavors of his childhood to Wisconsin through hand-made empanadas and arepas based on his mother Rosa’s recipes. Each crispy empanada and gluten-free arepa is filled with choice-cut, locally sourced meats and fresh ingredients, slow-stewed in traditional seasonings and finished with house-made sauces like spicy Pique and herbaceous Guasacaca. The business has earned a loyal following over the past decade at local markets, major festivals, and special events throughout the region. Owner: Carlos Aguilar and Luis Aguilar",
+    location: "560 Stony Road",
     hours: [
-      "Wednesday - Friday: 5:00pm - 9:00pm",
+      "Wednesday - Friday: 11:00am - 8:00pm",
       "Saturday: 10:00am - 8:00pm",
       "Sunday: 10:00am - 7:00pm",
     ],
@@ -81,131 +86,139 @@ export const merchantDetails: Record<string, MerchantDetailContent> = {
     },
     gallery: gallery(
       [
-        "/images/merchants/cards/caracas.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/empanada-876x1024.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/pre-taste-of-madison-1024x768.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/concerts-and-cuisine-768x1024.webp",
+        "/images/merchants/caracas-empanadas-y-mas/thumbnail.webp",
+        "/images/merchants/caracas-empanadas-y-mas/empanada.webp",
+        "/images/merchants/caracas-empanadas-y-mas/caracas.webp",
       ],
       "Caracas Empanadas Y Más",
     ),
   },
   "cinn-city-smash": {
-    about:
-      "Cinn City Smash is a Madison-based company that serves smash burgers, churros, and fries that hit the sweet spot between indulgent and intentional. The team focuses on bold flavor, fast execution, and food that's made with care— because simple doesn't mean careless. With only a few items on the menu, Cinn City Smash makes each ingredient count. From crispy-edged smash burgers to golden churros and truffle fries, every item is crafted with quality ingredients and attention to detail. As a community-driven company, inclusivity is built into the menu, offering vegan and gluten-free options so more people can enjoy what Cinn City Smash does without compromise.",
-    location: "550",
+    displayName: "Cinn City Smash",
+    about: "Cinn City Smash is a Madison-based company that serves smash burgers, churros, and fries that hit the sweet spot between indulgent and intentional. The team focuses on bold flavor, fast execution, and food that’s made with care— because simple doesn’t mean careless. As a community-driven company, inclusivity is built into the menu, offering vegan and gluten-free options so more people can enjoy what Cinn City Smash does without compromise. Owners: Maximus Perdomo and Rutger Scheisser",
+    location: "550 Carson Gulley Way",
+    website: "https://cinncitysmash.com",
     hours: [
-      "Wednesday - Friday: 5:00pm - 9:00pm",
-      "Saturday: 12:00pm - 8:00pm",
-      "Sunday: 11:00am - 7:00pm",
+      "Wednesday - Friday: 11:00am - 8:00pm",
+      "Saturday: 10:00am - 8:00pm",
+      "Sunday: 10:00am - 7:00pm",
     ],
     social: {
-      instagram: "https://www.instagram.com/cinncitysmash",
-      facebook: "https://www.facebook.com/cinncitysmash",
+      instagram: "https://www.instagram.com/cinncitysmash/",
+      facebook: "https://www.facebook.com/cinncitysmash/",
     },
     gallery: gallery(
       [
-        "/images/merchants/cards/cinn-city.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/IMG_0010-768x1024.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/IMG_2778-819x1024.jpg",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/churro-bundle-683x1024.webp",
+        "/images/merchants/cinn-city-smash/logo1.webp",
+        "/images/merchants/cinn-city-smash/IMG_0010.webp",
+        "/images/merchants/cinn-city-smash/IMG_2778.jpg",
+        "/images/merchants/cinn-city-smash/churro-bundle-scaled.webp",
+        "/images/merchants/cinn-city-smash/Cinn.webp",
       ],
       "Cinn City Smash",
     ),
   },
   "melly-mells": {
-    about:
-      "Melly Mell's has been a Madison staple since 2010, first as a beloved restaurant and later as a go-to catering business for celebrations and special events across the city. Now coming full circle, Melly Mell's will open a new restaurant at the forthcoming Madison Public Market, serving the soul food and comfort meals that have made it a cherished Madison institution. The business will also continue catering for events of all sizes and occasions. Owner: Carmell Jackson",
-    location: "510",
+    displayName: "Melly Mells",
+    about: "Melly Mell’s has been a Madison staple since 2010, first as a beloved restaurant and later as a go-to catering business for celebrations and special events across the city. Now coming full circle, Melly Mell’s will open a new restaurant at the forthcoming Madison Public Market, serving the soul food and comfort meals that have made it a cherished Madison institution. The business will also continue catering for events of all sizes and occasions. Owner: Carmell Jackson",
+    location: "510 Carson Gulley Way",
     hours: [
-      "Wednesday - Friday: 5:00pm - 9:00pm",
-      "Saturday: 12:30pm - 8:00pm",
-      "Sunday: 11:30am - 6:00pm",
+      "Wednesday - Friday: 11:00am - 8:00pm",
+      "Saturday: 10:00am - 8:00pm",
+      "Sunday: 10:00am - 7:00pm",
     ],
     social: {
       instagram: "https://www.instagram.com/melly_mells_wheres_yo_mama_at/",
-      facebook:
-        "https://www.facebook.com/p/Melly-Mells-Soul-Food-100061055874328/",
-    },
-    gallery: gallery(
-      ["/images/merchants/cards/melly-mells.jpg"],
-      "Melly Mell's",
-    ),
-  },
-  "chocolate-shoppe-ice-cream": {
-    about:
-      "Family-owned and Madison-made since our first scoop in 1962, Chocolate Shoppe Ice Cream creates award-winning ice cream using local ingredients like Sassy Cow milk from nearby family farms. Rooted in the neighborhoods we serve, we're proud to be a true part of the Madison community — built on joy, connection, and big flavors that bring people together.",
-    location: "240",
-    hours: [
-      "Wednesday - Friday: 5:00pm - 9:00pm",
-      "Saturday: 11:00am - 9:00pm",
-      "Sunday: 11:00am - 9:00pm",
-    ],
-    social: {
-      instagram: "https://www.instagram.com/chocolateshoppeicecream/",
-      facebook: "https://www.facebook.com/chocolateshoppeicecream",
+      facebook: "https://www.facebook.com/p/Melly-Mells-Soul-Food-100061055874328/",
     },
     gallery: gallery(
       [
-        "/images/merchants/cards/chocolate-shoppe.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/Thechocolateshoppe.Courtneyterryphotography-147-737x1024.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/Thechocolateshoppe.Courtneyterryphotography-153-736x1024.jpg",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/Thechocolateshoppe.Courtneyterryphotography-202-683x1024.webp",
+        "/images/merchants/melly-mells/Logo-MellyMells.webp",
+        "/images/merchants/melly-mells/kGDU6VeqgpwGmhSGc83jwIdtowPtiY9TtZ6qVsUtQlo.jpg",
+        "/images/merchants/melly-mells/prI6W2rxl8z2yfEKvKaVt8X2jjwVRBB0AUko0__wYrw.jpg",
+      ],
+      "Melly Mells",
+    ),
+  },
+  "chocolate-shoppe-ice-cream": {
+    displayName: "Chocolate Shoppe Ice Cream",
+    about: "Family-owned and Madison-made since the first scoop in 1962, Chocolate Shoppe Ice Cream creates award-winning ice cream using local ingredients like Sassy Cow milk from nearby family farms. Rooted in the neighborhoods they serve, they’re proud to be a true part of the Madison community — built on joy, connection, and big flavors that bring people together. Owner: Deadman Family",
+    location: "240 Stony Road",
+    website: "https://chocolateshoppeicecream.com/",
+    hours: [
+      "Wednesday - Saturday: 11:00am - 8:00pm",
+      "Sunday: 11:00am - 7:00pm",
+    ],
+    social: {
+      instagram: "https://www.instagram.com/chocolateshoppeicecream/",
+      facebook: "https://www.facebook.com/chocolateshoppeicecream/",
+    },
+    gallery: gallery(
+      [
+        "/images/merchants/chocolate-shoppe-ice-cream/Thechocolateshoppe.Courtneyterryphotography-202.webp",
+        "/images/merchants/chocolate-shoppe-ice-cream/Logo-transparent-2.webp",
+        "/images/merchants/chocolate-shoppe-ice-cream/Thechocolateshoppe.Courtneyterryphotography-147.webp",
+        "/images/merchants/chocolate-shoppe-ice-cream/Thechocolateshoppe.Courtneyterryphotography-153.webp",
+        "/images/merchants/chocolate-shoppe-ice-cream/Chocolate-Shoppe.webp",
       ],
       "Chocolate Shoppe Ice Cream",
     ),
   },
   "unique-hair-accessories-more": {
-    about:
-      "My name is Lakisha Johnson. I am the owner of Unique Hair Accessories and More, based in Madison WI, I have 26 years of business owner experience, and over 5 years of customer service and hair care products sales experience, and product formulation experience. I specialize in Homemade Natural Hair and Body Care Products for all hair types. We aim to make natural hair and body products, that actually work available at affordable prices.",
-    location: "310",
+    displayName: "Unique Hair Accessories & More",
+    about: "Unique Hair Accessories & More, LLC, Is an all-natural homemade hair and body care company. We specialize in formulating products for all hair and body types. We aim to make products readily available at affordable prices. Owner: Lakisha Johnson",
+    location: "310 Pearl Lane",
+    website: "https://uniquehairaccessories.com",
     hours: [
-      "Wednesday - Friday: 5:00pm - 9:00pm",
+      "Wednesday - Friday: 11:00am - 8:00pm",
       "Saturday: 10:00am - 8:00pm",
-      "Sunday: 10:00am - 6:00pm",
+      "Sunday: 10:00am - 7:00pm",
     ],
     social: {
-      instagram: "https://www.instagram.com/lakishajohnson170",
+      instagram: "https://www.instagram.com/lakishajohnson170/",
       facebook: "https://www.facebook.com/UHAProducts/",
     },
     gallery: gallery(
       [
-        "/images/merchants/cards/unique-hair.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/IMG_3085-1024x745.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/IMG_6617-1024x768.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/IMG_3922-1024x668.webp",
+        "/images/merchants/unique-hair-accessories-more/IMG_3085-scaled.webp",
+        "/images/merchants/unique-hair-accessories-more/logo.webp",
+        "/images/merchants/unique-hair-accessories-more/IMG_6617-scaled.webp",
+        "/images/merchants/unique-hair-accessories-more/IMG_3922.webp",
+        "/images/merchants/unique-hair-accessories-more/ATUHAM.webp",
       ],
       "Unique Hair Accessories & More",
     ),
   },
   "ancestral-tribe-custom-apparel": {
-    about:
-      "Founded in 2022 by Lonnell Richardson. Ancestral Tribe is a Madison Wi. based apparel brand. Built on the beliefs of bridging gaps and building bridges between different communities and cultures through our fashion and all natural hair and body care products . No matter who you are or where you're from you belong.",
-    location: "310",
+    displayName: "Ancestral Tribe Custom Apparel",
+    about: "Founded in 2022 by Lonnell Richardson, Ancestral Tribe is a Madison, WI-based apparel brand. It is built on the beliefs of bridging gaps and building bridges between different communities and cultures through our fashion. No matter who you are or where you’re from you belong. Owner: Lonnell Richardson",
+    location: "310 Pearl Lane",
     hours: [
-      "Wednesday - Friday: 5:00pm - 9:00pm",
+      "Wednesday - Friday: 11:00am - 8:00pm",
       "Saturday: 10:00am - 8:00pm",
-      "Sunday: 10:00am - 6:00pm",
+      "Sunday: 10:00am - 7:00pm",
     ],
     social: {
-      instagram: "https://www.instagram.com/richlon06",
+      instagram: "https://www.instagram.com/richlon06/",
       facebook: "https://www.facebook.com/share/1BYNxZoWP7/",
     },
     gallery: gallery(
       [
-        "/images/merchants/cards/ancestral-tribe.png",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/IMG_5979-874x1024.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/IMG_7866-768x1024.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/IMG_5039-1024x774.webp",
+        "/images/merchants/ancestral-tribe-custom-apparel/IMG_5039.webp",
+        "/images/merchants/ancestral-tribe-custom-apparel/Ancestral-tribe-clean-logo.webp",
+        "/images/merchants/ancestral-tribe-custom-apparel/IMG_5979-scaled.webp",
+        "/images/merchants/ancestral-tribe-custom-apparel/IMG_7866-scaled.webp",
+        "/images/merchants/ancestral-tribe-custom-apparel/ATUHAM.webp",
       ],
-      "Ancestral Tribe",
+      "Ancestral Tribe Custom Apparel",
     ),
   },
   "love-u-madison": {
-    about:
-      "Handmade home goods + candles + DIY experiences - all crafted in Madison to make your space feel warm and inspired.",
-    location: "720 & 730",
+    displayName: "Love U Madison",
+    about: "Love U Madison is a Madison-based maker who crafts handmade home goods and candles and curates DIY experiences that blend creativity, craftsmanship, and comfort – helping customers transform everyday spaces into places that feel intentional, warm, and inspired. Be prepared to browse beautiful products as well as take part in immersive classes where the customer is guided through their own creative process to craft a uniquely made product. Owner: Nina Wang",
+    location: "720 Hill Street",
     hours: [
-      "Wednesday - Friday: 5:00pm - 9:00pm",
+      "Wednesday - Friday: 11:00am - 8:00pm",
       "Saturday: 10:00am - 8:00pm",
       "Sunday: 10:00am - 7:00pm",
     ],
@@ -214,45 +227,49 @@ export const merchantDetails: Record<string, MerchantDetailContent> = {
     },
     gallery: gallery(
       [
-        "/images/merchants/cards/love-u.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/lum-1-768x1024.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/lum-2-820x1024.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/Lum-3-565x1024.webp",
+        "/images/merchants/love-u-madison/LOGO-love-u-madison.webp",
+        "/images/merchants/love-u-madison/lum-1.webp",
+        "/images/merchants/love-u-madison/lum-2.webp",
+        "/images/merchants/love-u-madison/Lum-3.webp",
+        "/images/merchants/love-u-madison/Lum-4-scaled.webp",
       ],
       "Love U Madison",
     ),
   },
   "isthmus-yarns": {
-    about:
-      "Isthmus Yarns is a modern yarn shop rooted in Scandinavian design and Midwestern warmth. We offer a carefully curated selection of natural fiber yarns, with an emphasis on thoughtful sourcing, sustainability, and quality—from Scandinavian staples to Madison-area hand-dyed skeins. Our assortment is designed to support knitters and crocheters of all sizes, with inspiration for everyday pieces you'll love to wear. Alongside yarn, you'll find a nice selection of knitting needles and crochet hooks, notions, and project bags to support every stage of making. Whether you're casting on your first sweater or your fiftieth, Isthmus Yarns is a space to slow down, find inspiration, and create. Owner: Sarah Dawson",
-    location: "210",
+    displayName: "Isthmus Yarns",
+    about: "Isthmus Yarns is a modern yarn shop rooted in Scandinavian design and Midwestern warmth. We offer a carefully curated selection of natural fiber yarns, with an emphasis on thoughtful sourcing, sustainability, and quality—from Scandinavian staples to Madison-area hand-dyed skeins. Our assortment is designed to support knitters and crocheters of all sizes, with inspiration for everyday pieces you’ll love to wear. Alongside yarn, you’ll find a nice selection of knitting needles and crochet hooks, notions, and project bags to support every stage of making. Whether you’re casting on your first sweater or your fiftieth, Isthmus Yarns is a space to slow down, find inspiration, and create. Owner: Sarah Dawson",
+    location: "210 Pearl Lane",
+    website: "https://www.isthmusyarns.com",
     hours: [
-      "Wednesday - Friday: 5:00pm - 9:00pm",
+      "Wednesday - Friday: 11:00am - 8:00pm",
       "Saturday: 10:00am - 8:00pm",
-      "Sunday: 10:00am - 6:00pm",
+      "Sunday: 10:00am - 7:00pm",
     ],
     social: {
-      instagram: "https://www.instagram.com/isthmusyarns",
+      instagram: "https://www.instagram.com/isthmusyarns/",
       facebook: "https://www.facebook.com/share/1HKtG88AFe/",
     },
     gallery: gallery(
       [
-        "/images/merchants/cards/isthmus-yarns.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/I-yarns.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/PXL_20260802_170955642-1024x769.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/PXL_20260802_171004192-1024x769.webp",
+        "/images/merchants/isthmus-yarns/isthmus-yarns-small-square-e1785084184133.webp",
+        "/images/merchants/isthmus-yarns/I-yarns.webp",
+        "/images/merchants/isthmus-yarns/PXL_20260802_170955642-scaled.webp",
+        "/images/merchants/isthmus-yarns/PXL_20260802_171004192-scaled.webp",
+        "/images/merchants/isthmus-yarns/Isthmus-Yarns-1-scaled.webp",
       ],
       "Isthmus Yarns",
     ),
   },
   "qbs-magnetic-creations": {
-    about:
-      "Judy McNeal is the proud owner of QB's Magnetic Creations, a minority woman-owned small business specializing in distinguished magnetic jewelry accessories. A Madison-area resident for over 30 years, Judy founded QB's in loving memory of her mother, Qubie, who passed away in July 2003 — the inspiration behind both the company's name and its every creation. Guided by the motto \"Stay grounded and focused by having your core values in place,\" QB's is built on Quality, Trust, and Creativity, delivering bold, classy, and unique pieces that create first impressions that last. Owner: Judy McNeal",
-    location: "320",
+    displayName: "QB’s Magnetic Creations",
+    about: "Judy McNeal is the proud owner of QB's Magnetic Creations, a minority woman-owned small business specializing in distinguished magnetic jewelry accessories. A Madison-area resident for over 30 years, Judy founded QB's in loving memory of her mother, Qubie, who passed away in July 2003 — the inspiration behind both the company's name and its every creation. Guided by the motto \"Stay grounded and focused by having your core values in place,\" QB's is built on Quality, Trust, and Creativity, delivering bold, classy, and unique pieces that create first impressions that last. Owner: Judy McNeal",
+    location: "320 Pearl Lane",
+    website: "https://www.qbsid.com/",
     hours: [
       "Wednesday - Friday: 5:00pm - 8:00pm",
       "Saturday: 10:00am - 8:00pm",
-      "Sunday: 10:00am - 5:00pm",
+      "Sunday: 10:00am - 7:00pm",
     ],
     social: {
       instagram: "https://www.instagram.com/qbsmagneticjewelry/",
@@ -260,95 +277,105 @@ export const merchantDetails: Record<string, MerchantDetailContent> = {
     },
     gallery: gallery(
       [
-        "/images/merchants/cards/qbs.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/QB-zoom-out.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/QBs-Magnetic-Jewelry-Pic5.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/QBs-Magnetic-Jewelry-Pic7.webp",
+        "/images/merchants/qbs-magnetic-creations/QBs-Magnetic-Jewelry-Pic7.webp",
+        "/images/merchants/qbs-magnetic-creations/QB-zoom-out.webp",
+        "/images/merchants/qbs-magnetic-creations/QBs-Magnetic-Jewelry-Pic5.webp",
+        "/images/merchants/qbs-magnetic-creations/QBs-Magnetic-Jewelry-Pic8.webp",
+        "/images/merchants/qbs-magnetic-creations/Before-After_Hat-MSNPM-032626.webp",
       ],
-      "QB's Magnetic Creations",
+      "QB’s Magnetic Creations",
     ),
   },
   "the-greenery": {
-    about:
-      "The Greenery is a woman-owned plant and floral business born from a shared mother-daughter love of collecting, propagating, and sharing plants. We offer thoughtfully curated houseplants and locally sourced flowers, inviting you to build your own bouquets and discover plants from everyday favorites to rare finds. Whether you're a seasoned collector or just getting started, we've created a welcoming space to browse, learn and grow.",
-    location: "230",
+    displayName: "The Greenery",
+    about: "The Greenery is a woman-owned plant and floral business born from a shared mother-daughter love of collecting, propagating, and sharing plants. We offer thoughtfully curated houseplants and locally sourced flowers, inviting you to build your own bouquets and discover plants from everyday favorites to rare finds. Whether you're a seasoned collector or just getting started, we've created a welcoming space to browse, learn and grow.",
+    location: "230 Pearl Lane",
     hours: [
       "Wednesday - Friday: 5:00pm - 8:00pm",
       "Saturday: 10:00am - 8:00pm",
       "Sunday: 10:00am - 5:00pm",
     ],
     social: {
-      instagram: "https://www.instagram.com/TheGreeneryWI",
+      instagram: "https://www.instagram.com/TheGreeneryWI/",
     },
     gallery: gallery(
       [
-        "/images/merchants/cards/greenery.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/TheGreeneryWI.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/IMG_1050-768x1024.jpeg",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/IMG_0588-768x1024.jpeg",
+        "/images/merchants/the-greenery/TheGreeneryWI.webp",
+        "/images/merchants/the-greenery/IMG_1050.jpeg",
+        "/images/merchants/the-greenery/IMG_0588.jpeg",
+        "/images/merchants/the-greenery/IMG_9113.jpeg",
+        "/images/merchants/the-greenery/IMG_8676.jpeg",
       ],
       "The Greenery",
     ),
   },
   "caed-confections": {
-    about:
-      "Caed Confections is a Wisconsin based artisan chocolatier crafting small-batch bonbons and specialty chocolates with premium ingredients, creative design, and a strong focus on community and local partnerships.",
-    location: "220",
+    displayName: "Caed Confections",
+    about: "Caed Confections is a Wisconsin based artisan chocolatier crafting small-batch bonbons and specialty chocolates with premium ingredients, creative design, and a strong focus on community and local partnerships.",
+    location: "220 Pearl Lane",
+    website: "https://www.caedconfections.com",
     hours: [
-      "Wednesday - Friday: 5:00pm - 8:00pm",
-      "Saturday: 11:00am - 8:00pm",
-      "Sunday: 11:00am - 5:00pm",
+      "Wednesday - Friday: 11:00am - 8:00pm",
+      "Saturday: 10:00am - 8:00pm",
+      "Sunday: 10:00am - 7:00pm",
     ],
     social: {
-      instagram: "https://www.instagram.com/caedconfections",
-      facebook: "https://www.facebook.com/caedconfections",
+      instagram: "https://www.instagram.com/caedconfections/",
+      facebook: "https://www.facebook.com/caedconfections/",
     },
     gallery: gallery(
-      ["/images/merchants/cards/caed.webp"],
+      [
+        "/images/merchants/caed-confections/caed-text-leaves-1-scaled.webp",
+        "/images/merchants/caed-confections/bonbon_boxes.webp",
+        "/images/merchants/caed-confections/PXL_20260929_142437553.jpg",
+        "/images/merchants/caed-confections/PXL_20260929_142513050.jpg",
+      ],
       "Caed Confections",
     ),
   },
   "fortune-favors": {
-    about:
-      "Fortune Favors began with a happy accident: veteran Madison chef Eric Rupert, after decades at spots like L'Etoile and the Madison Club, mistakenly dropped pecans into the wrong pot and discovered a perfectly toasted, glazed nut that became a proprietary process. He later met Jess Benish while running the culinary program at Epic Systems, and after years of joking about starting a \"pecan business,\" they launched Fortune Favors in 2018 with Eric's son Kellen. CEO Sam McDaniel joined in 2019 to scale the brand, which now sells in 3,000+ retail locations nationwide. Their Public Market location is a homecoming to the community that started it all, and they're excited to collaborate with fellow merchants and help drive traffic and discovery across the Market.",
-    location: "580",
+    displayName: "Fortune Favors",
+    about: "Fortune Favors began with a happy accident: veteran Madison chef Eric Rupert, after decades at spots like L'Etoile and the Madison Club, mistakenly dropped pecans into the wrong pot and discovered a perfectly toasted, glazed nut that became a proprietary process. He later met Jess Benish while running the culinary program at Epic Systems, and after years of joking about starting a \"pecan business,\" they launched Fortune Favors in 2018 with Eric's son Kellen. CEO Sam McDaniel joined in 2019 to scale the brand, which now sells in 3,000+ retail locations nationwide. Their Public Market location is a homecoming to the community that started it all, and they're excited to collaborate with fellow merchants and help drive traffic and discovery across the Market.",
+    location: "580 Carson Gulley Way",
+    website: "https://fortunefavorsnuts.com/",
     hours: [
       "Wednesday - Friday: 11:00am - 8:00pm",
       "Saturday: 10:00am - 6:00pm",
       "Sunday: 10:00am - 4:00pm",
     ],
     social: {
-      instagram: "https://www.instagram.com/FortuneFavorsNuts",
-      facebook: "https://www.facebook.com/FortuneFavorsNuts",
+      instagram: "https://www.instagram.com/FortuneFavorsNuts/",
+      facebook: "https://www.facebook.com/FortuneFavorsNuts/",
     },
     gallery: gallery(
       [
-        "/images/merchants/cards/fortune-favors.png",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/PXL_20260822_173851186-769x1024.jpg",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/PXL_20260822_173811841-769x1024.jpg",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/PXL_20260822_173822825-769x1024.jpg",
+        "/images/merchants/fortune-favors/Fortune-Favors-tiny-square.webp",
+        "/images/merchants/fortune-favors/Fortune-Favors-Logo-Color-Tag-e1787521865544.webp",
+        "/images/merchants/fortune-favors/PXL_20260822_173851186.jpg",
+        "/images/merchants/fortune-favors/PXL_20260822_173811841.jpg",
+        "/images/merchants/fortune-favors/PXL_20260822_173822825.jpg",
+        "/images/merchants/fortune-favors/PXL_20260822_173843097.jpg",
       ],
       "Fortune Favors",
     ),
   },
-  artworking: {
-    about:
-      "ArtWorking is a non-profit arts and entrepreneurship program for artists with intellectual and developmental disabilities. ArtWorking started in 2006 and currently works with around 45 artists, just under half of whom are also small business owners. ArtWorking provides fine art mentorship along with providing support for business management and product development. ArtWorking is based out of a 6,000 ft studio complex on Madison's Southeast side., and is staffed by ten paid local artists along with a rotating cast of volunteers and interns. Our vending machine can be found at the First Street Art Gallery.",
-    location: "810-A",
+  "artworking": {
+    displayName: "ArtWorking",
+    about: "ArtWorking is a non-profit arts and entrepreneurship program for artists with intellectual and developmental disabilities. ArtWorking started in 2006 and currently works with around 45 artists, just under half of whom are also small business owners. ArtWorking provides fine art mentorship along with providing support for business management and product development. Director: Lance Owens",
+    location: "810-A City Market Avenue",
+    website: "https://www.artworking.org",
     hours: [
-      "Wednesday - Friday: 5:00pm - 9:00pm",
-      "Saturday: 10:00am - 8:00pm",
-      "Sunday: 10:00am - 7:00pm",
+      "You can find art created by these artists in the ArtWorking vending machine in the First Street Art Gallery whenever the Madison Public Market is open.",
     ],
     social: {
-      instagram: "https://www.instagram.com/artworkingmadison",
+      instagram: "https://www.instagram.com/artworkingmadison/",
       facebook: "https://www.facebook.com/artworkingmadison/",
     },
     gallery: gallery(
       [
-        "/images/merchants/cards/artworking.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/artworking-zoom-out.webp",
-        "https://madisonpublicmarket.org/wp-content/uploads/2026/07/PXL_20260802_164145403-769x1024.webp",
+        "/images/merchants/artworking/3.AW_.webp",
+        "/images/merchants/artworking/artworking-zoom-out.webp",
+        "/images/merchants/artworking/PXL_20260802_164145403-scaled.webp",
       ],
       "ArtWorking",
     ),

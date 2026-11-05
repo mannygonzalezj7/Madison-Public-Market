@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { SiteFooter } from "@/components/home/SiteFooter";
 import { SiteHeader } from "@/components/home/SiteHeader";
@@ -8,10 +9,13 @@ import {
   farmersMarketPageMeta,
 } from "@/content/farmers-market";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: farmersMarketPageMeta.title,
   description: farmersMarketPageMeta.description,
-};
+  path: "/farmers-market",
+  image: farmersMarket.image.src,
+  imageAlt: farmersMarket.image.alt,
+});
 
 /**
  * Desktop layout: photo hero → two-col (photo | schedule/content) → sage CTA band.
@@ -21,7 +25,7 @@ export default function FarmersMarketPage() {
     <>
       <SiteHeader />
       <main id="main" className="flex-1">
-        <section className="relative isolate min-h-[280px] overflow-hidden md:min-h-[360px]">
+        <section className="page-hero relative isolate overflow-hidden">
           <Image
             src={farmersMarket.image.src}
             alt={farmersMarket.image.alt}
@@ -30,17 +34,17 @@ export default function FarmersMarketPage() {
             sizes="100vw"
             priority
           />
-          <div className="absolute inset-0 bg-primary/70" aria-hidden="true" />
-          <div className="relative mx-auto flex min-h-[280px] max-w-[1100px] flex-col justify-end px-6 py-12 md:min-h-[360px] md:px-16 md:py-16">
-            <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,7vw,5rem)] leading-none text-text-inverse uppercase">
+          <div className="page-hero-overlay-brand absolute inset-0" aria-hidden="true" />
+          <div className="relative mx-auto flex h-full max-w-[1280px] flex-col items-start justify-end px-6 py-12 text-left md:px-16 md:py-16">
+            <h1 className="text-style-secondary leading-none text-text-inverse">
               {farmersMarket.title}
             </h1>
           </div>
         </section>
 
         <section className="bg-secondary px-6 py-12 md:px-16 md:py-16">
-          <div className="mx-auto grid max-w-[1200px] items-start gap-10 lg:grid-cols-2 lg:gap-14">
-            <div className="relative aspect-[4/3] w-full overflow-hidden">
+          <div className="mx-auto grid max-w-[1200px] items-stretch gap-10 lg:grid-cols-2 lg:gap-14">
+            <div className="relative min-h-[280px] w-full overflow-hidden lg:min-h-0">
               <Image
                 src={farmersMarket.contentImage.src}
                 alt={farmersMarket.contentImage.alt}
@@ -83,7 +87,7 @@ export default function FarmersMarketPage() {
           </div>
         </section>
 
-        <section className="border-y-[length:var(--mpm-accent-thickness)] border-primary bg-accent px-6 py-12 md:px-16 md:py-16">
+        <section className="border-y-[length:var(--mpm-accent-thickness)] border-yellow bg-accent px-6 py-12 md:px-16 md:py-16">
           <div className="mx-auto max-w-[700px] text-center text-text-inverse">
             <h2 className="font-[family-name:var(--font-display)] text-[clamp(1.75rem,4vw,2.75rem)] uppercase leading-tight">
               {farmersMarket.boothCta.title}

@@ -8,7 +8,7 @@
 export const aboutPageMeta = {
   title: "About Us | Madison Public Market",
   description:
-    "Learn more about the Madison Public Market at the corner of First St. & E. Johnson St. — a vibrant, inclusive gathering space fostering equity through entrepreneurship.",
+    "Learn about Madison Public Market at First St. & E. Johnson — Madison, WI’s year-round indoor market fostering equity through entrepreneurship, local food, and the arts.",
 } as const;
 
 export const aboutHero = {
@@ -22,7 +22,7 @@ export const aboutHero = {
 
 export const vision = {
   title: "Our Vision",
-  body: "The Madison Public Market is a vibrant, inclusive gathering space, fostering equity through entrepreneurship and celebrating local culture by bringing together diverse foods, handcrafted arts, and traditions. It is a year-round destination for community connection and supporting the growth of new and established businesses. It will feature produce from Wisconsin farms, culturally diverse prepared food, locally made food products and handcrafted arts/crafts. It is a cherished and inclusive community gathering space with art, music, and events that bring people together.",
+  body: "The Madison Public Market is a vibrant, inclusive gathering space, fostering equity through entrepreneurship and celebrating local culture by bringing together diverse foods, handcrafted arts, and traditions. It is a year-round destination for community connection and supporting the growth of new and established businesses. It features produce from Wisconsin farms, culturally diverse prepared food, locally made food products and handcrafted arts/crafts. It is a cherished and inclusive community gathering space with art, music, and events that bring people together.",
   media: {
     src: "/images/about/vision-media.png",
     alt: "Market community member speaking in the Main Hall",
@@ -32,8 +32,7 @@ export const vision = {
 export const locationBanner = {
   lines: [
     "at the corner of First St. & E.",
-    "Johnson St. (at 202 N.",
-    "First Street)",
+    "Johnson St. (at 202 N. First Street)",
   ],
 } as const;
 
@@ -112,11 +111,11 @@ export const statistics = [
 export const equity = {
   title: "Equity Through Entrepreneurship",
   intro:
-    "By emphasizing equity through entrepreneurship, the Market is already being embraced as a place in Madison where businesses owned and operated by people of color, women, and first generation immigrants can get their start.",
+    "By emphasizing equity through entrepreneurship, the Market has become a place in Madison where businesses owned and operated by people of color, women, and first generation immigrants can get their start.",
   callout:
-    "Other public markets in communities like Milwaukee, Detroit, Cleveland, Minneapolis, and Philadelphia have assisted thousands of people in achieving financial growth. We know we can accomplish this in Madison too. We've studied these models, visited these incredible markets, and applied their best practices to our local framework.",
+    "Other public markets in communities like Milwaukee, Detroit, Cleveland, Minneapolis, and Philadelphia have assisted thousands of people in achieving financial growth. We studied these models, visited these incredible markets, and applied their best practices to our local framework, and now Madison has a public market of its own.",
   closing:
-    "In addition to supporting minority-owned small businesses, the Madison Public Market will truly be a multicultural gathering space. Public Markets are uniquely positioned to bring people together around our common love of food. Unfortunately, in Madison today, we're very disconnected from other cultural communities. Nowhere else in Madison do we have a public space where the diversity that exists in our community can be experienced and appreciated on a daily basis. With inclusivity front and center, the Public Market will feel alive with the sights and sounds of multicultural artwork, food, and handmade goods.",
+    "In addition to supporting minority-owned small businesses, the Madison Public Market is a truly multicultural gathering space. Public Markets are uniquely positioned to bring people together around our common love of food. Before the Market opened, Madison had no public space where the diversity that exists in our community could be experienced and appreciated on a daily basis. With inclusivity front and center, the Public Market is alive with the sights and sounds of multicultural artwork, food, and handmade goods.",
   image: {
     src: "/images/about/equity-photo.png",
     alt: "Market community gathering with vendors and visitors",
@@ -172,9 +171,8 @@ export const marketExperience = {
 
 export const foundation = {
   title: "Foundation Committees and Workgroups",
-  body: "The Madison Public Market Foundation, a non-profit 501(c)3 organization, leads the fundraising efforts and community engagement for the Public Market project. The Foundation manages the day-to-day operations of the Market, oversees vendor selection, handles the employee hiring process, applies for grants, and works closely with the City on the market's ongoing development and design.",
-  invite:
-    "We encourage those who are interested in getting involved to join one of our workgroups and committees. Please fill out the Community Interest Form to be considered.",
+  body: "The Madison Public Market Foundation, a non-profit 501(c)3 organization, leads the fundraising efforts and community engagement for the Public Market. The Foundation manages the day-to-day operations of the Market, oversees vendor selection, handles the employee hiring process, applies for grants, and works closely with the City on the market's ongoing development and design.",
+  invite: null,
   listTitle: "Madison Public Market Foundation Committees and Workgroups are:",
   /** Prefer live WP committee list for accuracy */
   items: [
@@ -195,8 +193,8 @@ export const getInvolved = {
 } as const;
 
 export const reality = {
-  title: "Making it into a reality",
-  body: "The Madison Public Market is an essential, win-win step for the region's economic growth that truly deserves the community's support. The Madison Public Market Foundation has approximately $3 million in private support, TID #36 provides $7M in funding, and the Neighborhood Investment Fund Grant provides $4M in additional funding. The City of Madison Common Council's commitment of $4.5 million in additional TID funds, combined with the County's $1.5 million commitment, provides the final funding needed to make the Market a reality. The Foundation continues to raise additional funds and manages the operations of the facility with no financial risk to the City.",
+  title: "How the Market came to be",
+  body: "The Madison Public Market is a win-win for the region's economic growth, made possible by broad community support. The Market was funded by approximately $3 million in private support raised by the Madison Public Market Foundation, $7M from TID #36, and a $4M Neighborhood Investment Fund Grant. The City of Madison Common Council's commitment of $4.5 million in additional TID funds, combined with the County's $1.5 million commitment, provided the final funding needed to make the Market a reality. The Foundation continues to raise additional funds and manages the operations of the facility with no financial risk to the City.",
   cards: [
     {
       title: "Economic Development",
@@ -221,7 +219,7 @@ export const reality = {
 
 export const newsletter = {
   title: "Stay in the Loop",
-  body: "Sign up below to be updated on our progress bringing you Madison's first Public Market. We only send an email when there is exciting news to share (typically once per month).",
+  body: "Sign up for our weekly email to hear about new merchants, upcoming events, and what's happening at the Market.",
   ctaLabel: "Sign Up",
   href: "http://eepurl.com/glt59P",
 } as const;

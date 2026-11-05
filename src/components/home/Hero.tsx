@@ -13,7 +13,7 @@ export function Hero() {
         sizes="100vw"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/35 to-black/25"
+        className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/45 to-black/30"
         aria-hidden="true"
       />
 
@@ -22,7 +22,7 @@ export function Hero() {
 
       {/* Mobile / tablet */}
       <div className="relative z-10 mx-auto flex min-h-[70vh] max-w-[1280px] items-end px-5 py-10 text-text-inverse tablet:min-h-[75vh] tablet:px-8 desktop:hidden">
-        <p className="text-style-primary whitespace-pre-line pb-2">
+        <p className="text-style-secondary whitespace-pre-line pb-2">
           {hero.tagline}
         </p>
       </div>

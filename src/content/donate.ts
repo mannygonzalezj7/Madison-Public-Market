@@ -7,15 +7,15 @@
 export const donatePageMeta = {
   title: "Donate | Madison Public Market",
   description:
-    "Support the Madison Public Market Foundation — a 501(c)3 raising funds for equipment, furnishings, artwork, reserves, and entrepreneur programming.",
+    "Donate to the Madison Public Market Foundation (501(c)(3)) — fund equipment, artwork, reserves, and entrepreneur programming for Madison, WI’s year-round public market.",
 } as const;
 
 export const donateHero = {
   title: "Donate",
   overlay: "Help Your Community, One Step At A Time",
   image: {
-    src: "/images/donate/hero.webp",
-    alt: "Mural of a fruit basket on a tiled wall at Madison Public Market",
+    src: "/images/donate/hero-origin.webp",
+    alt: "Origin Story mural with fruit basket on a tiled wall at Madison Public Market",
   },
 } as const;
 
@@ -37,7 +37,7 @@ export const givebutter = {
   brandName: "Madison Public Market",
   tagline: "Equity Through Entrepreneurship",
   logo: {
-    src: "/images/donate/foundation-logo.webp",
-    alt: "Madison Public Market Foundation logo",
+    src: "/images/logo-square.png",
+    alt: "Madison Public Market logo — MSN, P with star, and M color stamp",
   },
 } as const;

@@ -1,10 +1,11 @@
 /**
  * Global design tokens.
  *
- * Source of truth: WordPress/Elementor Site Settings (post-6.css kit) + live homepage.
- * Figma (Home frame 2342:6550) is aligned where values match; WP wins on conflicts.
+ * Typography source of truth (sitewide):
+ * - Hero Header (text-style-secondary): Koulen 400 — 50px mobile / 100px tablet+
+ * - Large Header (text-style-primary): Koulen 400 — 48px mobile / 64px tablet+
+ * - Body (text-style-body): Arial 400 — 16px mobile / 20px tablet+
  *
- * Notable conflict: Figma body face is Avenir; WP uses Roboto — we use Roboto.
  * Elementor breakpoints: mobile ≤767px, tablet ≤1024px, desktop ≥1025px.
  */
 
@@ -24,34 +25,35 @@
   --mpm-accent-thickness: 10px;
   --mpm-accent-gap: 11px;
 
-  /* Typography families (set via next/font CSS variables on <html>) */
+  /* Shared page hero height (all pages except home) */
+  --mpm-page-hero-height: 50vh;
+
+  /* Typography families */
   --font-display: var(--font-koulen), "Koulen", sans-serif;
-  --font-body: var(--font-roboto), "Roboto", sans-serif;
+  --font-body: Arial, Helvetica, sans-serif;
   --font-number: var(--font-lalezar), "Lalezar", sans-serif;
 
-  /* Text style sizes — mobile first; body min 16px mobile / 18px desktop */
-  --text-primary-size: 1.68rem; /* ~26.88px */
-  --text-secondary-size: 2.0425rem; /* ~32.68px */
-  --text-body-size: 1rem; /* 16px mobile minimum */
+  /* Mobile-first type scale */
+  --text-primary-size: 3rem; /* Large Header 48px */
+  --text-secondary-size: 3.125rem; /* Hero Header 50px */
+  --text-body-size: 1rem; /* Body 16px */
   --text-nav-size: 1.25rem; /* 20px */
-  --text-secondary-line-height: 1.2;
+  --text-secondary-line-height: 1;
 }
 
 @media (min-width: 768px) {
   :root {
-    --text-primary-size: 2rem; /* 32px tablet */
-    --text-secondary-size: 2.933rem; /* ~46.93px */
-    --text-body-size: 1.125rem; /* 18px */
+    --text-primary-size: 4rem; /* Large Header 64px */
+    --text-secondary-size: 6.25rem; /* Hero Header 100px */
+    --text-body-size: 1.25rem; /* Body 20px */
+    --text-secondary-line-height: 0.9;
   }
 }
 
-@media (min-width: 1025px) {
-  :root {
-    --text-primary-size: 4rem; /* 64px desktop */
-    --text-secondary-size: 5.9375rem; /* 95px */
-    --text-body-size: 1.125rem; /* 18px desktop minimum */
-    --text-secondary-line-height: 0.83;
-  }
+/* Full-bleed page heroes (excludes home) — shared height */
+.page-hero {
+  height: var(--mpm-page-hero-height);
+  min-height: var(--mpm-page-hero-height);
 }
 
 /* Named text styles — prefer these over ad-hoc sizes */
@@ -99,9 +101,8 @@
 .text-style-link {
   font-family: var(--font-body);
   font-size: var(--text-body-size);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1.4;
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-

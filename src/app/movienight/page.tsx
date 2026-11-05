@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { SiteFooter } from "@/components/home/SiteFooter";
 import { SiteHeader } from "@/components/home/SiteHeader";
 import { movieNight, movieNightPageMeta } from "@/content/movienight";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: movieNightPageMeta.title,
   description: movieNightPageMeta.description,
-};
+  path: "/movienight",
+  image: "/images/events/movies-auditorium.webp",
+  imageAlt: "Rows of empty seats in the Madison Public Market movie auditorium",
+});
 
 /**
  * Desktop layout: theater seats hero → two-col (logo | intro + upcoming movies).
@@ -17,21 +21,21 @@ export default function MovieNightPage() {
     <>
       <SiteHeader />
       <main id="main" className="flex-1">
-        <section className="relative isolate min-h-[280px] overflow-hidden md:min-h-[360px]">
+        <section className="page-hero relative isolate overflow-hidden">
           <Image
-            src="/images/events/auditorium.webp"
-            alt=""
+            src="/images/events/movies-auditorium.webp"
+            alt="Rows of empty seats in the Madison Public Market movie auditorium"
             fill
             className="object-cover"
             sizes="100vw"
             priority
           />
-          <div className="absolute inset-0 bg-primary/75" aria-hidden="true" />
-          <div className="relative mx-auto flex min-h-[280px] max-w-[1100px] flex-col justify-end gap-2 px-6 py-12 md:min-h-[360px] md:px-16 md:py-16">
-            <h1 className="font-[family-name:var(--font-display)] text-[clamp(2rem,6vw,4.5rem)] leading-none text-text-inverse uppercase">
+          <div className="page-hero-overlay-brand absolute inset-0" aria-hidden="true" />
+          <div className="relative mx-auto flex h-full max-w-[1280px] flex-col items-start justify-end px-6 py-12 md:px-16 md:py-16">
+            <h1 className="text-style-secondary leading-none text-text-inverse">
               {movieNight.title}
             </h1>
-            <p className="font-[family-name:var(--font-display)] text-[clamp(1.25rem,3vw,2rem)] uppercase leading-tight text-text-inverse">
+            <p className="mt-3 inline-block rounded-md bg-mpm-text/55 px-3 py-1.5 font-[family-name:var(--font-body)] text-base font-medium text-text-inverse md:text-lg">
               {movieNight.subtitle}
             </p>
           </div>
@@ -39,13 +43,13 @@ export default function MovieNightPage() {
 
         <section className="bg-secondary px-6 py-12 md:px-16 md:py-16">
           <div className="mx-auto grid max-w-[1200px] items-start gap-10 lg:grid-cols-2 lg:gap-14">
-            <div className="relative mx-auto aspect-square w-full max-w-[420px] lg:mx-0">
+            <div className="relative mx-auto aspect-[1275/900] w-full max-w-[520px] lg:mx-0">
               <Image
                 src={movieNight.image.src}
                 alt={movieNight.image.alt}
                 fill
                 className="object-contain"
-                sizes="420px"
+                sizes="(max-width: 1024px) 100vw, 520px"
               />
             </div>
 
@@ -59,23 +63,20 @@ export default function MovieNightPage() {
                 </p>
               ))}
 
-              <h2 className="mt-10 font-[family-name:var(--font-display)] text-[clamp(1.5rem,3vw,2.25rem)] uppercase text-mpm-text">
+              <h2 className="mt-10 font-[family-name:var(--font-body)] text-lg font-semibold text-mpm-text md:text-xl">
                 {movieNight.upcomingTitle}
               </h2>
-              <ul className="mt-6 space-y-4">
+              <ul className="mt-6 space-y-5">
                 {movieNight.showtimes.map((show) => (
-                  <li
-                    key={`${show.movie}-${show.date}`}
-                    className="border-l-[length:var(--mpm-accent-thickness)] border-primary bg-surface px-5 py-4"
-                  >
-                    <p className="text-style-body text-mpm-text">
-                      <span className="font-medium">Movie:</span> {show.movie}
+                  <li key={`${show.movie}-${show.date}`} className="text-style-body text-mpm-text">
+                    <p>
+                      <strong className="font-bold">Movie:</strong> {show.movie}
                     </p>
-                    <p className="text-style-body text-mpm-text">
-                      <span className="font-medium">Date:</span> {show.date}
+                    <p>
+                      <strong className="font-bold">Date:</strong> {show.date}
                     </p>
-                    <p className="text-style-body text-mpm-text">
-                      <span className="font-medium">Time:</span> {show.time}
+                    <p>
+                      <strong className="font-bold">Time:</strong> {show.time}
                     </p>
                   </li>
                 ))}

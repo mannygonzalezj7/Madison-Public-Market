@@ -16,10 +16,11 @@ export function MerchantDetailView({ merchant }: { merchant: Merchant }) {
     ? merchant.gallery
     : [{ src: merchant.image.src, alt: merchant.image.alt }];
 
-  const gallerySlots = [...gallery];
-  while (gallerySlots.length < 4) {
-    gallerySlots.push(gallery[gallerySlots.length % gallery.length]);
-  }
+  const hasSocial =
+    Boolean(merchant.social?.instagram) ||
+    Boolean(merchant.social?.facebook) ||
+    Boolean(merchant.social?.google) ||
+    Boolean(merchant.website);
 
   return (
     <section className="relative isolate px-6 py-16 md:px-16 md:py-32">
@@ -53,7 +54,7 @@ export function MerchantDetailView({ merchant }: { merchant: Merchant }) {
                     sizes="100px"
                   />
                 </div>
-                <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,6vw,4rem)] leading-none text-mpm-text uppercase">
+                <h1 className="text-style-primary leading-none text-mpm-text">
                   {merchant.name}
                 </h1>
               </div>
@@ -64,30 +65,28 @@ export function MerchantDetailView({ merchant }: { merchant: Merchant }) {
                 </h2>
                 {merchant.about ? (
                   <p className="text-style-body text-mpm-text">{merchant.about}</p>
-                ) : (
-                  <p className="text-style-body text-mpm-text/70">
-                    [CONFIRM WITH STEVE: merchant description]
-                  </p>
-                )}
+                ) : null}
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-              {gallerySlots.slice(0, 4).map((image, index) => (
-                <div
-                  key={`${image.src}-${index}`}
-                  className="relative aspect-[300/209] overflow-hidden border-[5px] border-accent"
-                >
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 640px) 100vw, 300px"
-                  />
-                </div>
-              ))}
-            </div>
+            {gallery.length > 0 ? (
+              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+                {gallery.map((image, index) => (
+                  <div
+                    key={`${image.src}-${index}`}
+                    className="relative aspect-[300/209] overflow-hidden border-[5px] border-accent"
+                  >
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 640px) 100vw, 300px"
+                    />
+                  </div>
+                ))}
+              </div>
+            ) : null}
           </div>
 
           <aside className="w-full shrink-0 rounded-lg bg-surface px-7 py-8 lg:w-[300px]">
@@ -95,11 +94,7 @@ export function MerchantDetailView({ merchant }: { merchant: Merchant }) {
               <SidebarBlock title="Location">
                 {merchant.location ? (
                   <p className="text-style-body text-mpm-text">{merchant.location}</p>
-                ) : (
-                  <p className="text-style-body text-mpm-text/70">
-                    [CONFIRM WITH STEVE: stall number]
-                  </p>
-                )}
+                ) : null}
               </SidebarBlock>
 
               <SidebarBlock title="Hours Of Operation">
@@ -111,40 +106,43 @@ export function MerchantDetailView({ merchant }: { merchant: Merchant }) {
                       </p>
                     ))}
                   </div>
-                ) : (
-                  <p className="text-style-body text-mpm-text/70">
-                    [CONFIRM WITH STEVE: hours of operation]
-                  </p>
-                )}
+                ) : null}
               </SidebarBlock>
 
-              <SidebarBlock title="Contact & Links">
-                <ul className="flex flex-col gap-4">
-                  {contactLinks.map(({ key, label }) => {
-                    const href = merchant.social?.[key];
-                    if (!href) return null;
-                    return (
-                      <li key={key}>
+              {hasSocial ? (
+                <SidebarBlock title="Contact & Links">
+                  <ul className="flex flex-col gap-4">
+                    {merchant.website ? (
+                      <li>
                         <a
-                          href={href}
+                          href={merchant.website}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-style-body inline-flex items-center gap-2 text-mpm-text underline underline-offset-4 hover:text-primary"
                         >
-                          {label}
+                          Website
                         </a>
                       </li>
-                    );
-                  })}
-                  {!merchant.social?.instagram &&
-                  !merchant.social?.facebook &&
-                  !merchant.social?.google ? (
-                    <li className="text-style-body text-mpm-text/70">
-                      [CONFIRM WITH STEVE: social links]
-                    </li>
-                  ) : null}
-                </ul>
-              </SidebarBlock>
+                    ) : null}
+                    {contactLinks.map(({ key, label }) => {
+                      const href = merchant.social?.[key];
+                      if (!href) return null;
+                      return (
+                        <li key={key}>
+                          <a
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-style-body inline-flex items-center gap-2 text-mpm-text underline underline-offset-4 hover:text-primary"
+                          >
+                            {label}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </SidebarBlock>
+              ) : null}
             </div>
           </aside>
         </div>

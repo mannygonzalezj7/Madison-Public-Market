@@ -80,7 +80,7 @@ export const staff = [
       "She is motivated by her passion for our local food system and supporting Wisconsin producers. Before working in markets, Rachel spent time as a researcher supporting potato breeding efforts at the University of Minnesota. She hopes to provide meaningful opportunities for local vendors, and looks forward to contributing to a vibrant marketplace.",
     ],
     image: {
-      src: "/images/leadership/rachel.jpg",
+      src: "/images/leadership/rachel-figueroa.jpg",
       alt: "Portrait of Rachel Figueroa, Vendor Relationship Manager",
     },
   },

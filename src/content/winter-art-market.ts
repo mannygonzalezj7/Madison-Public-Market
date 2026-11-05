@@ -1,6 +1,5 @@
 /**
  * Winter Art Market — https://madisonpublicmarket.org/winter-art-market/
- * Future: Supabase `events` / `artwork_programs` rows.
  */
 
 export const winterArtMarketPageMeta = {
@@ -11,23 +10,37 @@ export const winterArtMarketPageMeta = {
 
 export const winterArtMarket = {
   title: "2026 Winter Art Market",
-  headline: "Bring Your Craft to the First-Ever Winter Art Market!",
-  body: "Join us at the Madison Public Market on Saturday, November 14 for our inaugural Winter Art Market — a vibrant indoor showcase celebrating local makers, artists, and craftspeople right before the holidays.",
+  headline: "Join Us for the First-Ever Winter Art Market!",
+  paragraphs: [
+    {
+      parts: [
+        { text: "Join us at the Madison Public Market on " },
+        { text: "Saturday, November 14", bold: true },
+        { text: " for our inaugural " },
+        { text: "Winter Art Market", bold: true },
+        {
+          text: "—a vibrant indoor showcase celebrating local makers, artists, and craftspeople right before the holiday season.",
+        },
+      ],
+    },
+    {
+      parts: [
+        {
+          text: "We’re bringing together a diverse community of creative entrepreneurs to offer shoppers one-of-a-kind, handmade goods—from ceramics, jewelry, and textiles to fine art and woodworking.",
+        },
+      ],
+    },
+  ],
+  hero: {
+    src: "/images/artwork/gallery/briana-richardson-web.jpg",
+    alt: "Floral painting by Briana Richardson",
+  },
   image: {
-    src: "/images/artwork/winter-art-market.png",
-    alt: "Winter Art Market promotional graphic",
+    src: "/images/updates/art-girls.png",
+    alt: "Visitors browsing handmade glassware at an art market stall",
   },
   details: [
     { label: "When", value: "Saturday, November 14, 11:00 AM – 4:00 PM" },
     { label: "Where", value: "Madison Public Market (202 N. First Street)" },
-    { label: "Booth Rates", value: "$25 (8'x8') | $35 (10'x10')" },
-    { label: "Application Deadline", value: "October 27" },
   ],
-  cta: {
-    label: "Info and application",
-    href: "https://airtable.com/appmhsRHXEF5SCjF5/pagzRGInxjc3vyA7w/form",
-  },
-  ctaBand: {
-    title: "Learn More and Apply Today",
-  },
 } as const;

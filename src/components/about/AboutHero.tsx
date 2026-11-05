@@ -3,7 +3,7 @@ import { aboutHero } from "@/content/about";
 
 export function AboutHero() {
   return (
-    <section className="relative isolate min-h-[280px] overflow-hidden md:min-h-[381px]">
+    <section className="page-hero relative isolate overflow-hidden">
       <Image
         src={aboutHero.image.src}
         alt={aboutHero.image.alt}
@@ -13,14 +13,14 @@ export function AboutHero() {
         sizes="100vw"
       />
       <div
-        className="absolute inset-0 bg-primary/75"
+        className="page-hero-overlay-brand absolute inset-0"
         aria-hidden="true"
       />
-      <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col justify-end gap-5 px-8 pb-12 pt-24 md:px-16 md:pb-16 md:pt-40">
-        <h1 className="font-[family-name:var(--font-display)] text-[clamp(3rem,8vw,5.95rem)] leading-[0.83] text-text-inverse uppercase">
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-[1280px] flex-col justify-end px-6 pb-12 md:px-16 md:pb-16">
+        <h1 className="text-style-secondary leading-none text-text-inverse">
           {aboutHero.title}
         </h1>
-        <p className="max-w-xl font-[family-name:var(--font-body)] text-lg font-bold text-text-inverse md:text-2xl md:leading-tight">
+        <p className="text-style-body mt-3 max-w-xl font-medium text-text-inverse">
           {aboutHero.subtitle}
         </p>
       </div>

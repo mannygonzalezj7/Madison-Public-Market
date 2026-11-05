@@ -15,7 +15,7 @@ import {
 export function BecomeVendorView() {
   return (
     <>
-      <section className="relative isolate min-h-[280px] overflow-hidden md:min-h-[360px]">
+      <section className="page-hero relative isolate overflow-hidden">
         <Image
           src={becomeVendorHero.image.src}
           alt={becomeVendorHero.image.alt}
@@ -24,12 +24,12 @@ export function BecomeVendorView() {
           sizes="100vw"
           priority
         />
-        <div className="absolute inset-0 bg-mpm-text/45" aria-hidden="true" />
-        <div className="relative mx-auto flex min-h-[280px] max-w-[1280px] flex-col justify-end px-6 py-12 md:min-h-[360px] md:px-16 md:py-16">
-          <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.75rem,7vw,5.5rem)] leading-none text-text-inverse uppercase">
+        <div className="page-hero-overlay absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto flex h-full max-w-[1280px] flex-col justify-end px-6 py-12 md:px-16 md:py-16">
+          <h1 className="text-style-secondary leading-none text-text-inverse">
             {becomeVendorHero.title}
           </h1>
-          <p className="mt-3 max-w-2xl font-[family-name:var(--font-body)] text-lg text-text-inverse md:text-xl">
+          <p className="text-style-body mt-3 max-w-2xl text-text-inverse">
             {becomeVendorHero.subtitle}
           </p>
         </div>
@@ -88,7 +88,7 @@ export function BecomeVendorView() {
               } border-b-[6px] border-yellow`}
             >
               <div className="mx-auto flex max-w-[900px] flex-col items-center gap-6 text-center">
-                <h2 className="font-[family-name:var(--font-display)] text-[clamp(1.5rem,3.5vw,2.5rem)] leading-none text-text-inverse uppercase">
+                <h2 className="whitespace-pre-line text-style-secondary leading-none text-text-inverse">
                   {band.title}
                 </h2>
                 <ButtonLink

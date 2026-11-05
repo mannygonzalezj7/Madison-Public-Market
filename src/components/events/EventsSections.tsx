@@ -10,7 +10,7 @@ import {
 
 export function EventsHero() {
   return (
-    <section className="relative isolate min-h-[280px] overflow-hidden md:min-h-[368px]">
+    <section className="page-hero relative isolate overflow-hidden">
       <Image
         src={eventsHero.image.src}
         alt={eventsHero.image.alt}
@@ -19,12 +19,12 @@ export function EventsHero() {
         sizes="100vw"
         priority
       />
-      <div className="absolute inset-0 bg-mpm-text/40" aria-hidden="true" />
-      <div className="relative mx-auto flex min-h-[280px] max-w-[1280px] flex-col justify-end px-6 py-12 md:min-h-[368px] md:px-16 md:py-16">
-        <h1 className="font-[family-name:var(--font-display)] text-[clamp(3rem,8vw,5.5rem)] leading-none text-text-inverse uppercase">
+      <div className="page-hero-overlay absolute inset-0" aria-hidden="true" />
+      <div className="relative mx-auto flex h-full max-w-[1280px] flex-col justify-end px-6 py-12 md:px-16 md:py-16">
+        <h1 className="text-style-secondary leading-none text-text-inverse">
           {eventsHero.title}
         </h1>
-        <p className="mt-2 max-w-xl font-[family-name:var(--font-body)] text-lg font-medium text-text-inverse md:text-xl">
+        <p className="text-style-body mt-2 max-w-xl font-medium text-text-inverse">
           {eventsHero.subtitle}
         </p>
       </div>
@@ -66,6 +66,9 @@ export function UpcomingEventsSection() {
                 <ButtonLink
                   href={event.href}
                   className="w-full px-6 text-sm md:text-base"
+                  {...(event.href.startsWith("http")
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
                 >
                   Click for more info!
                 </ButtonLink>

@@ -61,6 +61,7 @@ function PrincipleCard({ item }: { item: GuidingPrinciple }) {
                 width={item.iconIsBadge ? 56 : 34}
                 height={item.iconIsBadge ? 56 : 34}
                 className="object-contain"
+                aria-hidden="true"
               />
             </div>
           ) : null}
@@ -113,6 +114,7 @@ function PrincipleCard({ item }: { item: GuidingPrinciple }) {
               width={34}
               height={34}
               className="object-contain"
+              aria-hidden="true"
             />
           </div>
         </div>
@@ -124,8 +126,8 @@ function PrincipleCard({ item }: { item: GuidingPrinciple }) {
 export function GuidingPrinciplesView() {
   return (
     <>
-      <section className="relative overflow-hidden bg-yellow px-6 py-12 md:min-h-[404px] md:px-16 md:py-16">
-        <div className="relative z-10 mx-auto flex max-w-[1173px] flex-col gap-8 lg:flex-row lg:items-center">
+      <section className="page-hero relative overflow-hidden bg-yellow px-6 md:px-16">
+        <div className="relative z-10 mx-auto flex h-full max-w-[1173px] flex-col justify-center gap-8 py-12 lg:flex-row lg:items-center md:py-16">
           <div className="max-w-[560px] text-text-inverse">
             <Link
               href="/about"
@@ -137,9 +139,10 @@ export function GuidingPrinciplesView() {
                 alt=""
                 width={50}
                 height={50}
+                aria-hidden="true"
               />
             </Link>
-            <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,7vw,5.95rem)] leading-[0.83] uppercase">
+            <h1 className="text-style-secondary leading-none uppercase">
               {guidingPrinciplesHero.title}
             </h1>
             <p className="mt-4 font-[family-name:var(--font-body)] text-base font-medium md:text-lg">
@@ -154,6 +157,7 @@ export function GuidingPrinciplesView() {
               className="object-contain object-right"
               sizes="(max-width: 1024px) 420px, 640px"
               priority
+              aria-hidden="true"
             />
           </div>
         </div>

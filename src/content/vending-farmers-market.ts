@@ -25,8 +25,8 @@ export const vendingFarmersMarket = {
   ],
   guidelines: {
     title: "Review farmers' market guidelines before applying",
-    label: "Apply today",
-    href: "https://madisonpublicmarket.org/farmers-market-vendor-guide-nov-dec-26/",
+    label: "Nov – Dec 2026 Guidelines",
+    href: "/docs/farmers-market-vendor-guide-nov-dec-26.pdf",
   },
   apply: {
     title: "Fill out an application today!",
