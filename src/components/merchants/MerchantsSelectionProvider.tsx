@@ -11,9 +11,7 @@ import {
 import {
   defaultMapMerchantSlug,
   getMerchantStallIds,
-  getMerchantsWithDetails,
   merchantCategories,
-  merchants,
   type Merchant,
   type MerchantCategory,
 } from "@/content/merchants";
@@ -46,29 +44,39 @@ export function useMerchantsSelection() {
   return context;
 }
 
-function findMerchantByStall(stallId: string) {
-  return (
-    merchants.find((merchant) =>
-      getMerchantStallIds(merchant).includes(stallId),
-    ) ?? null
-  );
-}
-
-function findMerchantBySlug(slug: string) {
-  return merchants.find((merchant) => merchant.slug === slug) ?? null;
-}
-
 export function MerchantsSelectionProvider({
   children,
+  merchants,
 }: {
   children: ReactNode;
+  merchants: Merchant[];
 }) {
+  const findMerchantByStall = useCallback(
+    (stallId: string) =>
+      merchants.find((merchant) =>
+        getMerchantStallIds(merchant).includes(stallId),
+      ) ?? null,
+    [merchants],
+  );
+
+  const findMerchantBySlug = useCallback(
+    (slug: string) =>
+      merchants.find((merchant) => merchant.slug === slug) ?? null,
+    [merchants],
+  );
+
   const [selectedStallId, setSelectedStallId] = useState<string | null>(() => {
-    const merchant = findMerchantBySlug(defaultMapMerchantSlug);
+    const merchant =
+      merchants.find((item) => item.slug === defaultMapMerchantSlug) ??
+      merchants[0] ??
+      null;
     return merchant ? (getMerchantStallIds(merchant)[0] ?? null) : null;
   });
   const [selectedMerchantSlug, setSelectedMerchantSlug] = useState<string>(
-    defaultMapMerchantSlug,
+    () =>
+      merchants.some((item) => item.slug === defaultMapMerchantSlug)
+        ? defaultMapMerchantSlug
+        : (merchants[0]?.slug ?? ""),
   );
   const [activeCategory, setActiveCategory] = useState<
     MerchantCategory | "all"
@@ -78,7 +86,7 @@ export function MerchantsSelectionProvider({
   const selectedMerchant = useMemo(() => {
     if (!selectedMerchantSlug) return null;
     return findMerchantBySlug(selectedMerchantSlug) ?? null;
-  }, [selectedMerchantSlug]);
+  }, [findMerchantBySlug, selectedMerchantSlug]);
 
   const filteredMerchants = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -92,28 +100,30 @@ export function MerchantsSelectionProvider({
         merchant.slug.includes(query);
       return matchesCategory && matchesQuery;
     });
-  }, [activeCategory, searchQuery]);
+  }, [activeCategory, merchants, searchQuery]);
 
-  const selectStall = useCallback((stallId: string) => {
-    setSelectedStallId(stallId);
-    const assigned = findMerchantByStall(stallId);
-    if (assigned) {
-      setSelectedMerchantSlug(assigned.slug);
-    } else {
-      setSelectedMerchantSlug("");
-    }
-  }, []);
+  const selectStall = useCallback(
+    (stallId: string) => {
+      setSelectedStallId(stallId);
+      const assigned = findMerchantByStall(stallId);
+      setSelectedMerchantSlug(assigned?.slug ?? "");
+    },
+    [findMerchantByStall],
+  );
 
-  const selectMerchant = useCallback((slug: string) => {
-    setSelectedMerchantSlug(slug);
-    const merchant = findMerchantBySlug(slug);
-    const stallIds = merchant ? getMerchantStallIds(merchant) : [];
-    setSelectedStallId(stallIds[0] ?? null);
-  }, []);
+  const selectMerchant = useCallback(
+    (slug: string) => {
+      setSelectedMerchantSlug(slug);
+      const merchant = findMerchantBySlug(slug);
+      const stallIds = merchant ? getMerchantStallIds(merchant) : [];
+      setSelectedStallId(stallIds[0] ?? null);
+    },
+    [findMerchantBySlug],
+  );
 
   const value = useMemo(
     () => ({
-      merchants: getMerchantsWithDetails(),
+      merchants,
       categories: merchantCategories,
       selectedStallId,
       selectedMerchant,
@@ -128,6 +138,7 @@ export function MerchantsSelectionProvider({
     [
       activeCategory,
       filteredMerchants,
+      merchants,
       searchQuery,
       selectMerchant,
       selectStall,
@@ -140,12 +151,6 @@ export function MerchantsSelectionProvider({
     <MerchantsSelectionContext.Provider value={value}>
       {children}
     </MerchantsSelectionContext.Provider>
-  );
-}
-
-export function getAssignedStallIds() {
-  return new Set(
-    merchants.flatMap((merchant) => getMerchantStallIds(merchant)),
   );
 }
 

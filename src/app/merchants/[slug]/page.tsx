@@ -5,26 +5,34 @@ import { MerchantDetailView } from "@/components/merchants/MerchantDetailView";
 import { SiteFooter } from "@/components/home/SiteFooter";
 import { SiteHeader } from "@/components/home/SiteHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getMerchantBySlug, merchants } from "@/content/merchants";
+import {
+  getAdjacentFromList,
+  getMerchantBySlug,
+  getMerchants,
+  getMerchantSlugs,
+} from "@/lib/content/get-merchants";
 import {
   buildBreadcrumbJsonLd,
   buildMerchantJsonLd,
   createPageMetadata,
 } from "@/lib/seo";
 
+export const revalidate = 300;
+
 type MerchantPageProps = {
   params: Promise<{ slug: string }>;
 };
 
 export async function generateStaticParams() {
-  return merchants.map((merchant) => ({ slug: merchant.slug }));
+  const slugs = await getMerchantSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: MerchantPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const merchant = getMerchantBySlug(slug);
+  const merchant = await getMerchantBySlug(slug);
 
   if (!merchant) {
     return { title: "Merchant Not Found | Madison Public Market" };
@@ -45,11 +53,16 @@ export async function generateMetadata({
 
 export default async function MerchantDetailPage({ params }: MerchantPageProps) {
   const { slug } = await params;
-  const merchant = getMerchantBySlug(slug);
+  const [merchant, merchants] = await Promise.all([
+    getMerchantBySlug(slug),
+    getMerchants(),
+  ]);
 
   if (!merchant) {
     notFound();
   }
+
+  const adjacent = getAdjacentFromList(merchants, merchant.slug);
 
   return (
     <>
@@ -64,7 +77,12 @@ export default async function MerchantDetailPage({ params }: MerchantPageProps) 
       <SiteHeader />
       <main id="main" className="flex-1">
         <MerchantDetailView merchant={merchant} />
-        <MerchantAdjacentNav slug={merchant.slug} />
+        {adjacent ? (
+          <MerchantAdjacentNav
+            previous={adjacent.previous}
+            next={adjacent.next}
+          />
+        ) : null}
       </main>
       <SiteFooter />
     </>

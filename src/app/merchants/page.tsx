@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { createPageMetadata } from "@/lib/seo";
 import { ComingSoonSection } from "@/components/merchants/ComingSoonSection";
 import { MarketMapSection } from "@/components/merchants/MarketMapSection";
 import { MerchantsDirectorySection } from "@/components/merchants/MerchantsDirectorySection";
@@ -8,6 +7,10 @@ import { MerchantsSelectionProvider } from "@/components/merchants/MerchantsSele
 import { SiteFooter } from "@/components/home/SiteFooter";
 import { SiteHeader } from "@/components/home/SiteHeader";
 import { merchantsPageMeta } from "@/content/merchants";
+import { getMerchants } from "@/lib/content/get-merchants";
+import { createPageMetadata } from "@/lib/seo";
+
+export const revalidate = 300;
 
 export const metadata: Metadata = createPageMetadata({
   title: merchantsPageMeta.title,
@@ -17,15 +20,17 @@ export const metadata: Metadata = createPageMetadata({
   imageAlt: "Shoppers and vendors inside Madison Public Market hall",
 });
 
-export default function MerchantsPage() {
+export default async function MerchantsPage() {
+  const merchants = await getMerchants();
+
   return (
     <>
       <SiteHeader />
-      <MerchantsSelectionProvider>
+      <MerchantsSelectionProvider merchants={merchants}>
         <main id="main" className="flex-1">
           <MerchantsHero />
           <MarketMapSection />
-          <MerchantsDirectorySection />
+          <MerchantsDirectorySection merchants={merchants} />
           <ComingSoonSection />
         </main>
       </MerchantsSelectionProvider>

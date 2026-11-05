@@ -1,9 +1,10 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { hasSupabaseEnv } from "@/lib/supabase/env";
 
 /**
- * Server Supabase client. Homepage content is still static (see CONTENT.md);
- * wire queries here when migrating off hardcoded content.
+ * Server Supabase client. Throws if env is missing — prefer tryCreateClient()
+ * from public loaders that fall back to static content.
  */
 export async function createClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -33,4 +34,14 @@ export async function createClient() {
       },
     },
   });
+}
+
+/** Returns null when Supabase is not configured (static fallback path). */
+export async function tryCreateClient() {
+  if (!hasSupabaseEnv()) return null;
+  try {
+    return await createClient();
+  } catch {
+    return null;
+  }
 }

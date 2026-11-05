@@ -2,13 +2,13 @@
 
 import { useMerchantsSelection } from "@/components/merchants/MerchantsSelectionProvider";
 import { marketMapMeta, marketStalls } from "@/content/market-map";
-import { getMerchantStallIds, merchants } from "@/content/merchants";
+import { getMerchantStallIds } from "@/content/merchants";
 
 const { width: MAP_W, height: MAP_H, src: MAP_SRC, alt: MAP_ALT } =
   marketMapMeta.floorPlan;
 
 export function InteractiveMarketMap() {
-  const { selectedStallId, selectStall } = useMerchantsSelection();
+  const { selectedStallId, selectStall, merchants } = useMerchantsSelection();
 
   const stallToMerchant = new Map<string, string>();
   for (const merchant of merchants) {

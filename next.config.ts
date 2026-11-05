@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
         hostname: "madisonpublicmarket.org",
         pathname: "/wp-content/uploads/**",
       },
+      {
+        protocol: "https",
+        hostname: "fiufvuunqtdbqoxhfbyh.supabase.co",
+        pathname: "/storage/v1/object/public/**",
+      },
     ],
   },
   async redirects() {

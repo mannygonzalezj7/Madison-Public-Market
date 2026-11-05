@@ -1,31 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  getMerchantHref,
-  merchantDirectoryOrder,
+import { getMerchantHref, type Merchant } from "@/content/merchants";
+import { splitDirectoryGroups } from "@/lib/content/get-merchants";
+
+export function MerchantsDirectorySection({
   merchants,
-  type Merchant,
-} from "@/content/merchants";
-
-/** Order and grouping match https://madisonpublicmarket.org/our-merchants/ */
-const foodMerchantSlugs = merchantDirectoryOrder.slice(0, 6);
-const retailMerchantSlugs = merchantDirectoryOrder.slice(6);
-
-function merchantsFromSlugs(slugs: readonly string[]): Merchant[] {
-  return slugs
-    .map((slug) => merchants.find((merchant) => merchant.slug === slug))
-    .filter((merchant): merchant is Merchant => Boolean(merchant));
-}
-
-export function MerchantsDirectorySection() {
-  const foodMerchants = merchantsFromSlugs(foodMerchantSlugs);
-  const retailMerchants = merchantsFromSlugs(retailMerchantSlugs);
+}: {
+  merchants: Merchant[];
+}) {
+  const { food, retail } = splitDirectoryGroups(merchants);
 
   return (
     <section className="bg-secondary px-6 py-12 md:px-16 md:py-16">
       <div className="mx-auto flex max-w-[960px] flex-col gap-14 md:gap-16">
-        <MerchantGroup title="Food Merchants" merchants={foodMerchants} />
-        <MerchantGroup title="Retail Merchants" merchants={retailMerchants} />
+        <MerchantGroup title="Food Merchants" merchants={food} />
+        <MerchantGroup title="Retail Merchants" merchants={retail} />
       </div>
     </section>
   );
@@ -38,6 +27,8 @@ function MerchantGroup({
   title: string;
   merchants: Merchant[];
 }) {
+  if (!merchants.length) return null;
+
   return (
     <div>
       <h2 className="font-[family-name:var(--font-display)] text-[clamp(1.75rem,4vw,2.5rem)] uppercase text-mpm-text">

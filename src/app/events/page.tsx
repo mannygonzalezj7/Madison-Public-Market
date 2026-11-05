@@ -7,12 +7,15 @@ import {
 import { SiteFooter } from "@/components/home/SiteFooter";
 import { SiteHeader } from "@/components/home/SiteHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { eventsPageMeta, upcomingEvents } from "@/content/events";
+import { eventsPageMeta } from "@/content/events";
+import { getEvents } from "@/lib/content/get-events";
 import {
   buildBreadcrumbJsonLd,
   buildEventListJsonLd,
   createPageMetadata,
 } from "@/lib/seo";
+
+export const revalidate = 300;
 
 export const metadata: Metadata = createPageMetadata({
   title: eventsPageMeta.title,
@@ -22,10 +25,12 @@ export const metadata: Metadata = createPageMetadata({
   imageAlt: "Community gathering inside Madison Public Market",
 });
 
-export default function EventsPage() {
+export default async function EventsPage() {
+  const events = await getEvents();
+
   return (
     <>
-      <JsonLd data={buildEventListJsonLd(upcomingEvents.items)} />
+      <JsonLd data={buildEventListJsonLd(events)} />
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
@@ -35,7 +40,7 @@ export default function EventsPage() {
       <SiteHeader />
       <main id="main" className="flex-1">
         <EventsHero />
-        <UpcomingEventsSection />
+        <UpcomingEventsSection events={events} />
         <RentEventSpaceSection />
       </main>
       <SiteFooter />

@@ -20,12 +20,11 @@ export async function getHomeContent(): Promise<HomeContent> {
   }
 
   try {
-    // Lazy import so builds without Supabase env never touch the client.
-    const { createClient } = await import("@/lib/supabase/server");
-    const supabase = await createClient();
+    const { tryCreatePublicClient } = await import("@/lib/supabase/public");
+    const supabase = tryCreatePublicClient();
+    if (!supabase) return staticHome;
 
-    // Placeholder queries — tables will be created in a later migration.
-    // Until then, any error/empty result falls back to static content.
+    // Optional: market_hours table may not exist yet — fall back silently.
     const { data: hours, error: hoursError } = await supabase
       .from("market_hours")
       .select("label, closed_note, rows")

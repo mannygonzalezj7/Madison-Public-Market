@@ -5,7 +5,7 @@ import {
   formatEventDateTime,
   rentEventSpace,
   sortEventsByDate,
-  upcomingEvents,
+  type UpcomingEvent,
 } from "@/content/events";
 
 export function EventsHero() {
@@ -32,8 +32,12 @@ export function EventsHero() {
   );
 }
 
-export function UpcomingEventsSection() {
-  const events = sortEventsByDate(upcomingEvents.items);
+export function UpcomingEventsSection({
+  events: eventsProp,
+}: {
+  events: UpcomingEvent[];
+}) {
+  const events = sortEventsByDate(eventsProp);
 
   return (
     <section id="upcoming" className="bg-secondary px-6 py-12 md:px-16 md:py-16">

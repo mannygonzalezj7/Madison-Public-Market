@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  getMerchantBySlug,
   getMerchantCardImage,
   getMerchantHref,
 } from "@/content/merchants";
@@ -37,8 +36,7 @@ export function MerchantCard({
   merchant: Merchant;
   selected: boolean;
 }) {
-  const fullMerchant = getMerchantBySlug(merchant.slug) ?? merchant;
-  const cardImage = getMerchantCardImage(fullMerchant);
+  const cardImage = getMerchantCardImage(merchant);
   const href = getMerchantHref(merchant.slug);
 
   return (
@@ -82,12 +80,12 @@ export function MerchantCard({
           href={href}
           className="font-[family-name:var(--font-body)] text-base font-medium text-mpm-text hover:underline"
         >
-          {fullMerchant.name}
+          {merchant.name}
         </Link>
 
         <div className="flex items-center gap-5">
           {socialIcons.map(({ key, src, label, size }) => {
-            const href = fullMerchant.social?.[key];
+            const href = merchant.social?.[key];
             if (!href) return null;
 
             return (
@@ -96,7 +94,7 @@ export function MerchantCard({
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${fullMerchant.name} on ${label}`}
+                aria-label={`${merchant.name} on ${label}`}
                 className="relative shrink-0"
                 style={{ width: size, height: size }}
               >
