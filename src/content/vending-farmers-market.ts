@@ -25,12 +25,20 @@ export const vendingFarmersMarket = {
   ],
   guidelines: {
     title: "Review farmers' market guidelines before applying",
-    label: "Nov – Dec 2026 Guidelines",
-    href: "/docs/farmers-market-vendor-guide-nov-dec-26.pdf",
+    buttons: [
+      {
+        label: "Nov – Dec 2026 Guidelines",
+        href: "/docs/farmers-market-vendor-guide-nov-dec-26.pdf",
+      },
+      {
+        label: "Jan – Feb 2027 guidelines",
+        href: "/docs/farmers-market-vendor-guide-jan-feb-27.pdf",
+      },
+    ],
   },
   apply: {
-    title: "Fill out an application today!",
+    title: "Fill out an application for the Jan – Feb farmers' market today!",
     label: "Apply today",
-    href: "https://airtable.com/appmhsRHXEF5SCjF5/pagP57cN14lVreWgJ/form",
+    href: "https://airtable.com/appmhsRHXEF5SCjF5/pagQ7EYzmFJhKaZcH/form",
   },
 } as const;

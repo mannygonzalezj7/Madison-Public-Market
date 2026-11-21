@@ -18,13 +18,13 @@ export function AboutSection() {
             <p className="text-style-body mt-4 max-w-[54ch] font-medium">
               {about.weDoThisByLabel}
             </p>
-            <ul className="text-style-body mt-3 max-w-[54ch] list-disc space-y-3 pl-5">
+            <div className="text-style-body mt-3 max-w-[54ch] space-y-3">
               {about.pillars.map((pillar) => (
-                <li key={pillar.title}>
+                <p key={pillar.title}>
                   <span className="font-bold">{pillar.title}</span> {pillar.body}
-                </li>
+                </p>
               ))}
-            </ul>
+            </div>
             <p className="text-style-body mt-4 max-w-[54ch]">{about.closing}</p>
             <ButtonLink href={about.cta.href} className="mt-6 w-full tablet:w-auto">
               {about.cta.label}

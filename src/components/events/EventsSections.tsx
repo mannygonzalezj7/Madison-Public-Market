@@ -57,19 +57,19 @@ export function UpcomingEventsSection({
                   sizes="(max-width: 1024px) 50vw, 360px"
                 />
               </div>
-              <h2 className="font-[family-name:var(--font-display)] text-2xl uppercase text-mpm-text md:text-3xl">
+              <h2 className="font-[family-name:var(--font-body)] text-xl font-bold text-mpm-text md:text-2xl">
                 {event.name}
               </h2>
               <p className="text-style-body mt-3 flex-1 text-mpm-text">
                 {event.description}
               </p>
-              <div className="mt-6 flex w-full flex-col gap-3">
-                <span className="flex w-full items-center justify-center rounded-full border-[3px] border-accent bg-secondary px-5 py-2 text-center font-[family-name:var(--font-body)] text-base font-medium text-accent">
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <span className="inline-flex items-center justify-center rounded-full border-[3px] border-accent bg-secondary px-5 py-2 text-center font-[family-name:var(--font-body)] text-base font-medium text-accent">
                   {formatEventDateTime(event)}
                 </span>
                 <ButtonLink
                   href={event.href}
-                  className="w-full px-6 text-sm md:text-base"
+                  className="px-6 text-sm md:text-base"
                   {...(event.href.startsWith("http")
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
@@ -89,7 +89,7 @@ export function RentEventSpaceSection() {
   return (
     <section className="bg-secondary px-6 py-12 md:px-16 md:py-16">
       <div className="mx-auto grid max-w-[1200px] items-center gap-10 lg:grid-cols-2 lg:gap-14">
-        <div className="relative aspect-[4/3] w-full overflow-hidden">
+        <div className="relative aspect-[4/3] w-full max-w-[360px] overflow-hidden">
           <Image
             src={rentEventSpace.image.src}
             alt={rentEventSpace.image.alt}
@@ -106,7 +106,7 @@ export function RentEventSpaceSection() {
             {rentEventSpace.body}{" "}
             <a
               href={`mailto:${rentEventSpace.email}`}
-              className="font-medium text-primary underline-offset-4 hover:underline"
+              className="font-medium text-mpm-text underline underline-offset-4"
             >
               {rentEventSpace.email}
             </a>

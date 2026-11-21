@@ -69,9 +69,22 @@ export const becomeVendorBands = [
   {
     title:
       "Apply to be a vendor at the small business saturday market\nSaturday Nov 28",
+    image: {
+      src: "/images/events/current/small-business-saturday-post.png",
+      alt: "Small Business Saturday pop-up market poster for Madison Public Market",
+    },
     cta: {
       label: "Apply today",
       href: "https://airtable.com/appmhsRHXEF5SCjF5/pagaN52A1rkuf6tuW/form",
+      external: true,
+    },
+  },
+  {
+    title:
+      "Apply to be a vendor at the Last-Call Holiday Haul\nSunday Dec 13",
+    cta: {
+      label: "Apply today",
+      href: "https://airtable.com/appmhsRHXEF5SCjF5/pagSbYsk4Ect9rgEL/form",
       external: true,
     },
   },

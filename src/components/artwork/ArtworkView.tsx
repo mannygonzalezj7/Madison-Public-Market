@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { NewsletterSection } from "@/components/about/NewsletterSection";
 import { AccentBar } from "@/components/ui/AccentBar";
-import { ButtonLink } from "@/components/ui/ButtonLink";
 import {
   artworkHero,
   artworkIntro,
@@ -79,9 +78,6 @@ export function ArtworkView() {
           <h2 className="text-style-primary text-mpm-text">
             {firstStreetGallery.title}
           </h2>
-          <p className="mt-2 font-[family-name:var(--font-body)] font-medium text-primary">
-            {firstStreetGallery.currentShow}
-          </p>
           <div className="mt-8 flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-12">
             <div className="flex-1">
               {firstStreetGallery.paragraphs.map((p) => (
@@ -92,13 +88,8 @@ export function ArtworkView() {
                   {p}
                 </p>
               ))}
-              <div className="mt-8">
-                <ButtonLink href="/artwork/first-street-gallery">
-                  View Gallery Works
-                </ButtonLink>
-              </div>
             </div>
-            <aside className="w-full shrink-0 border-[7px] border-accent bg-secondary p-6 lg:max-w-[420px]">
+            <aside className="w-full shrink-0 border-l-[10px] border-accent bg-secondary p-6 lg:max-w-[420px]">
               <p className="font-[family-name:var(--font-display)] text-lg uppercase text-mpm-text">
                 {firstStreetGallery.themesTitle}
               </p>
@@ -112,7 +103,7 @@ export function ArtworkView() {
         </div>
       </section>
 
-      <NewsletterSection />
+      <NewsletterSection variant="monthly" />
     </>
   );
 }

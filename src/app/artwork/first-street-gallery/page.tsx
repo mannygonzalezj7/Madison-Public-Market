@@ -80,25 +80,21 @@ export default function FirstStreetGalleryPage() {
                   key={`${work.artist}-${work.title}`}
                   className="flex flex-col border-[7px] border-accent bg-secondary"
                 >
-                  <div className="relative aspect-square w-full bg-surface">
+                  <div className="relative aspect-[3/4] w-full bg-secondary">
                     <Image
                       src={work.image}
                       alt={`${work.title} by ${work.artist}`}
                       fill
-                      className="object-cover"
+                      className="object-contain"
                       sizes="(max-width: 1024px) 50vw, 360px"
                     />
                   </div>
                   <div className="flex flex-1 flex-col px-4 py-4">
-                    <h3 className="font-[family-name:var(--font-display)] text-lg uppercase text-mpm-text">
+                    <h3 className="font-[family-name:var(--font-body)] text-xl font-bold text-mpm-text">
                       {work.title}
                     </h3>
-                    <p className="mt-1 font-[family-name:var(--font-body)] font-medium text-primary">
-                      {work.artist}
-                    </p>
-                    <p className="text-style-body mt-1 text-mpm-text">
-                      {work.meta}
-                    </p>
+                    <p className="text-style-body mt-2 text-mpm-text">{work.artist}</p>
+                    <p className="text-style-body text-mpm-text">{work.meta}</p>
                     <ButtonLink
                       href={work.purchaseUrl}
                       target="_blank"
@@ -111,13 +107,10 @@ export default function FirstStreetGalleryPage() {
                 </article>
               ))}
             </div>
-            <div className="mt-10 flex flex-wrap justify-center gap-4">
-              <ButtonLink href="/artwork">All Market Artwork</ButtonLink>
-            </div>
           </div>
         </section>
 
-        <NewsletterSection />
+        <NewsletterSection variant="monthly-button" />
       </main>
       <SiteFooter />
     </>

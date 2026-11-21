@@ -26,14 +26,16 @@ export default async function MerchantsPage() {
   return (
     <>
       <SiteHeader />
-      <MerchantsSelectionProvider merchants={merchants}>
-        <main id="main" className="flex-1">
-          <MerchantsHero />
-          <MarketMapSection />
-          <MerchantsDirectorySection merchants={merchants} />
-          <ComingSoonSection />
-        </main>
-      </MerchantsSelectionProvider>
+      <main id="main" className="flex-1">
+        <MerchantsHero />
+        <MerchantsSelectionProvider merchants={merchants}>
+          <div className="hidden desktop:block">
+            <MarketMapSection />
+          </div>
+        </MerchantsSelectionProvider>
+        <MerchantsDirectorySection merchants={merchants} />
+        <ComingSoonSection />
+      </main>
       <SiteFooter />
     </>
   );

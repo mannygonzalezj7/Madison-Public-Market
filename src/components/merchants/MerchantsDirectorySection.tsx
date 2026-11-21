@@ -31,7 +31,7 @@ function MerchantGroup({
 
   return (
     <div>
-      <h2 className="font-[family-name:var(--font-display)] text-[clamp(1.75rem,4vw,2.5rem)] uppercase text-mpm-text">
+      <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,5vw,3.5rem)] uppercase leading-none text-primary">
         {title}
       </h2>
       <ul className="mt-8 flex flex-col gap-10 md:gap-12">

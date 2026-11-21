@@ -67,18 +67,24 @@ export default function VendingFarmersMarketPage() {
           </div>
         </section>
 
-        <section className="border-y-[length:var(--mpm-accent-thickness)] border-primary bg-accent px-6 py-12 md:px-16 md:py-14">
+        <section className="border-y-[length:var(--mpm-accent-thickness)] border-[#de8b27] bg-accent px-6 py-12 md:px-16 md:py-14">
           <div className="mx-auto flex max-w-[800px] flex-col items-center gap-6 text-center text-text-inverse">
-            <h2 className="font-[family-name:var(--font-display)] text-[clamp(1.5rem,3.5vw,2.5rem)] uppercase leading-tight">
+            <h2 className="font-[family-name:var(--font-display)] text-[clamp(1.75rem,4vw,2.75rem)] uppercase leading-tight">
               {vendingFarmersMarket.guidelines.title}
             </h2>
-            <ButtonLink
-              href={vendingFarmersMarket.guidelines.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {vendingFarmersMarket.guidelines.label}
-            </ButtonLink>
+            <div className="flex flex-wrap justify-center gap-4">
+              {vendingFarmersMarket.guidelines.buttons.map((button) => (
+                <ButtonLink
+                  key={button.href}
+                  href={button.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline"
+                >
+                  {button.label}
+                </ButtonLink>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -91,6 +97,7 @@ export default function VendingFarmersMarketPage() {
               href={vendingFarmersMarket.apply.href}
               target="_blank"
               rel="noopener noreferrer"
+              className="underline"
             >
               {vendingFarmersMarket.apply.label}
             </ButtonLink>

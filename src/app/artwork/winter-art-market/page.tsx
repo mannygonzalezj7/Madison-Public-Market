@@ -40,12 +40,12 @@ export default function WinterArtMarketPage() {
 
         <section className="bg-secondary px-6 py-12 md:px-16 md:py-16">
           <div className="mx-auto grid max-w-[1200px] items-start gap-10 lg:grid-cols-[minmax(260px,434px)_1fr] lg:gap-14">
-            <div className="relative mx-auto aspect-[713/957] w-full max-w-[434px] overflow-hidden border-[10px] border-accent lg:mx-0">
+            <div className="relative mx-auto aspect-square w-full max-w-[434px] overflow-hidden border-[10px] border-accent bg-secondary lg:mx-0">
               <Image
                 src={winterArtMarket.image.src}
                 alt={winterArtMarket.image.alt}
                 fill
-                className="object-cover"
+                className="object-contain p-6"
                 sizes="(max-width: 1024px) 100vw, 434px"
               />
             </div>

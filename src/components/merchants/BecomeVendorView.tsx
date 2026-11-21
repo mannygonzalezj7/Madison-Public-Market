@@ -88,6 +88,15 @@ export function BecomeVendorView() {
               } border-b-[6px] border-yellow`}
             >
               <div className="mx-auto flex max-w-[900px] flex-col items-center gap-6 text-center">
+                {"image" in band && band.image ? (
+                  <Image
+                    src={band.image.src}
+                    alt={band.image.alt}
+                    width={720}
+                    height={900}
+                    className="h-auto w-full max-w-[420px]"
+                  />
+                ) : null}
                 <h2 className="whitespace-pre-line text-style-secondary leading-none text-text-inverse">
                   {band.title}
                 </h2>

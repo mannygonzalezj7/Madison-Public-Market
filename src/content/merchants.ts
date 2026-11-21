@@ -117,6 +117,7 @@ export const merchantDirectoryOrder = [
   "caracas-empanadas-y-mas",
   "cinn-city-smash",
   "melly-mells",
+  "cervato-pizza",
   "chocolate-shoppe-ice-cream",
   "unique-hair-accessories-more",
   "ancestral-tribe-custom-apparel",
@@ -157,15 +158,15 @@ export const merchants: Merchant[] = [
     categories: ["food"],
     stallId: "540",
     location: "540",
-    directoryHours: [
-      "Wednesday - Friday: 5:00pm - 9:00pm",
-      "Saturday: 10:00am - 3:00pm and 5:00pm - 8:00pm",
+        directoryHours: [
+      "Wednesday - Friday: 11:00am - 8:00pm",
+      "Saturday: 11:00am - 8:00pm",
       "Sunday: 11:00am - 7:00pm",
     ],
   },
   {
     slug: "cervato-wine-bar",
-    name: "Cervato Wine Bar",
+    name: "Cervato Wine and Tapas",
     image: {
       src: "/images/merchants/cervato-wine-bar/Logo-1.png",
       alt: "Cervato Wine and Tapas logo",
@@ -173,10 +174,10 @@ export const merchants: Merchant[] = [
     categories: ["bar", "food"],
     stallId: "470",
     location: "470",
-    directoryHours: [
-      "Wednesday - Friday: 5:00pm - 9:00pm",
+        directoryHours: [
+      "Wednesday - Friday: 11:00am - 8:00pm",
       "Saturday: 11:00am - 8:00pm",
-      "Sunday: 12:00pm - 6:00pm",
+      "Sunday: 11:00am - 7:00pm",
     ],
   },
   {
@@ -189,8 +190,8 @@ export const merchants: Merchant[] = [
     categories: ["food"],
     stallId: "560",
     location: "560",
-    directoryHours: [
-      "Wednesday - Friday: 5:00pm - 9:00pm",
+        directoryHours: [
+      "Wednesday - Friday: 11:00am - 8:00pm",
       "Saturday: 10:00am - 8:00pm",
       "Sunday: 10:00am - 7:00pm",
     ],
@@ -205,15 +206,15 @@ export const merchants: Merchant[] = [
     categories: ["food"],
     stallId: "550",
     location: "550",
-    directoryHours: [
-      "Wednesday - Friday: 5:00pm - 9:00pm",
-      "Saturday: 12:00pm - 8:00pm",
+        directoryHours: [
+      "Wednesday - Friday: 11:00am - 8:00pm",
+      "Saturday: 10:00am - 8:00pm",
       "Sunday: 11:00am - 7:00pm",
     ],
   },
   {
     slug: "melly-mells",
-    name: "Melly Mells",
+    name: "Melly Mell's",
     image: {
       src: "/images/merchants/melly-mells/mellylogo.jpg",
       alt: "Melly Mell's logo",
@@ -221,10 +222,26 @@ export const merchants: Merchant[] = [
     categories: ["food"],
     stallId: "510",
     location: "510",
+        directoryHours: [
+      "Wednesday - Friday: 11:00am - 8:00pm",
+      "Saturday: 10:00am - 8:00pm",
+      "Sunday: 10:00am - 7:00pm",
+    ],
+  },
+  {
+    slug: "cervato-pizza",
+    name: "Cervato Pizza",
+    image: {
+      src: "/images/merchants/cervato-pizza/logo.png",
+      alt: "Cervato Pizza logo",
+    },
+    categories: ["food"],
+    stallId: null,
+    location: "460 Stony Road",
     directoryHours: [
-      "Wednesday - Friday: 5:00pm - 9:00pm",
-      "Saturday: 12:30pm - 8:00pm",
-      "Sunday: 11:30am - 6:00pm",
+      "Wednesday - Friday: 11:00am - 8:00pm",
+      "Saturday: 10:00am - 8:00pm",
+      "Sunday: 10:00am - 7:00pm",
     ],
   },
   {
@@ -237,8 +254,8 @@ export const merchants: Merchant[] = [
     categories: ["food", "family"],
     stallId: "240",
     location: "240",
-    directoryHours: [
-      "Wednesday - Friday: 5:00pm - 9:00pm",
+        directoryHours: [
+      "Wednesday - Friday: 11:00am - 8:00pm",
       "Saturday: 11:00am - 8:00pm",
       "Sunday: 11:00am - 7:00pm",
     ],
@@ -253,15 +270,15 @@ export const merchants: Merchant[] = [
     categories: ["shopping"],
     stallId: "310",
     location: "310",
-    directoryHours: [
-      "Wednesday - Friday: 5:00pm - 9:00pm",
+        directoryHours: [
+      "Wednesday - Friday: 11:00am - 8:00pm",
       "Saturday: 10:00am - 8:00pm",
-      "Sunday: 10:00am - 6:00pm",
+      "Sunday: 10:00am - 7:00pm",
     ],
   },
   {
     slug: "ancestral-tribe-custom-apparel",
-    name: "Ancestral Tribe Custom Apparel",
+    name: "Ancestral Tribe",
     image: {
       src: "/images/merchants/ancestral-tribe-custom-apparel/Logo-Ancestral-Tribe-Custom-Apparel.png",
       alt: "Ancestral Tribe logo",
@@ -269,10 +286,10 @@ export const merchants: Merchant[] = [
     categories: ["shopping"],
     stallId: "310",
     location: "310",
-    directoryHours: [
-      "Wednesday - Friday: 5:00pm - 9:00pm",
+        directoryHours: [
+      "Wednesday - Friday: 11:00am - 8:00pm",
       "Saturday: 10:00am - 8:00pm",
-      "Sunday: 10:00am - 6:00pm",
+      "Sunday: 10:00am - 7:00pm",
     ],
   },
   {
@@ -285,10 +302,10 @@ export const merchants: Merchant[] = [
     categories: ["shopping", "family"],
     stallId: "720",
     location: "720 & 730",
-    directoryHours: [
-      "Wednesday - Friday: 5:00pm - 9:00pm",
+        directoryHours: [
+      "Wednesday - Friday: 11:00am - 8:00pm",
       "Saturday: 10:00am - 8:00pm",
-      "Sunday: 10:00am - 7:00pm",
+      "Sunday: 10:00am - 6:00pm",
     ],
   },
   {
@@ -301,10 +318,10 @@ export const merchants: Merchant[] = [
     categories: ["shopping"],
     stallId: "210",
     location: "210",
-    directoryHours: [
-      "Wednesday - Friday: 5:00pm - 9:00pm",
+        directoryHours: [
+      "Wednesday - Friday: 11:00am - 8:00pm",
       "Saturday: 10:00am - 8:00pm",
-      "Sunday: 10:00am - 6:00pm",
+      "Sunday: 10:00am - 7:00pm",
     ],
   },
   {
@@ -346,12 +363,12 @@ export const merchants: Merchant[] = [
       src: "/images/merchants/caed-confections/caed-text-leaves-1.png",
       alt: "Caed Confections logo",
     },
-    categories: ["shopping", "food"],
+    categories: ["shopping"],
     stallId: "220",
     location: "220",
-    directoryHours: [
+        directoryHours: [
       "Wednesday - Friday: 5:00pm - 8:00pm",
-      "Saturday: 11:00am - 8:00pm",
+      "Saturday: 9:00am - 8:00pm",
       "Sunday: 11:00am - 5:00pm",
     ],
   },
@@ -362,7 +379,7 @@ export const merchants: Merchant[] = [
       src: "/images/merchants/fortune-favors/Fortune-Favors-500-x-415-px.png",
       alt: "Fortune Favors logo",
     },
-    categories: ["shopping", "food"],
+    categories: ["shopping"],
     stallId: "580",
     location: "580",
     directoryHours: [
@@ -373,7 +390,7 @@ export const merchants: Merchant[] = [
   },
   {
     slug: "artworking",
-    name: "ArtWorking",
+    name: "Artworking Vending",
     image: {
       src: "/images/merchants/artworking/artworking-logo.webp",
       alt: "ArtWorking logo",
@@ -381,10 +398,8 @@ export const merchants: Merchant[] = [
     categories: ["shopping", "family"],
     stallId: "Artworking",
     location: "810-A",
-    directoryHours: [
-      "Wednesday - Friday: 5:00pm - 9:00pm",
-      "Saturday: 10:00am - 8:00pm",
-      "Sunday: 10:00am - 7:00pm",
+        directoryHours: [
+      "Artworking Vending is available whenever the Madison Public Market is open!",
     ],
   },
 ];

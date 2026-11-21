@@ -70,7 +70,7 @@ export const homeContent: HomeContent = {
     title: "Madison Public Market",
     tagline: "Your Market.\nHere Now.",
     image: {
-      src: "/images/home/hero.jpg",
+      src: "/images/home/hero-sign.jpg",
       alt: "Madison Public Market exterior with floral mural and illuminated building signage",
     },
   },

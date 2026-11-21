@@ -32,10 +32,10 @@ export const merchantDetails: Record<string, MerchantDetailContent> = {
     displayName: "The Chowpati",
     about: "The Chowpati - A Place for Chai, Chaat and Chow is a women-owned, minority enterprise specializing in authentic Indian street food. Their mission is to transport guests through a variety of Chai and Chaat items, offering unique meal combos and seasonal delicacies at an accessible price point. By sourcing high-quality ingredients and crafting a menu that represents diverse regions of India, The Chowpati aims to provide Madisonians an immersive experience with an authentic taste of home—or a global adventure-without leaving the city. Owner: Shraddha Tilloo",
     location: "540 Carson Gulley Way",
-    hours: [
-      "Wednesday - Friday: 11:00am - 7:00pm",
-      "Saturday: 10:00am - 8:00pm",
-      "Sunday: 10:00am - 7:00pm",
+        hours: [
+      "Wednesday - Friday: 11:00am - 8:00pm",
+      "Saturday: 11:00am - 8:00pm",
+      "Sunday: 11:00am - 7:00pm",
     ],
     social: {
       instagram: "https://www.instagram.com/thechowpatimadison/",
@@ -50,14 +50,14 @@ export const merchantDetails: Record<string, MerchantDetailContent> = {
     ),
   },
   "cervato-wine-bar": {
-    displayName: "Cervato Wine Bar",
+    displayName: "Cervato Wine and Tapas",
     about: "Cervato Wine & Tapas Bar is a fresh, flavorful extension of Timber Hill Winery—bringing Wisconsin-crafted wines, creative small plates, and a warm communal atmosphere to the heart of the upcoming Madison Public Market. Named after the Spanish word for fawn, Cervato celebrates curiosity, discovery, and the joy of savoring life one sip and bite at a time. From crisp whites and bold blends to shareable plates and rotating culinary specials, Cervato invites you to slow down, explore, and stay awhile. Owner: Amanda Stefl",
     location: "470 Carson Gulley Way",
     website: "https://www.cervatowine.com",
-    hours: [
+        hours: [
       "Wednesday - Friday: 11:00am - 8:00pm",
-      "Saturday: 10:00am - 8:00pm",
-      "Sunday: 10:00am - 7:00pm",
+      "Saturday: 11:00am - 8:00pm",
+      "Sunday: 11:00am - 7:00pm",
     ],
     social: {
       instagram: "https://www.instagram.com/CervatoWine/",
@@ -98,10 +98,10 @@ export const merchantDetails: Record<string, MerchantDetailContent> = {
     about: "Cinn City Smash is a Madison-based company that serves smash burgers, churros, and fries that hit the sweet spot between indulgent and intentional. The team focuses on bold flavor, fast execution, and food that’s made with care— because simple doesn’t mean careless. As a community-driven company, inclusivity is built into the menu, offering vegan and gluten-free options so more people can enjoy what Cinn City Smash does without compromise. Owners: Maximus Perdomo and Rutger Scheisser",
     location: "550 Carson Gulley Way",
     website: "https://cinncitysmash.com",
-    hours: [
+        hours: [
       "Wednesday - Friday: 11:00am - 8:00pm",
       "Saturday: 10:00am - 8:00pm",
-      "Sunday: 10:00am - 7:00pm",
+      "Sunday: 11:00am - 7:00pm",
     ],
     social: {
       instagram: "https://www.instagram.com/cinncitysmash/",
@@ -119,10 +119,10 @@ export const merchantDetails: Record<string, MerchantDetailContent> = {
     ),
   },
   "melly-mells": {
-    displayName: "Melly Mells",
+    displayName: "Melly Mell's",
     about: "Melly Mell’s has been a Madison staple since 2010, first as a beloved restaurant and later as a go-to catering business for celebrations and special events across the city. Now coming full circle, Melly Mell’s will open a new restaurant at the forthcoming Madison Public Market, serving the soul food and comfort meals that have made it a cherished Madison institution. The business will also continue catering for events of all sizes and occasions. Owner: Carmell Jackson",
     location: "510 Carson Gulley Way",
-    hours: [
+        hours: [
       "Wednesday - Friday: 11:00am - 8:00pm",
       "Saturday: 10:00am - 8:00pm",
       "Sunday: 10:00am - 7:00pm",
@@ -140,13 +140,34 @@ export const merchantDetails: Record<string, MerchantDetailContent> = {
       "Melly Mells",
     ),
   },
+  "cervato-pizza": {
+    displayName: "Cervato Pizza",
+    about:
+      "Slow down and stay awhile with our fresh pizzas, baked pastas, salads, and more designed to pair perfectly with good company and great conversation.",
+    location: "460 Stony Road",
+    website: "https://cervatowine.com/pizza/",
+    hours: [
+      "Wednesday - Friday: 11:00am - 8:00pm",
+      "Saturday: 10:00am - 8:00pm",
+      "Sunday: 10:00am - 7:00pm",
+    ],
+    social: {
+      instagram: "https://www.instagram.com/cervatowine/",
+      facebook: "https://www.facebook.com/cervatowine",
+    },
+    gallery: gallery(
+      ["/images/merchants/cervato-pizza/logo.png"],
+      "Cervato Pizza",
+    ),
+  },
   "chocolate-shoppe-ice-cream": {
     displayName: "Chocolate Shoppe Ice Cream",
     about: "Family-owned and Madison-made since the first scoop in 1962, Chocolate Shoppe Ice Cream creates award-winning ice cream using local ingredients like Sassy Cow milk from nearby family farms. Rooted in the neighborhoods they serve, they’re proud to be a true part of the Madison community — built on joy, connection, and big flavors that bring people together. Owner: Deadman Family",
     location: "240 Stony Road",
     website: "https://chocolateshoppeicecream.com/",
-    hours: [
-      "Wednesday - Saturday: 11:00am - 8:00pm",
+        hours: [
+      "Wednesday - Friday: 11:00am - 8:00pm",
+      "Saturday: 11:00am - 8:00pm",
       "Sunday: 11:00am - 7:00pm",
     ],
     social: {
@@ -169,7 +190,7 @@ export const merchantDetails: Record<string, MerchantDetailContent> = {
     about: "Unique Hair Accessories & More, LLC, Is an all-natural homemade hair and body care company. We specialize in formulating products for all hair and body types. We aim to make products readily available at affordable prices. Owner: Lakisha Johnson",
     location: "310 Pearl Lane",
     website: "https://uniquehairaccessories.com",
-    hours: [
+        hours: [
       "Wednesday - Friday: 11:00am - 8:00pm",
       "Saturday: 10:00am - 8:00pm",
       "Sunday: 10:00am - 7:00pm",
@@ -190,10 +211,10 @@ export const merchantDetails: Record<string, MerchantDetailContent> = {
     ),
   },
   "ancestral-tribe-custom-apparel": {
-    displayName: "Ancestral Tribe Custom Apparel",
+    displayName: "Ancestral Tribe",
     about: "Founded in 2022 by Lonnell Richardson, Ancestral Tribe is a Madison, WI-based apparel brand. It is built on the beliefs of bridging gaps and building bridges between different communities and cultures through our fashion. No matter who you are or where you’re from you belong. Owner: Lonnell Richardson",
     location: "310 Pearl Lane",
-    hours: [
+        hours: [
       "Wednesday - Friday: 11:00am - 8:00pm",
       "Saturday: 10:00am - 8:00pm",
       "Sunday: 10:00am - 7:00pm",
@@ -217,10 +238,10 @@ export const merchantDetails: Record<string, MerchantDetailContent> = {
     displayName: "Love U Madison",
     about: "Love U Madison is a Madison-based maker who crafts handmade home goods and candles and curates DIY experiences that blend creativity, craftsmanship, and comfort – helping customers transform everyday spaces into places that feel intentional, warm, and inspired. Be prepared to browse beautiful products as well as take part in immersive classes where the customer is guided through their own creative process to craft a uniquely made product. Owner: Nina Wang",
     location: "720 Hill Street",
-    hours: [
+        hours: [
       "Wednesday - Friday: 11:00am - 8:00pm",
       "Saturday: 10:00am - 8:00pm",
-      "Sunday: 10:00am - 7:00pm",
+      "Sunday: 10:00am - 6:00pm",
     ],
     social: {
       instagram: "https://www.instagram.com/loveumadison.official/",
@@ -241,7 +262,7 @@ export const merchantDetails: Record<string, MerchantDetailContent> = {
     about: "Isthmus Yarns is a modern yarn shop rooted in Scandinavian design and Midwestern warmth. We offer a carefully curated selection of natural fiber yarns, with an emphasis on thoughtful sourcing, sustainability, and quality—from Scandinavian staples to Madison-area hand-dyed skeins. Our assortment is designed to support knitters and crocheters of all sizes, with inspiration for everyday pieces you’ll love to wear. Alongside yarn, you’ll find a nice selection of knitting needles and crochet hooks, notions, and project bags to support every stage of making. Whether you’re casting on your first sweater or your fiftieth, Isthmus Yarns is a space to slow down, find inspiration, and create. Owner: Sarah Dawson",
     location: "210 Pearl Lane",
     website: "https://www.isthmusyarns.com",
-    hours: [
+        hours: [
       "Wednesday - Friday: 11:00am - 8:00pm",
       "Saturday: 10:00am - 8:00pm",
       "Sunday: 10:00am - 7:00pm",
@@ -314,10 +335,10 @@ export const merchantDetails: Record<string, MerchantDetailContent> = {
     about: "Caed Confections is a Wisconsin based artisan chocolatier crafting small-batch bonbons and specialty chocolates with premium ingredients, creative design, and a strong focus on community and local partnerships.",
     location: "220 Pearl Lane",
     website: "https://www.caedconfections.com",
-    hours: [
-      "Wednesday - Friday: 11:00am - 8:00pm",
-      "Saturday: 10:00am - 8:00pm",
-      "Sunday: 10:00am - 7:00pm",
+        hours: [
+      "Wednesday - Friday: 5:00pm - 8:00pm",
+      "Saturday: 9:00am - 8:00pm",
+      "Sunday: 11:00am - 5:00pm",
     ],
     social: {
       instagram: "https://www.instagram.com/caedconfections/",
@@ -360,12 +381,12 @@ export const merchantDetails: Record<string, MerchantDetailContent> = {
     ),
   },
   "artworking": {
-    displayName: "ArtWorking",
+    displayName: "Artworking Vending",
     about: "ArtWorking is a non-profit arts and entrepreneurship program for artists with intellectual and developmental disabilities. ArtWorking started in 2006 and currently works with around 45 artists, just under half of whom are also small business owners. ArtWorking provides fine art mentorship along with providing support for business management and product development. Director: Lance Owens",
     location: "810-A City Market Avenue",
     website: "https://www.artworking.org",
-    hours: [
-      "You can find art created by these artists in the ArtWorking vending machine in the First Street Art Gallery whenever the Madison Public Market is open.",
+        hours: [
+      "Artworking Vending is available whenever the Madison Public Market is open!",
     ],
     social: {
       instagram: "https://www.instagram.com/artworkingmadison/",

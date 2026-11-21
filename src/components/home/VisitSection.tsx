@@ -46,26 +46,17 @@ function HoursCard() {
       <div className="flex items-start gap-3">
         <VisitIcon src="/icons/icon-clock.svg" />
         <div className="w-full">
-          <p className="text-style-body !font-bold uppercase">
-            {visit.hours.label}
-          </p>
+          <p className="text-style-body !font-bold">{visit.hours.label}</p>
           {visit.hours.closedNote ? (
-            <p className="mt-2 font-[family-name:var(--font-display)] text-base !font-bold uppercase leading-tight text-mpm-text md:text-lg">
-              {visit.hours.closedNote}
-            </p>
+            <p className="text-style-body mt-2">{visit.hours.closedNote}</p>
           ) : null}
-          <ul className="text-style-body mt-3 space-y-2">
+          <ul className="text-style-body mt-3 space-y-1">
             {visit.hours.rows.map((row) => (
               <li key={row.day}>
-                <div className="grid grid-cols-[4.5rem_1fr] gap-2">
-                  <span className="!font-bold">{row.day}:</span>
-                  <span>{row.time}</span>
-                </div>
-                {row.note ? (
-                  <p className="mt-0.5 pl-[4.5rem] text-sm italic text-neutral-brown">
-                    {row.note}
-                  </p>
-                ) : null}
+                <p>
+                  {row.day}: {row.time}
+                </p>
+                {row.note ? <p className="italic">{row.note}</p> : null}
               </li>
             ))}
           </ul>
@@ -118,7 +109,7 @@ function MapPanel() {
       className="h-full overflow-hidden border border-solid border-primary"
       style={{ borderWidth: "var(--mpm-accent-thickness)" }}
     >
-      <div className="relative aspect-[4/3] w-full desktop:aspect-auto desktop:h-full desktop:min-h-[520px]">
+      <div className="relative aspect-[4/3] w-full desktop:aspect-[5/4] desktop:max-h-[420px]">
         <iframe
           title={visit.map.alt}
           src={visit.map.embedUrl}
@@ -136,16 +127,15 @@ export function VisitSection() {
   return (
     <section className="bg-surface" id="visit">
       <div className="mx-auto max-w-[1280px] px-5 py-12 tablet:px-8 desktop:px-12 desktop:py-16">
-        <div className="mb-8 desktop:mb-10">
-          <h2 className="text-style-primary">{visit.title}</h2>
-          <AccentBar className="mt-3" />
-        </div>
-
-        <div className="grid gap-6 desktop:grid-cols-2 desktop:items-stretch desktop:gap-10">
-          <div className="order-2 desktop:order-1 desktop:h-full">
+        <div className="grid gap-6 desktop:grid-cols-2 desktop:items-center desktop:gap-10">
+          <div className="order-2 desktop:order-1">
             <MapPanel />
           </div>
           <div className="order-1 flex flex-col gap-4 desktop:order-2">
+            <div>
+              <h2 className="text-style-primary">{visit.title}</h2>
+              <AccentBar className="mt-3" />
+            </div>
             <LocationCard />
             <HoursCard />
             <GettingThereCard />

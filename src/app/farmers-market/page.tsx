@@ -43,47 +43,74 @@ export default function FarmersMarketPage() {
         </section>
 
         <section className="bg-secondary px-6 py-12 md:px-16 md:py-16">
-          <div className="mx-auto grid max-w-[1200px] items-stretch gap-10 lg:grid-cols-2 lg:gap-14">
-            <div className="relative min-h-[280px] w-full overflow-hidden lg:min-h-0">
-              <Image
-                src={farmersMarket.contentImage.src}
-                alt={farmersMarket.contentImage.alt}
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 560px"
-              />
-            </div>
-
-            <div>
-              <p className="font-[family-name:var(--font-display)] text-xl uppercase text-mpm-text md:text-2xl">
+          <div className="mx-auto max-w-[1100px]">
+            <div className="max-w-[640px]">
+              <div className="relative mb-6 h-[220px] w-full max-w-[320px] overflow-hidden">
+                <Image
+                  src={farmersMarket.contentImage.src}
+                  alt={farmersMarket.contentImage.alt}
+                  fill
+                  className="object-cover"
+                  sizes="320px"
+                />
+              </div>
+              <p className="text-style-body font-bold text-mpm-text">
                 {farmersMarket.schedule}
               </p>
-              <p className="text-style-body mt-2 font-medium text-primary">
+              <p className="text-style-body mt-1 font-bold text-mpm-text">
                 {farmersMarket.location}
               </p>
               <p className="text-style-body mt-5 text-mpm-text">
                 {farmersMarket.intro}
               </p>
-              <ul className="text-style-body mt-5 list-disc space-y-2 pl-5 text-mpm-text">
-                {farmersMarket.highlights.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <p className="mt-6 font-[family-name:var(--font-display)] text-lg uppercase text-mpm-text">
+              <div className="text-style-body mt-5 space-y-2 pl-6 text-mpm-text">
+                {farmersMarket.highlights.map((item) => {
+                  const split = item.indexOf(":");
+                  if (split === -1) return <p key={item}>{item}</p>;
+                  return (
+                    <p key={item}>
+                      <span className="font-bold">{item.slice(0, split + 1)}</span>
+                      {item.slice(split + 1)}
+                    </p>
+                  );
+                })}
+              </div>
+              <p className="text-style-body mt-6 font-bold text-mpm-text">
                 {farmersMarket.admission}
               </p>
-
-              <h2 className="mt-10 font-[family-name:var(--font-display)] text-xl uppercase text-mpm-text md:text-2xl">
-                {farmersMarket.vendorSeasonLabel}
-              </h2>
-              <ul className="text-style-body mt-4 columns-1 gap-x-8 sm:columns-2">
-                {farmersMarket.vendors.map((vendor) => (
-                  <li key={vendor} className="mb-1.5 break-inside-avoid">
-                    {vendor}
-                  </li>
-                ))}
-              </ul>
             </div>
+
+            <p className="text-style-body mt-10 text-mpm-text">
+              Nov-Dec Sponsor: Thank you to{" "}
+              <a
+                href={farmersMarket.sponsorHref}
+                className="underline underline-offset-4"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                The Duncan
+              </a>{" "}
+              for supporting the farmers, makers, and entrepreneurs who help
+              make Wednesdays at the Market special.
+            </p>
+            <h2 className="text-style-body mt-6 font-bold underline">
+              {farmersMarket.vendorSeasonLabel}
+            </h2>
+            <div className="mt-6 grid gap-8 md:grid-cols-2">
+              {farmersMarket.vendorGroups.map((group) => (
+                <div key={group.title}>
+                  <h3 className="text-style-body font-bold">{group.title}</h3>
+                  <ul className="text-style-body mt-2 space-y-1">
+                    {group.vendors.map((vendor) => (
+                      <li key={vendor}>{vendor}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p className="text-style-body mt-6 italic text-mpm-text">
+              {farmersMarket.vendorNote}
+            </p>
           </div>
         </section>
 

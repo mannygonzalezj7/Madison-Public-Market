@@ -9,7 +9,7 @@ export function Hero() {
         alt={hero.image.alt}
         fill
         priority
-        className="object-cover object-[center_40%]"
+        className="object-cover object-center"
         sizes="100vw"
       />
       <div

@@ -24,7 +24,7 @@ export function UpdatesSection() {
   return (
     <section className="relative bg-surface pb-16 pt-12" id="updates">
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] bg-primary"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] bg-[#de8b27]"
         aria-hidden="true"
       />
       <div className="relative mx-auto max-w-[1280px] px-5 tablet:px-8 desktop:px-12">

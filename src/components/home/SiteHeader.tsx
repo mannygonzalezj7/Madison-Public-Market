@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SkipLink } from "@/components/ui/SkipLink";
 import { nav } from "@/content/home";
@@ -29,6 +30,9 @@ function NavDropdownItem({
 }
 
 export function SiteHeader() {
+  const pathname = usePathname();
+  const donateClass =
+    pathname === "/donate" ? "text-primary" : "text-mpm-text";
   const [open, setOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<string | null>(null);
 
@@ -48,7 +52,7 @@ export function SiteHeader() {
   return (
     <>
       <SkipLink />
-      <header className="sticky top-0 z-50 w-full border-b border-stroke/60 bg-secondary">
+      <header className="sticky top-0 z-50 w-full bg-secondary">
       <nav
         className="hidden w-full items-center justify-between px-6 py-4 desktop:flex tablet:px-10 desktop:px-12"
         aria-label="Primary"
@@ -96,7 +100,7 @@ export function SiteHeader() {
 
         <a
           href={nav.donate.href}
-          className={`${navLinkClass} inline-flex shrink-0 items-center justify-center bg-primary px-9 py-3 text-text-inverse shadow-[0_4px_2px_rgba(0,0,0,0.25)] transition hover:bg-accent`}
+          className={`${navLinkClass} shrink-0 transition hover:text-accent ${donateClass}`}
         >
           {nav.donate.label}
         </a>

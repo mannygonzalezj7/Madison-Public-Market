@@ -87,7 +87,7 @@ export const artworks = [
 ] as const;
 
 export const firstStreetGallery = {
-  title: "First Street Art Gallery",
+  title: "First Street Gallery",
   subtitle: "Year-round rotating art",
   currentShow: "Currently on Display: ArtWorking",
   artWorkingBlurb:

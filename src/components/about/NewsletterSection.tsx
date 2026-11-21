@@ -4,22 +4,29 @@ import { newsletter } from "@/content/about";
  * Sitewide newsletter band — button to Mailchimp only (no email input).
  * Matches post-edit “STAY IN THE LOOP” screenshot.
  */
-export function NewsletterSection() {
+const monthlyBody =
+  "Sign up below to be updated on our progress bringing you Madison's first Public Market. We only send an email when there is exciting news to share (typically once per month).";
+
+export function NewsletterSection({
+  variant = "weekly",
+}: {
+  variant?: "weekly" | "monthly" | "monthly-button";
+}) {
+  const body = variant === "weekly" ? newsletter.body : monthlyBody;
+
   return (
     <section
       className="px-6 py-12 md:px-16 md:py-16"
       style={{
         backgroundImage:
-          "linear-gradient(105deg, #597f71 1%, #de8b27 60%, #d45928 117%)",
+          "linear-gradient(105deg, #597f71 0%, #c46a28 72%, #b4532a 100%)",
       }}
     >
       <div className="mx-auto flex max-w-[900px] flex-col items-center gap-6 text-center">
         <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,6vw,4.85rem)] uppercase leading-none text-text-inverse">
           {newsletter.title}
         </h2>
-        <p className="text-style-body max-w-xl text-text-inverse">
-          {newsletter.body}
-        </p>
+        <p className="text-style-body max-w-xl text-text-inverse">{body}</p>
         <a
           href={newsletter.href}
           target="_blank"
