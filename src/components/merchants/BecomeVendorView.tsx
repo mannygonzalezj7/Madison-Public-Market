@@ -61,10 +61,20 @@ export function BecomeVendorView() {
               <h3 className="font-[family-name:var(--font-body)] text-lg font-bold text-mpm-text md:text-xl">
                 {waysToSell.title}
               </h3>
-              <ul className="mt-4 list-disc space-y-4 pl-5">
+              <ul className="mt-4 space-y-4">
                 {waysToSell.items.map((item) => (
                   <li key={item.title} className="text-style-body text-mpm-text">
-                    <span className="font-bold">{item.title}:</span> {item.body}
+                    {"href" in item ? (
+                      <a
+                        href={item.href}
+                        className="font-bold underline underline-offset-4"
+                      >
+                        {item.title}
+                      </a>
+                    ) : (
+                      <span className="font-bold">{item.title}</span>
+                    )}
+                    : {item.body}
                   </li>
                 ))}
               </ul>
@@ -92,16 +102,17 @@ export function BecomeVendorView() {
                   <Image
                     src={band.image.src}
                     alt={band.image.alt}
-                    width={720}
-                    height={900}
-                    className="h-auto w-full max-w-[420px]"
+                    width={band.image.width}
+                    height={band.image.height}
+                    className="h-auto w-full max-w-[900px]"
                   />
                 ) : null}
-                <h2 className="whitespace-pre-line text-style-secondary leading-none text-text-inverse">
+                <h2 className="whitespace-pre-line font-[family-name:var(--font-body)] text-[clamp(1.35rem,2.4vw,1.85rem)] font-bold leading-snug text-text-inverse">
                   {band.title}
                 </h2>
                 <ButtonLink
                   href={band.cta.href}
+                  className="min-h-[64px] px-14 py-4 text-xl"
                   {...(external
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}

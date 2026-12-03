@@ -14,11 +14,10 @@ export function VisionSection() {
     <section className="bg-secondary px-6 py-12 md:px-16 md:py-16">
       <div className="mx-auto flex max-w-[1100px] flex-col gap-14 md:gap-20">
         {/* Row 1: address stamp | points of entry */}
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <div className="relative bg-primary px-8 py-10 md:px-12 md:py-12">
-            {/* Yellow ticket / stamp edge */}
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-12">
+          <div className="relative bg-primary px-10 py-12 md:px-14 md:py-14">
             <div
-              className="pointer-events-none absolute inset-[7px] border-[3px] border-dashed border-yellow md:inset-[9px]"
+              className="pointer-events-none absolute inset-3 border-4 border-dashed border-[#de8b27] md:inset-4"
               aria-hidden="true"
             />
             <p className="relative font-[family-name:var(--font-display)] text-center text-[clamp(1.35rem,2.6vw,2rem)] uppercase leading-[1.25] tracking-wide text-text-inverse">
@@ -34,7 +33,7 @@ export function VisionSection() {
             <h2 className="font-[family-name:var(--font-display)] text-[clamp(2rem,4.5vw,3.25rem)] leading-none uppercase text-mpm-text">
               {pointsOfEntry.title}
             </h2>
-            <ul className="mt-4 list-disc space-y-2 pl-6 font-[family-name:var(--font-body)] text-base text-mpm-text md:text-lg">
+            <ul className="mt-4 space-y-2 font-[family-name:var(--font-body)] text-base text-mpm-text md:text-lg">
               {pointsOfEntry.items.map((item) => (
                 <li key={item}>{item}</li>
               ))}

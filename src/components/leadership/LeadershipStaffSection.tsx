@@ -1,78 +1,36 @@
-"use client";
-
 import Image from "next/image";
-import { useLayoutEffect, useRef, useState } from "react";
 import { staff } from "@/content/leadership";
 
 /**
- * Portraits fill the tallest bio column height, then every card uses that height.
+ * Portraits keep a 2:3 frame so they are not stretched to the bio height.
  */
 export function LeadershipStaffSection() {
-  const bioRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const [photoHeight, setPhotoHeight] = useState<number | null>(null);
-
-  useLayoutEffect(() => {
-    const measure = () => {
-      const heights = bioRefs.current.map(
-        (el) => el?.getBoundingClientRect().height ?? 0,
-      );
-      const tallest = Math.max(...heights, 0);
-      if (tallest > 0) {
-        setPhotoHeight(Math.ceil(tallest));
-      }
-    };
-
-    measure();
-
-    const observer = new ResizeObserver(measure);
-    for (const el of bioRefs.current) {
-      if (el) observer.observe(el);
-    }
-    window.addEventListener("resize", measure);
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, []);
-
   return (
     <section className="bg-surface px-6 py-12 md:px-16 md:py-16">
       <div className="mx-auto max-w-[1200px]">
         <h2 className="text-center font-[family-name:var(--font-display)] text-[clamp(2rem,4.5vw,3.25rem)] uppercase leading-none text-mpm-text">
           Our Leadership
         </h2>
-        <div className="mt-12 grid gap-14 lg:grid-cols-2 lg:gap-x-12 lg:gap-y-16">
-          {staff.map((person, index) => (
+        <div className="mx-auto mt-12 grid max-w-[1000px] gap-14">
+          {staff.map((person) => (
             <article key={person.name}>
-              <div className="flex items-stretch gap-3 md:gap-4">
-                <div
-                  className="relative w-[38%] max-w-[220px] shrink-0 overflow-hidden bg-secondary"
-                  style={{
-                    height: photoHeight ?? undefined,
-                    minHeight: photoHeight ? undefined : "17.5rem",
-                  }}
-                >
+              <div className="flex items-start gap-4 md:gap-6">
+                <div className="relative aspect-[2/3] w-[46%] max-w-[280px] shrink-0 overflow-hidden bg-secondary">
                   <Image
                     src={person.image.src}
                     alt={person.image.alt}
                     fill
-                    className="object-cover object-top"
-                    sizes="220px"
+                    className="object-cover object-center"
+                    sizes="240px"
                   />
                 </div>
                 <span
-                  className={`w-[6px] shrink-0 self-stretch md:w-[8px] ${
+                  className={`mt-1 w-[8px] shrink-0 self-stretch ${
                     person.accent === "accent" ? "bg-accent" : "bg-primary"
                   }`}
                   aria-hidden="true"
                 />
-                <div
-                  ref={(el) => {
-                    bioRefs.current[index] = el;
-                  }}
-                  className="min-w-0 flex-1 space-y-3"
-                >
+                <div className="min-w-0 flex-1 space-y-3">
                   {person.paragraphs.map((p) => (
                     <p
                       key={p.slice(0, 36)}

@@ -18,7 +18,7 @@ export function DonateHero() {
         sizes="100vw"
         priority
       />
-      <div className="page-hero-overlay-accent absolute inset-0" aria-hidden="true" />
+      <div className="page-hero-overlay absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto flex h-full max-w-[1280px] flex-col justify-end px-6 py-12 md:px-16 md:py-16">
         <h1 className="text-style-secondary leading-none text-text-inverse">
           {donateHero.title}
@@ -38,8 +38,10 @@ export function DonateCauseSection() {
         <div className="flex gap-4 md:gap-5">
           <AccentBar orientation="vertical" />
           <div>
-            <h2 className="font-[family-name:var(--font-display)] text-[clamp(1.75rem,4vw,2.75rem)] leading-none uppercase text-mpm-text">
-              {donateCause.title}
+            <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.6rem,5.5vw,4.25rem)] leading-[0.95] uppercase text-mpm-text">
+              Donate for a
+              <br />
+              good cause
             </h2>
             {donateCause.paragraphs.map((paragraph) => (
               <p

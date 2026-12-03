@@ -15,8 +15,8 @@ export const aboutHero = {
   title: "About Us",
   subtitle: "Learn more about the Madison Public Market",
   image: {
-    src: "/images/about/hero.jpg",
-    alt: "Shoppers browsing a busy market aisle",
+    src: "/images/about/hero-mural.webp",
+    alt: "TruStage MarketReady Hall mural on the Madison Public Market building",
   },
 } as const;
 
@@ -117,8 +117,8 @@ export const equity = {
   closing:
     "In addition to supporting minority-owned small businesses, the Madison Public Market is a truly multicultural gathering space. Public Markets are uniquely positioned to bring people together around our common love of food. Before the Market opened, Madison had no public space where the diversity that exists in our community could be experienced and appreciated on a daily basis. With inclusivity front and center, the Public Market is alive with the sights and sounds of multicultural artwork, food, and handmade goods.",
   image: {
-    src: "/images/about/equity-photo.png",
-    alt: "Market community gathering with vendors and visitors",
+    src: "/images/about/equity-booth.webp",
+    alt: "Outdoor vendor booth with a yellow Juneteenth t-shirt and hair products",
   },
 } as const;
 

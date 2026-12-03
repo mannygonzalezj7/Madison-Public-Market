@@ -36,8 +36,8 @@ export const winterArtMarket = {
     alt: "Floral painting by Briana Richardson",
   },
   image: {
-    src: "/images/artwork/winter-art-market-logo.png",
-    alt: "Madison Public Winter Art Market logo",
+    src: "/images/artwork/winter-shoppers.png",
+    alt: "Shoppers browsing handmade goods at the Winter Art Market",
   },
   details: [
     { label: "When", value: "Saturday, November 14, 11:00 AM – 4:00 PM" },

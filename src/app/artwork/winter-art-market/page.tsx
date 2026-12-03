@@ -45,7 +45,7 @@ export default function WinterArtMarketPage() {
                 src={winterArtMarket.image.src}
                 alt={winterArtMarket.image.alt}
                 fill
-                className="object-contain p-6"
+                className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 434px"
               />
             </div>

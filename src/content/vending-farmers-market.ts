@@ -13,8 +13,12 @@ export const vendingFarmersMarket = {
   subtitle: "Learn more about vending at the Madison Public Farmers' Market",
   headline: "Learn more about vending at the Madison Public Farmers' Market",
   image: {
-    src: "/images/events/farmers-market.jpg",
-    alt: "Indoor farmers’ market booths at Madison Public Market",
+    src: "/images/merchants/amber-bottles.jpg",
+    alt: "Close-up of amber bottles of Wisconsin maple syrup",
+  },
+  contentImage: {
+    src: "/images/events/current/vending-booth.webp",
+    alt: "Bottle display at a vendor booth inside Madison Public Market",
   },
   paragraphs: [
     "The Madison Public Farmers Market brings together the best of Wisconsin’s local farmers, food producers, artists, and makers for a vibrant weekly shopping experience at Madison Public Market.",

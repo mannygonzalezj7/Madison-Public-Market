@@ -31,9 +31,30 @@ function mapRow(row: EventRow): UpcomingEvent {
   };
 }
 
+function chicagoTodayISO(): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Chicago",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+}
+
+/** Hide events whose Chicago calendar date is already over. */
+function upcomingOnly(items: readonly UpcomingEvent[]): UpcomingEvent[] {
+  const today = chicagoTodayISO();
+  return sortEventsByDate(items).filter((event) => event.dateISO >= today);
+}
+
 export async function getEvents(): Promise<UpcomingEvent[]> {
+  // Local preview reads the static list so December events can be reviewed
+  // before the shared database (which production also reads) is updated.
+  if (process.env.NODE_ENV === "development") {
+    return upcomingOnly(upcomingEvents.items);
+  }
+
   const supabase = tryCreatePublicClient();
-  if (!supabase) return sortEventsByDate(upcomingEvents.items);
+  if (!supabase) return upcomingOnly(upcomingEvents.items);
 
   try {
     const { data, error } = await supabase
@@ -46,11 +67,11 @@ export async function getEvents(): Promise<UpcomingEvent[]> {
       .order("sort_order", { ascending: true });
 
     if (error || !data?.length) {
-      return sortEventsByDate(upcomingEvents.items);
+      return upcomingOnly(upcomingEvents.items);
     }
 
-    return sortEventsByDate((data as EventRow[]).map(mapRow));
+    return upcomingOnly((data as EventRow[]).map(mapRow));
   } catch {
-    return sortEventsByDate(upcomingEvents.items);
+    return upcomingOnly(upcomingEvents.items);
   }
 }

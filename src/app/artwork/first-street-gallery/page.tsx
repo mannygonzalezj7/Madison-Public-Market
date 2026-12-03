@@ -65,7 +65,7 @@ export default function FirstStreetGalleryPage() {
           </div>
         </section>
 
-        <section className="bg-surface px-6 py-12 md:px-16 md:py-16">
+        <section className="bg-white px-6 py-12 md:px-16 md:py-16">
           <div className="mx-auto max-w-[1100px]">
             <h2 className="text-style-primary text-mpm-text">
               {firstStreetGallery.currentShow}
@@ -78,7 +78,7 @@ export default function FirstStreetGalleryPage() {
               {firstStreetGallery.works.map((work) => (
                 <article
                   key={`${work.artist}-${work.title}`}
-                  className="flex flex-col border-[7px] border-accent bg-secondary"
+                  className="flex flex-col border-[7px] border-accent bg-white"
                 >
                   <div className="relative aspect-[3/4] w-full bg-secondary">
                     <Image
@@ -90,11 +90,20 @@ export default function FirstStreetGalleryPage() {
                     />
                   </div>
                   <div className="flex flex-1 flex-col px-4 py-4">
-                    <h3 className="font-[family-name:var(--font-body)] text-xl font-bold text-mpm-text">
+                    <h3 className="font-[family-name:var(--font-body)] text-xl font-bold text-black">
                       {work.title}
                     </h3>
-                    <p className="text-style-body mt-2 text-mpm-text">{work.artist}</p>
-                    <p className="text-style-body text-mpm-text">{work.meta}</p>
+                    <p className="mt-2 font-[family-name:var(--font-body)] text-base text-black">
+                      {work.artist}
+                    </p>
+                    {work.meta.split(" · ").map((line) => (
+                      <p
+                        key={line}
+                        className="font-[family-name:var(--font-body)] text-base text-black"
+                      >
+                        {line}
+                      </p>
+                    ))}
                     <ButtonLink
                       href={work.purchaseUrl}
                       target="_blank"

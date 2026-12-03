@@ -1,17 +1,36 @@
-import { AccentBar } from "@/components/ui/AccentBar";
 import { privacy } from "@/content/privacy";
+
+function PrivacyList({ items }: { items: readonly string[] }) {
+  return (
+    <ul className="mt-3 space-y-2 font-[family-name:var(--font-body)] text-base leading-relaxed text-[#1b2a4a] md:text-lg">
+      {items.map((bullet) => {
+        const split = bullet.indexOf(":");
+        const hasLabel = split > 0 && split < 48;
+        return (
+          <li key={bullet.slice(0, 48)}>
+            {hasLabel ? (
+              <>
+                <span className="font-bold">{bullet.slice(0, split + 1)}</span>
+                {bullet.slice(split + 1)}
+              </>
+            ) : (
+              bullet
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 export function PrivacyPolicyView() {
   return (
     <section className="bg-secondary px-6 py-16 md:px-16 md:py-24">
-      <article className="mx-auto max-w-[800px]">
-        <h1 className="text-style-primary leading-none text-mpm-text">
+      <article className="mx-auto max-w-[1000px]">
+        <h1 className="font-[family-name:var(--font-body)] text-3xl font-bold leading-tight text-[#1b2a4a] md:text-4xl">
           {privacy.title}
         </h1>
-        <div className="mt-4">
-          <AccentBar orientation="horizontal" className="w-[254px]" />
-        </div>
-        <p className="text-style-body mt-6 text-mpm-text">
+        <p className="mt-6 font-[family-name:var(--font-body)] text-base text-[#1b2a4a] md:text-lg">
           Effective Date: {privacy.effectiveDate}
           <br />
           Last Updated: {privacy.lastUpdated}
@@ -25,7 +44,7 @@ export function PrivacyPolicyView() {
 
         {privacy.sections.map((section) => (
           <section key={section.title} className="mt-12">
-            <h2 className="font-[family-name:var(--font-display)] text-2xl uppercase text-mpm-text md:text-3xl">
+            <h2 className="font-[family-name:var(--font-body)] text-2xl font-bold text-[#1b2a4a] md:text-3xl">
               {section.title}
             </h2>
 
@@ -37,11 +56,7 @@ export function PrivacyPolicyView() {
                     </h3>
                     <p className="text-style-body mt-2 text-mpm-text">{sub.body}</p>
                     {"bullets" in sub && sub.bullets ? (
-                      <ul className="text-style-body mt-3 list-disc space-y-2 pl-5 text-mpm-text">
-                        {sub.bullets.map((bullet) => (
-                          <li key={bullet.slice(0, 48)}>{bullet}</li>
-                        ))}
-                      </ul>
+                      <PrivacyList items={sub.bullets} />
                     ) : null}
                   </div>
                 ))
@@ -63,11 +78,7 @@ export function PrivacyPolicyView() {
               : null}
 
             {"bullets" in section && section.bullets ? (
-              <ul className="text-style-body mt-3 list-disc space-y-2 pl-5 text-mpm-text">
-                {section.bullets.map((bullet) => (
-                  <li key={bullet.slice(0, 48)}>{bullet}</li>
-                ))}
-              </ul>
+              <PrivacyList items={section.bullets} />
             ) : null}
 
             {"paragraphsAfter" in section && section.paragraphsAfter

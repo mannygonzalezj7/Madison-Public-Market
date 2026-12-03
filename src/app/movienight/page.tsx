@@ -35,7 +35,7 @@ export default function MovieNightPage() {
             <h1 className="text-style-secondary leading-none text-text-inverse">
               {movieNight.title}
             </h1>
-            <p className="mt-3 inline-block rounded-md bg-mpm-text/55 px-3 py-1.5 font-[family-name:var(--font-body)] text-base font-medium text-text-inverse md:text-lg">
+            <p className="text-style-body mt-3 max-w-2xl text-text-inverse">
               {movieNight.subtitle}
             </p>
           </div>
@@ -78,6 +78,12 @@ export default function MovieNightPage() {
                     <p>
                       <strong className="font-bold">Time:</strong> {show.time}
                     </p>
+                    {"location" in show && show.location ? (
+                      <p>
+                        <strong className="font-bold">Location:</strong>{" "}
+                        {show.location}
+                      </p>
+                    ) : null}
                   </li>
                 ))}
               </ul>

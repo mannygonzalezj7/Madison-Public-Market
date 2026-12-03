@@ -16,8 +16,10 @@ export function ArtworkView() {
     <>
       <section className="page-hero flex bg-accent px-6 md:px-16">
         <div className="mx-auto flex h-full w-full max-w-[1100px] flex-col justify-end py-12 text-text-inverse md:py-16">
-          <h1 className="text-style-secondary leading-none">
-            {artworkHero.title}
+          <h1 className="font-[family-name:var(--font-display)] text-[clamp(3rem,7vw,5.5rem)] uppercase leading-[0.9]">
+            Featured
+            <br />
+            Artwork
           </h1>
           <p className="text-style-body mt-4 max-w-2xl text-text-inverse">
             {artworkHero.subtitle}
@@ -103,7 +105,7 @@ export function ArtworkView() {
         </div>
       </section>
 
-      <NewsletterSection variant="monthly" />
+      <NewsletterSection variant="monthly-form" />
     </>
   );
 }

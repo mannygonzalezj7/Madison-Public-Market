@@ -31,10 +31,10 @@ export function MerchantInfoPanel() {
         </div>
 
         <div className="flex flex-col items-center gap-3 px-2 text-center">
-          <h2 className="font-[family-name:var(--font-display)] text-[2rem] leading-[0.9] text-text-inverse uppercase">
+          <h2 className="font-[family-name:var(--font-display)] text-[2rem] leading-[0.9] text-mpm-text uppercase">
             {selectedMerchant.name}
           </h2>
-          <p className="min-h-6 text-style-body text-text-inverse/90">
+          <p className="min-h-6 text-style-body text-mpm-text">
             {stallLabel ? `Stall ${stallLabel}` : "\u00A0"}
           </p>
         </div>
@@ -51,7 +51,7 @@ export function MerchantInfoPanel() {
   if (selectedStallId && stall) {
     return (
       <div
-        className={`${PANEL_HEIGHT} flex flex-col items-center justify-between text-center text-text-inverse`}
+        className={`${PANEL_HEIGHT} flex flex-col items-center justify-between text-center text-mpm-text`}
       >
         <div className="flex size-[300px] shrink-0 items-center justify-center border-[10px] border-[#323232] bg-secondary/20">
           <p className="font-[family-name:var(--font-display)] text-5xl uppercase">
@@ -63,7 +63,7 @@ export function MerchantInfoPanel() {
           <h2 className="font-[family-name:var(--font-display)] text-[2rem] leading-[0.9] uppercase">
             {stall.kiosk ? "Kiosk Stall" : "Market Stall"} {selectedStallId}
           </h2>
-          <p className="min-h-6 text-style-body text-text-inverse/90">
+          <p className="min-h-6 text-style-body text-mpm-text">
             Merchant coming soon!
           </p>
         </div>
@@ -75,7 +75,7 @@ export function MerchantInfoPanel() {
 
   return (
     <div
-      className={`${PANEL_HEIGHT} flex flex-col items-center justify-center text-center text-text-inverse`}
+      className={`${PANEL_HEIGHT} flex flex-col items-center justify-center text-center text-mpm-text`}
     >
       <p className="text-style-body">
         Hover a stall on the map to view merchant details.

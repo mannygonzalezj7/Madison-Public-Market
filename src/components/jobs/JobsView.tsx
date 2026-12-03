@@ -77,7 +77,7 @@ export function JobsView() {
                     </div>
                   ))}
                   {job.closing ? (
-                    <p className="text-style-body mt-4 font-bold text-mpm-text">
+                    <p className="text-style-body mt-4 font-bold! text-mpm-text">
                       {job.closing}
                     </p>
                   ) : null}

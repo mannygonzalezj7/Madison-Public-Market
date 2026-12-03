@@ -9,6 +9,23 @@ import {
   farmersMarketPageMeta,
 } from "@/content/farmers-market";
 
+function VendorGroup({
+  group,
+}: {
+  group: (typeof farmersMarket.vendorGroups)[number];
+}) {
+  return (
+    <div>
+      <h3 className="text-style-body font-bold!">{group.title}</h3>
+      <ul className="text-style-body mt-2 space-y-1">
+        {group.vendors.map((vendor) => (
+          <li key={vendor}>{vendor}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export const metadata: Metadata = createPageMetadata({
   title: farmersMarketPageMeta.title,
   description: farmersMarketPageMeta.description,
@@ -35,8 +52,8 @@ export default function FarmersMarketPage() {
             priority
           />
           <div className="page-hero-overlay-brand absolute inset-0" aria-hidden="true" />
-          <div className="relative mx-auto flex h-full max-w-[1280px] flex-col items-start justify-end px-6 py-12 text-left md:px-16 md:py-16">
-            <h1 className="text-style-secondary leading-none text-text-inverse">
+          <div className="relative flex h-full flex-col items-start justify-end px-6 py-12 text-left md:px-16 md:py-16">
+            <h1 className="font-[family-name:var(--font-display)] text-[clamp(1.75rem,7vw,6.25rem)] uppercase leading-none text-text-inverse desktop:whitespace-nowrap">
               {farmersMarket.title}
             </h1>
           </div>
@@ -44,44 +61,49 @@ export default function FarmersMarketPage() {
 
         <section className="bg-secondary px-6 py-12 md:px-16 md:py-16">
           <div className="mx-auto max-w-[1100px]">
-            <div className="max-w-[640px]">
-              <div className="relative mb-6 h-[220px] w-full max-w-[320px] overflow-hidden">
+            <div className="grid items-start gap-8 tablet:grid-cols-[minmax(240px,380px)_minmax(0,1fr)] tablet:gap-12">
+              <div className="relative aspect-[4/5] w-full overflow-hidden">
                 <Image
                   src={farmersMarket.contentImage.src}
                   alt={farmersMarket.contentImage.alt}
                   fill
                   className="object-cover"
-                  sizes="320px"
+                  sizes="(max-width: 768px) 100vw, 380px"
                 />
               </div>
-              <p className="text-style-body font-bold text-mpm-text">
-                {farmersMarket.schedule}
-              </p>
-              <p className="text-style-body mt-1 font-bold text-mpm-text">
-                {farmersMarket.location}
-              </p>
-              <p className="text-style-body mt-5 text-mpm-text">
-                {farmersMarket.intro}
-              </p>
-              <div className="text-style-body mt-5 space-y-2 pl-6 text-mpm-text">
-                {farmersMarket.highlights.map((item) => {
-                  const split = item.indexOf(":");
-                  if (split === -1) return <p key={item}>{item}</p>;
-                  return (
-                    <p key={item}>
-                      <span className="font-bold">{item.slice(0, split + 1)}</span>
-                      {item.slice(split + 1)}
-                    </p>
-                  );
-                })}
+              <div>
+                <p className="text-style-body font-bold! text-mpm-text">
+                  {farmersMarket.schedule}
+                </p>
+                <p className="text-style-body mt-1 font-bold! text-mpm-text">
+                  {farmersMarket.location}
+                </p>
+                <p className="text-style-body mt-5 text-mpm-text">
+                  {farmersMarket.intro}
+                </p>
+                <div className="text-style-body mt-5 space-y-2 pl-6 text-mpm-text">
+                  {farmersMarket.highlights.map((item) => {
+                    const split = item.indexOf(":");
+                    if (split === -1) return <p key={item}>{item}</p>;
+                    return (
+                      <p key={item}>
+                        <span className="font-bold">
+                          {item.slice(0, split + 1)}
+                        </span>
+                        {item.slice(split + 1)}
+                      </p>
+                    );
+                  })}
+                </div>
+                <p className="text-style-body mt-6 text-mpm-text">
+                  <span className="font-bold">Admission:</span>{" "}
+                  {farmersMarket.admission.replace(/^Admission:\s*/, "")}
+                </p>
               </div>
-              <p className="text-style-body mt-6 font-bold text-mpm-text">
-                {farmersMarket.admission}
-              </p>
             </div>
 
             <p className="text-style-body mt-10 text-mpm-text">
-              Nov-Dec Sponsor: Thank you to{" "}
+              <span className="font-bold">Nov-Dec Sponsor:</span> Thank you to{" "}
               <a
                 href={farmersMarket.sponsorHref}
                 className="underline underline-offset-4"
@@ -93,22 +115,18 @@ export default function FarmersMarketPage() {
               for supporting the farmers, makers, and entrepreneurs who help
               make Wednesdays at the Market special.
             </p>
-            <h2 className="text-style-body mt-6 font-bold underline">
+            <h2 className="text-style-body mt-6 font-bold! underline">
               {farmersMarket.vendorSeasonLabel}
             </h2>
-            <div className="mt-6 grid gap-8 md:grid-cols-2">
-              {farmersMarket.vendorGroups.map((group) => (
-                <div key={group.title}>
-                  <h3 className="text-style-body font-bold">{group.title}</h3>
-                  <ul className="text-style-body mt-2 space-y-1">
-                    {group.vendors.map((vendor) => (
-                      <li key={vendor}>{vendor}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+            <div className="mt-6 grid gap-8 tablet:grid-cols-2 tablet:gap-x-12">
+              <div className="space-y-8">
+                {farmersMarket.vendorGroups.slice(0, 2).map((group) => (
+                  <VendorGroup key={group.title} group={group} />
+                ))}
+              </div>
+              <VendorGroup group={farmersMarket.vendorGroups[2]} />
             </div>
-            <p className="text-style-body mt-6 italic text-mpm-text">
+            <p className="text-style-body italic text-mpm-text">
               {farmersMarket.vendorNote}
             </p>
           </div>

@@ -45,7 +45,8 @@ export const movieNight = {
     {
       movie: "The Grinch",
       date: "Friday 12/18",
-      time: "Movie starts at 6:15",
+      time: "Movie starts at 6:00pm",
+      location: "Boardman Clark Mezzanine",
     },
   ],
 } as const;

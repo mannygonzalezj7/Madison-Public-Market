@@ -34,7 +34,7 @@ function MerchantGroup({
       <h2 className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,5vw,3.5rem)] uppercase leading-none text-primary">
         {title}
       </h2>
-      <ul className="mt-8 flex flex-col gap-10 md:gap-12">
+      <ul className="mt-10 flex flex-col gap-16 md:gap-28">
         {merchants.map((merchant) => (
           <li key={merchant.slug}>
             <OrgMerchantRow merchant={merchant} />
@@ -50,22 +50,22 @@ function OrgMerchantRow({ merchant }: { merchant: Merchant }) {
   const hours = merchant.directoryHours ?? [];
 
   return (
-    <article className="grid items-center gap-8 sm:grid-cols-[minmax(140px,220px)_1fr] sm:gap-10 md:gap-14">
+    <article className="grid items-center gap-8 py-4 sm:grid-cols-[minmax(280px,42%)_1fr] sm:gap-12 md:gap-16">
       <Link
         href={href}
-        className="relative mx-auto aspect-square w-full max-w-[220px] overflow-hidden sm:mx-0"
+        className="relative mx-auto flex aspect-square w-full max-w-[300px] items-center justify-center overflow-hidden"
       >
         <Image
           src={merchant.image.src}
           alt={merchant.image.alt}
           fill
           className="object-contain"
-          sizes="220px"
+          sizes="300px"
         />
       </Link>
 
       <div className="flex min-w-0 flex-col">
-        <h3 className="font-[family-name:var(--font-display)] text-[clamp(1.5rem,3.5vw,2.25rem)] leading-none uppercase text-primary">
+        <h3 className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,4.5vw,4rem)] leading-none uppercase text-primary">
           <Link href={href} className="hover:brightness-95">
             {merchant.name}
           </Link>

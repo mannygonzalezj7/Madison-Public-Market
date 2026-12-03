@@ -48,13 +48,13 @@ export function UpcomingEventsSection({
               key={event.id}
               className="flex flex-col border-[7px] border-accent bg-secondary p-5"
             >
-              <div className="relative mb-4 aspect-[341/233] w-full overflow-hidden bg-surface">
+              <div className="relative mb-4 aspect-[4/5] w-full overflow-hidden bg-surface">
                 <Image
                   src={event.image}
                   alt={event.imageAlt}
                   fill
                   className="object-cover"
-                  sizes="(max-width: 1024px) 50vw, 360px"
+                  sizes="(max-width: 1024px) 50vw, 400px"
                 />
               </div>
               <h2 className="font-[family-name:var(--font-body)] text-xl font-bold text-mpm-text md:text-2xl">

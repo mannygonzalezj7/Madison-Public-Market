@@ -13,16 +13,16 @@ export const becomeVendorHero = {
   title: "Become a Vendor",
   subtitle: "Permanent and Temporary Vending at Madison Public Market",
   image: {
-    src: "/images/home/merchant-bottles.jpg",
-    alt: "Glass jars of local products at Madison Public Market",
+    src: "/images/merchants/amber-bottles.jpg",
+    alt: "Close-up of amber bottles of Wisconsin maple syrup",
   },
 } as const;
 
 export const becomeVendorIntro = {
   title: "Grow Your Business at Madison Public Market",
   image: {
-    src: "/images/merchants/interest-hero.jpg",
-    alt: "Vendor booths and shoppers inside Madison Public Market",
+    src: "/images/merchants/vendor-hall.webp",
+    alt: "Hall full of vendors at the Madison Public Farmers' Market",
   },
   paragraphs: [
     "The Madison Public Market is built on the belief that economic opportunity and community belong to everyone. By emphasizing equity through entrepreneurship, the Market serves as a launching pad for businesses owned and operated by people of color, women, and first-generation immigrants. More than just a place to shop, it is designed to be a vibrant, multicultural gathering space that bridges cultural divides through a shared love of food, art, and craft. Inclusivity is front and center—bringing our city’s rich diversity under one roof where it can be celebrated daily through multicultural artwork, authentic flavors, and handmade goods.",
@@ -40,6 +40,7 @@ export const waysToSell = {
     },
     {
       title: "Madison Public Farmers’ Market Booth",
+      href: "/vending-at-farmers-market",
       body: "Secure an 8ft × 8ft pop-up vendor spot at our Farmers’ Market, taking place every Wednesday from 4:00 PM to 7:00 PM at the TruStage MarketReady Hall. Perfect for growing brands looking to build a loyal local customer base.",
     },
     {
@@ -55,6 +56,21 @@ export const waysToSell = {
 
 export const becomeVendorBands = [
   {
+    title:
+      "Apply to be a vendor at the Last-Call Holiday Haul\nSunday Dec 13",
+    image: {
+      src: "/images/events/current/holiday-haul-banner.webp",
+      alt: "Last-Call Holiday Haul, Sunday December 13th. Pop-up market 11am–4pm. Full time merchants 10am–7pm.",
+      width: 851,
+      height: 315,
+    },
+    cta: {
+      label: "Apply today",
+      href: "https://airtable.com/appmhsRHXEF5SCjF5/pagSbYsk4Ect9rgEL/form",
+      external: true,
+    },
+  },
+  {
     title: "Submit Your Interest Today",
     cta: {
       label: "Merchant/Vendor Interest Form",
@@ -65,27 +81,5 @@ export const becomeVendorBands = [
   {
     title: "Become a Madison Public Farmers’ Market Vendor",
     cta: { label: "Learn More", href: "/vending-at-farmers-market" },
-  },
-  {
-    title:
-      "Apply to be a vendor at the small business saturday market\nSaturday Nov 28",
-    image: {
-      src: "/images/events/current/small-business-saturday-post.png",
-      alt: "Small Business Saturday pop-up market poster for Madison Public Market",
-    },
-    cta: {
-      label: "Apply today",
-      href: "https://airtable.com/appmhsRHXEF5SCjF5/pagaN52A1rkuf6tuW/form",
-      external: true,
-    },
-  },
-  {
-    title:
-      "Apply to be a vendor at the Last-Call Holiday Haul\nSunday Dec 13",
-    cta: {
-      label: "Apply today",
-      href: "https://airtable.com/appmhsRHXEF5SCjF5/pagSbYsk4Ect9rgEL/form",
-      external: true,
-    },
   },
 ] as const;

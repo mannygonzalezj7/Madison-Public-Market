@@ -4,7 +4,7 @@ import { dustBanner } from "@/content/home";
 export function DustBanner() {
   return (
     <section
-      className="relative isolate overflow-hidden px-6 py-12 text-center text-text-inverse md:px-16 md:py-16"
+      className="relative isolate overflow-hidden px-6 py-12 text-left text-text-inverse md:px-16 md:py-16"
       aria-labelledby="dust-banner-title"
     >
       <Image
@@ -19,10 +19,10 @@ export function DustBanner() {
         className="page-hero-overlay-accent absolute inset-0"
         aria-hidden="true"
       />
-      <div className="relative z-10 mx-auto max-w-[900px]">
+      <div className="relative z-10">
         <h2
           id="dust-banner-title"
-          className="font-[family-name:var(--font-display)] text-[clamp(2rem,5vw,3.5rem)] leading-none uppercase"
+          className="font-[family-name:var(--font-display)] text-[clamp(3rem,8vw,6.25rem)] leading-none uppercase"
         >
           {dustBanner.title}
         </h2>

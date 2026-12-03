@@ -17,13 +17,13 @@ export function ComingSoonView() {
             <h1 className="text-style-primary leading-none text-mpm-text">
               {comingSoon.title}
             </h1>
-            <ul className="mt-8 space-y-3">
+            <ul className="mt-8 space-y-5">
               {comingSoon.merchants.map((merchant) => (
                 <li
                   key={merchant.name}
-                  className="text-style-body font-medium text-mpm-text"
+                  className="font-[family-name:var(--font-body)] text-xl leading-relaxed text-mpm-text md:text-2xl md:leading-relaxed"
                 >
-                  {merchant.name}{" "}
+                  <span className="font-bold">{merchant.name}</span>{" "}
                   <span className="font-normal">({merchant.season})</span>
                 </li>
               ))}

@@ -74,22 +74,21 @@ export function LeadershipView() {
 
       <LeadershipStaffSection />
 
-      {/* Operational Partners — 2-col rows: logo | colored bar | name/role */}
-      <section className="bg-secondary px-6 py-12 md:px-16 md:py-16">
+      <section className="bg-surface px-6 py-12 md:px-16 md:py-16">
         <div className="mx-auto max-w-[1100px]">
           <h2 className="text-style-primary text-center text-mpm-text">
             {operationalPartners.title}
           </h2>
-          <ul className="mt-12 grid gap-8 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-10">
+          <ul className="mt-12 grid gap-12 sm:grid-cols-2 sm:gap-x-16 sm:gap-y-14">
             {operationalPartners.items.map((item) => (
-              <li key={item.name} className="flex items-center gap-4 md:gap-5">
-                <div className="relative size-20 shrink-0 overflow-hidden bg-surface md:size-24">
+              <li key={item.name} className="flex items-center gap-5 md:gap-6">
+                <div className="relative h-36 w-40 shrink-0 md:h-44 md:w-52">
                   <Image
                     src={item.logo}
                     alt={`${item.name} logo`}
                     fill
-                    className="object-contain p-2"
-                    sizes="96px"
+                    className="object-contain"
+                    sizes="220px"
                   />
                 </div>
                 <span
@@ -103,10 +102,10 @@ export function LeadershipView() {
                   aria-hidden="true"
                 />
                 <div className="min-w-0">
-                  <p className="font-[family-name:var(--font-display)] text-lg uppercase leading-tight text-mpm-text md:text-xl">
+                  <p className="font-[family-name:var(--font-display)] text-2xl uppercase leading-tight text-mpm-text md:text-3xl">
                     {item.name}
                   </p>
-                  <p className="text-style-body mt-1 text-mpm-text">
+                  <p className="text-style-body mt-2 text-mpm-text">
                     {item.role}
                   </p>
                 </div>
@@ -129,7 +128,9 @@ export function LeadershipView() {
             {boardColumns.map((column, colIndex) => (
               <ul
                 key={colIndex}
-                className="flex flex-col items-center gap-8 text-center"
+                className={`flex flex-col items-center gap-8 text-center ${
+                  colIndex === 1 ? "sm:mt-16" : ""
+                }`}
               >
                 {column.map((member) => (
                   <li key={member.name}>
@@ -144,16 +145,18 @@ export function LeadershipView() {
               </ul>
             ))}
           </div>
-          <p className="text-style-body mx-auto mt-12 max-w-[720px] text-center text-mpm-text">
+          <AccentBar className="mx-auto mt-12" />
+          <p className="text-style-body mx-auto mt-8 max-w-[720px] text-center text-mpm-text">
             The Foundation manages the day-to-day operations of the Market. The
             Foundation leads vendor selection, the employee hiring process,
             applies for grants, and works closely with the City on the
             architectural design.
           </p>
+          <AccentBar className="mx-auto mt-8" />
         </div>
       </section>
 
-      <NewsletterSection variant="monthly" />
+      <NewsletterSection variant="monthly-form" />
     </>
   );
 }

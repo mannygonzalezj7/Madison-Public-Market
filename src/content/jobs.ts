@@ -118,4 +118,22 @@ export const jobListings: JobListing[] = [
       href: "mailto:loveumadisonstore@gmail.com?subject=Store%20Assistant%20Application",
     },
   },
+  {
+    title: "Crew Member - part time",
+    employer: "Cinn City Smash",
+    body: "Cinn City Smash is looking for friendly, dependable crew members to join us at the Madison Public Market!",
+    details: [
+      "Availability needed: Thursday morning OR evening + Friday daytime",
+      "Nights and weekends preferred for additional shift pick-ups",
+      "Food service experience preferred, but not required",
+      "Guaranteed minimum $20/hour including tips",
+      "We’re an inclusive workplace and expect our crew to be respectful, open-minded, and welcoming to others.",
+    ],
+    closing: "Burgers. Churros. Chaos. Come join the crew!",
+    logo: "/images/merchants/cinn-city-smash/logo1.webp",
+    cta: {
+      label: "Email Resume Here",
+      href: "mailto:cinncitysmash@gmail.com",
+    },
+  },
 ];

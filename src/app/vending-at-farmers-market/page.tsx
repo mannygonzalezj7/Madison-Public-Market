@@ -47,8 +47,8 @@ export default function VendingFarmersMarketPage() {
           <div className="mx-auto grid max-w-[1200px] items-start gap-10 lg:grid-cols-2 lg:gap-14">
             <div className="relative aspect-[4/3] w-full overflow-hidden">
               <Image
-                src={vendingFarmersMarket.image.src}
-                alt={vendingFarmersMarket.image.alt}
+                src={vendingFarmersMarket.contentImage.src}
+                alt={vendingFarmersMarket.contentImage.alt}
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 560px"
