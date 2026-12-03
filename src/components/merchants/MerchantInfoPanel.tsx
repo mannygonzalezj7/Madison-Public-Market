@@ -6,8 +6,8 @@ import { getMerchantHref } from "@/content/merchants";
 import { useMerchantsSelection } from "@/components/merchants/MerchantsSelectionProvider";
 import { marketStalls } from "@/content/market-map";
 
-const PANEL_HEIGHT =
-  "min-h-[442px] w-full max-w-[346px] lg:min-h-0 lg:self-stretch";
+const PANEL =
+  "flex w-[300px] shrink-0 flex-col items-center gap-5 text-center";
 
 export function MerchantInfoPanel() {
   const { selectedMerchant, selectedStallId } = useMerchantsSelection();
@@ -18,7 +18,7 @@ export function MerchantInfoPanel() {
 
     return (
       <div
-        className={`${PANEL_HEIGHT} flex flex-col items-center justify-between`}
+        className={PANEL}
       >
         <div className="relative size-[300px] shrink-0 border-[10px] border-[#323232] bg-secondary">
           <Image
@@ -51,7 +51,7 @@ export function MerchantInfoPanel() {
   if (selectedStallId && stall) {
     return (
       <div
-        className={`${PANEL_HEIGHT} flex flex-col items-center justify-between text-center text-mpm-text`}
+        className={`${PANEL} text-mpm-text`}
       >
         <div className="flex size-[300px] shrink-0 items-center justify-center border-[10px] border-[#323232] bg-secondary/20">
           <p className="font-[family-name:var(--font-display)] text-5xl uppercase">
@@ -75,7 +75,7 @@ export function MerchantInfoPanel() {
 
   return (
     <div
-      className={`${PANEL_HEIGHT} flex flex-col items-center justify-center text-center text-mpm-text`}
+      className={`${PANEL} justify-center text-mpm-text`}
     >
       <p className="text-style-body">
         Hover a stall on the map to view merchant details.

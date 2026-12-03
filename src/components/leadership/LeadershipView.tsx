@@ -156,7 +156,7 @@ export function LeadershipView() {
         </div>
       </section>
 
-      <NewsletterSection variant="monthly-form" />
+      <NewsletterSection />
     </>
   );
 }

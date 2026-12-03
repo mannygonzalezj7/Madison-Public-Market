@@ -1,8 +1,8 @@
 import { newsletter } from "@/content/about";
 
 /**
- * Sitewide newsletter band. Most pages link out to Mailchimp.
- * Leadership restores the email field and Subscribe button.
+ * Sitewide newsletter band. Every page links out to Mailchimp
+ * with the same Sign Up button.
  */
 const monthlyBody =
   "Sign up below to be updated on our progress bringing you Madison's first Public Market. We only send an email when there is exciting news to share (typically once per month).";

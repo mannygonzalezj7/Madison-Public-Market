@@ -119,7 +119,7 @@ export default function FirstStreetGalleryPage() {
           </div>
         </section>
 
-        <NewsletterSection variant="monthly-button" />
+        <NewsletterSection />
       </main>
       <SiteFooter />
     </>

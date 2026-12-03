@@ -105,7 +105,7 @@ export function ArtworkView() {
         </div>
       </section>
 
-      <NewsletterSection variant="monthly-form" />
+      <NewsletterSection />
     </>
   );
 }

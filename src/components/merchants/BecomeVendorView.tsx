@@ -107,7 +107,7 @@ export function BecomeVendorView() {
                     className="h-auto w-full max-w-[900px]"
                   />
                 ) : null}
-                <h2 className="whitespace-pre-line font-[family-name:var(--font-body)] text-[clamp(1.35rem,2.4vw,1.85rem)] font-bold leading-snug text-text-inverse">
+                <h2 className="whitespace-pre-line font-[family-name:var(--font-display)] text-[clamp(1.75rem,3.2vw,2.75rem)] uppercase leading-snug text-text-inverse">
                   {band.title}
                 </h2>
                 <ButtonLink
