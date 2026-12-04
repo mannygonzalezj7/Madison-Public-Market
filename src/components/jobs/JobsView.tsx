@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { AccentBar } from "@/components/ui/AccentBar";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { jobListings, jobsHero } from "@/content/jobs";
 
@@ -33,9 +34,10 @@ export function JobsView() {
           {jobListings.map((job) => (
             <article
               key={job.title}
-              className="border-l-[length:var(--mpm-accent-thickness)] border-primary bg-surface px-6 py-6"
+              className="flex bg-surface"
             >
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+              <AccentBar orientation="vertical" />
+              <div className="flex min-w-0 flex-1 flex-col gap-4 px-6 py-6 sm:flex-row sm:items-start">
                 {job.logo ? (
                   <div className="relative mx-auto size-20 shrink-0 overflow-hidden rounded-full bg-secondary sm:mx-0">
                     <Image
