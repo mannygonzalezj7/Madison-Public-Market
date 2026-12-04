@@ -5,7 +5,7 @@
 export const movieNightPageMeta = {
   title: "Dinner and a Movie | Madison Public Market",
   description:
-    "Free community movie nights at Madison Public Market — arrive early to shop and eat.",
+    "Join free Dinner and a Movie nights at Madison Public Market in Madison, WI. Arrive early to shop local food, eat, and explore before the show.",
 } as const;
 
 export const movieNight = {

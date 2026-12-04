@@ -6,7 +6,7 @@
 export const privacyPageMeta = {
   title: "Privacy Policy | Madison Public Market",
   description:
-    "Madison Public Market Privacy Policy — how we collect, use, and protect your information.",
+    "Read how Madison Public Market in Madison, WI collects, uses, and protects information from visitors, vendors, newsletter subscribers, and event guests.",
 } as const;
 
 export const privacy = {

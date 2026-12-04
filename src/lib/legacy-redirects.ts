@@ -40,6 +40,14 @@ export const legacyRedirects: Redirect[] = [
   ),
   ...both("/wp-content/uploads", "/"),
   ...both("/wp-content/uploads/:path*", "/"),
-  ...both("/farmers-market-vendor-guide-nov-dec-26", "/vending-at-farmers-market"),
+  ...both(
+    "/farmers-market-vendor-guide-nov-dec-26",
+    "/docs/farmers-market-vendor-guide-nov-dec-26.pdf",
+  ),
+  ...both(
+    "/farmers-market-vendor-guide-jan-feb-27",
+    "/docs/farmers-market-vendor-guide-jan-feb-27.pdf",
+  ),
+  ...both("/guidelines", "/vending-at-farmers-market"),
   ...both("/feed", "/"),
 ];

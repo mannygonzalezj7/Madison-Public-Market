@@ -21,15 +21,17 @@ export default function HoursPage() {
     <>
       <SiteHeader />
       <main id="main" className="flex-1">
-        {hoursPage.sections.map((section) => (
+        {hoursPage.sections.map((section, index) => {
+          const Heading = index === 0 ? "h1" : "h2";
+          return (
           <section
             key={section.title}
             className="bg-secondary px-6 py-12 md:px-16 md:py-14"
           >
             <div className="mx-auto max-w-[900px]">
-              <h2 className="font-[family-name:var(--font-display)] text-[clamp(1.75rem,4vw,2.75rem)] uppercase text-primary">
+              <Heading className="font-[family-name:var(--font-display)] text-[clamp(1.75rem,4vw,2.75rem)] uppercase text-primary">
                 {section.title}
-              </h2>
+              </Heading>
               <div className="mt-10 flex flex-col gap-8">
                 {section.merchants.map((merchant) => (
                   <article
@@ -66,7 +68,8 @@ export default function HoursPage() {
               </div>
             </div>
           </section>
-        ))}
+          );
+        })}
 
         <section className="bg-surface px-6 py-12 md:px-16 md:py-16">
           <div className="mx-auto max-w-[700px] text-center">

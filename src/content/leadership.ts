@@ -6,7 +6,7 @@
 export const leadershipPageMeta = {
   title: "Our Leadership | Madison Public Market",
   description:
-    "Overview of Madison Public Market Foundation staff, leadership, and board.",
+    "Meet the staff, leadership, and board of the Madison Public Market Foundation, who guide the year-round market for local food in Madison, WI.",
 } as const;
 
 export const leadershipHero = {
