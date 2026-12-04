@@ -9,11 +9,10 @@ export function DustBanner() {
     >
       <Image
         src={dustBanner.image.src}
-        alt=""
+        alt={dustBanner.image.alt}
         fill
         className="object-cover"
         sizes="100vw"
-        aria-hidden="true"
       />
       <div
         className="page-hero-overlay-accent absolute inset-0"

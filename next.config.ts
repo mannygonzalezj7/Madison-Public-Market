@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { legacyRedirects } from "./src/lib/legacy-redirects";
 
 const nextConfig: NextConfig = {
   images: {
@@ -117,6 +118,7 @@ const nextConfig: NextConfig = {
         destination: "/vending-at-farmers-market",
         permanent: true,
       },
+      ...legacyRedirects,
     ];
   },
 };

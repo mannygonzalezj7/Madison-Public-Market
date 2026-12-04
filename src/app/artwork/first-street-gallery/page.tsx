@@ -5,11 +5,14 @@ import { NewsletterSection } from "@/components/about/NewsletterSection";
 import { SiteFooter } from "@/components/home/SiteFooter";
 import { SiteHeader } from "@/components/home/SiteHeader";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { firstStreetGallery } from "@/content/artwork";
+import {
+  firstStreetGallery,
+  firstStreetGalleryPageMeta,
+} from "@/content/artwork";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "First Street Art Gallery | Madison Public Market",
-  description: firstStreetGallery.paragraphs[0],
+  title: firstStreetGalleryPageMeta.title,
+  description: firstStreetGalleryPageMeta.description,
   path: "/artwork/first-street-gallery",
   image: "/images/artwork/gallery-hero.jpg",
   imageAlt: "First Street Art Gallery interior",

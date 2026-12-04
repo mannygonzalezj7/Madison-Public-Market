@@ -43,18 +43,16 @@ const STATIC_ROUTES: {
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
+  // Omit lastmod. A single build timestamp would claim every page changed
+  // on each deploy. Individual event pages do not exist, so they are not listed.
   const staticEntries = STATIC_ROUTES.map((route) => ({
     url: absoluteUrl(route.path),
-    lastModified,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
 
   const merchantEntries = merchants.map((merchant) => ({
     url: absoluteUrl(`/merchants/${merchant.slug}`),
-    lastModified,
     changeFrequency: "weekly" as const,
     priority: 0.8,
   }));

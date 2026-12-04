@@ -23,5 +23,10 @@
 		// Enable image optimization
 		// see https://opennext.js.org/cloudflare/howtos/image
 		"binding": "IMAGES"
+	},
+	"vars": {
+		// Set to "true" at the madisonpublicmarket.org cutover so workers.dev
+		// 301s to the same path on the public domain. Leave "false" to preview.
+		"REDIRECT_WORKERS_DEV": "false"
 	}
 }

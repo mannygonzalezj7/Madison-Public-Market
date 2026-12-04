@@ -7,7 +7,7 @@
 export const donatePageMeta = {
   title: "Donate | Madison Public Market",
   description:
-    "Donate to the Madison Public Market Foundation (501(c)(3)) — fund equipment, artwork, reserves, and entrepreneur programming for Madison, WI’s year-round public market.",
+    "Donate to the Madison Public Market Foundation, a 501(c)(3) in Madison, WI. Support local food entrepreneurs, artwork, and year-round market programs.",
 } as const;
 
 export const donateHero = {

@@ -5,7 +5,7 @@
 export const farmersMarketPageMeta = {
   title: "Madison Public Farmers' Market | Madison Public Market",
   description:
-    "Shop Madison’s indoor Wednesday Farmers’ Market (4–7 PM) at TruStage MarketReady Hall — fresh Wisconsin produce, specialty foods, art, and crafts. Free admission at 202 N. First St.",
+    "Shop Madison's Wednesday Farmers' Market, 4–7 PM, at Madison Public Market in Madison, WI. Local produce, specialty foods, art, and crafts. Free admission.",
 } as const;
 
 export const farmersMarket = {

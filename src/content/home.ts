@@ -7,9 +7,9 @@ import type { HomeContent } from "@/lib/content/types";
 
 export const homeContent: HomeContent = {
   siteMeta: {
-    title: "Madison Public Market | Local Food & Artisan Merchants in Madison, WI",
+    title: "Madison Public Market | Local Food & Artisans in Madison, WI",
     description:
-      "Visit Madison Public Market at 202 N. First St — a year-round indoor market with Wisconsin produce, local food, handcrafted goods, events, and the Wednesday Farmers’ Market.",
+      "Visit Madison Public Market at 202 N. First St in Madison, WI — a year-round indoor market for local food, Wisconsin produce, handcrafted goods, and events.",
     url: "https://madisonpublicmarket.org",
   },
   nav: {
@@ -130,7 +130,7 @@ export const homeContent: HomeContent = {
     body: "New Merchants continue to sign leases and start construction!",
     image: {
       src: "/images/home/pardon-dust.webp",
-      alt: "Construction and build-out activity at Madison Public Market",
+      alt: "Unfinished wooden interior with exposed wall studs, a staircase, and ceiling joists during market build-out",
     },
   },
   about: {

@@ -8,7 +8,7 @@
 export const aboutPageMeta = {
   title: "About Us | Madison Public Market",
   description:
-    "Learn about Madison Public Market at First St. & E. Johnson — Madison, WI’s year-round indoor market fostering equity through entrepreneurship, local food, and the arts.",
+    "Learn about Madison Public Market at First and East Johnson in Madison, WI — a year-round indoor market for local food, entrepreneurship, and the arts.",
 } as const;
 
 export const aboutHero = {

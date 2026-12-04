@@ -9,6 +9,12 @@ export const artworkPageMeta = {
     "Explore murals, sculpture, and rotating exhibits at Madison Public Market — including First Street Art Gallery and the Winter Art Market in Madison, WI.",
 } as const;
 
+export const firstStreetGalleryPageMeta = {
+  title: "First Street Art Gallery | Madison Public Market",
+  description:
+    "See rotating local art at First Street Art Gallery in Madison Public Market, Madison, WI. Exhibits celebrate culture, food, ecology, and regional history.",
+} as const;
+
 export const artworkHero = {
   title: "Featured Artwork",
   subtitle:

@@ -6,7 +6,7 @@
 export const becomeVendorPageMeta = {
   title: "Become a Vendor | Madison Public Market",
   description:
-    "Sell at Madison Public Market — Main Hall suites, Wednesday Farmers’ Market booths, weekly kiosks, and product shelves. Submit your vendor interest for Madison, WI.",
+    "Become a vendor at Madison Public Market in Madison, WI. Apply for Main Hall suites, Wednesday farmers' market booths, weekly kiosks, and local product shelves.",
 } as const;
 
 export const becomeVendorHero = {
