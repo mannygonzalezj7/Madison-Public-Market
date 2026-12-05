@@ -1,14 +1,43 @@
 "use client";
 
+import { useRef, type PointerEvent } from "react";
 import { useMerchantsSelection } from "@/components/merchants/MerchantsSelectionProvider";
-import { marketMapMeta, marketStalls } from "@/content/market-map";
+import { marketMapMeta, marketStalls, type MarketStall } from "@/content/market-map";
 import { getMerchantStallIds } from "@/content/merchants";
+
+function stallAt(x: number, y: number): MarketStall | null {
+  const hits = marketStalls.filter(
+    (stall) =>
+      x >= stall.x &&
+      x <= stall.x + stall.w &&
+      y >= stall.y &&
+      y <= stall.y + stall.h,
+  );
+  if (!hits.length) return null;
+  hits.sort((a, b) => a.w * a.h - b.w * b.h);
+  return hits[0] ?? null;
+}
 
 const { width: MAP_W, height: MAP_H, src: MAP_SRC, alt: MAP_ALT } =
   marketMapMeta.floorPlan;
 
 export function InteractiveMarketMap() {
   const { selectedStallId, selectStall, merchants } = useMerchantsSelection();
+  const svgRef = useRef<SVGSVGElement>(null);
+
+  function selectStallAt(event: PointerEvent<SVGSVGElement>) {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const point = svg.createSVGPoint();
+    point.x = event.clientX;
+    point.y = event.clientY;
+    const matrix = svg.getScreenCTM();
+    if (!matrix) return;
+    const local = point.matrixTransform(matrix.inverse());
+    const stall = stallAt(local.x, local.y);
+    if (!stall || stall.id === selectedStallId) return;
+    selectStall(stall.id);
+  }
 
   const stallToMerchant = new Map<string, string>();
   for (const merchant of merchants) {
@@ -22,10 +51,12 @@ export function InteractiveMarketMap() {
   return (
     <div className="relative w-full max-w-[787px] shrink-0 border-[10px] border-[#323232] bg-secondary shadow-[0_8px_24px_rgba(0,0,0,0.18)]">
       <svg
+        ref={svgRef}
         viewBox={`0 0 ${MAP_W} ${MAP_H}`}
         role="img"
         aria-label={MAP_ALT}
-        className="block h-auto w-full"
+        className="block h-auto w-full [overflow-anchor:none]"
+        onPointerMove={selectStallAt}
       >
         <title>{MAP_ALT}</title>
         <image
@@ -72,12 +103,12 @@ export function InteractiveMarketMap() {
                 fill={fill}
                 stroke={stroke}
                 strokeWidth={isSelected ? 2 : stall.kiosk ? 1 : 0}
-                className="cursor-pointer transition-[fill,stroke] duration-150 hover:fill-[rgba(194,79,46,0.4)] focus:outline-none focus-visible:stroke-primary focus-visible:stroke-[3]"
+                pointerEvents="fill"
+                className="cursor-pointer focus:outline-none focus-visible:stroke-primary focus-visible:stroke-[3]"
                 role="button"
                 tabIndex={0}
                 aria-label={label}
                 aria-pressed={isSelected}
-                onMouseEnter={() => selectStall(stall.id)}
                 onFocus={() => selectStall(stall.id)}
                 onClick={() => selectStall(stall.id)}
                 onKeyDown={(event) => {

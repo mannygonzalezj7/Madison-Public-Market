@@ -7,20 +7,27 @@ import { useMerchantsSelection } from "@/components/merchants/MerchantsSelection
 import { marketStalls } from "@/content/market-map";
 
 const PANEL =
-  "flex w-[300px] shrink-0 flex-col items-center gap-5 text-center";
+  "flex h-[540px] w-[300px] shrink-0 flex-col items-center gap-5 text-center [overflow-anchor:none]";
 
 export function MerchantInfoPanel() {
   const { selectedMerchant, selectedStallId } = useMerchantsSelection();
   const stall = marketStalls.find((item) => item.id === selectedStallId);
+  const stallLabel = selectedMerchant?.location ?? selectedStallId;
 
+  let title = "Hover a stall to see the merchant.";
+  let detail = "\u00A0";
   if (selectedMerchant) {
-    const stallLabel = selectedMerchant.location ?? selectedStallId;
+    title = selectedMerchant.name;
+    detail = stallLabel ? `Stall ${stallLabel}` : "\u00A0";
+  } else if (selectedStallId && stall) {
+    title = `${stall.kiosk ? "Kiosk Stall" : "Market Stall"} ${selectedStallId}`;
+    detail = "Merchant coming soon!";
+  }
 
-    return (
-      <div
-        className={PANEL}
-      >
-        <div className="relative size-[300px] shrink-0 border-[10px] border-[#323232] bg-secondary">
+  return (
+    <div className={PANEL}>
+      <div className="relative size-[300px] shrink-0 overflow-hidden border-[10px] border-[#323232] bg-secondary">
+        {selectedMerchant ? (
           <Image
             src={selectedMerchant.image.src}
             alt={selectedMerchant.image.alt}
@@ -28,65 +35,35 @@ export function MerchantInfoPanel() {
             className="object-cover"
             sizes="300px"
           />
-        </div>
-
-        <div className="flex flex-col items-center gap-3 px-2 text-center">
-          <h2 className="font-[family-name:var(--font-display)] text-[2rem] leading-[0.9] text-mpm-text uppercase">
-            {selectedMerchant.name}
-          </h2>
-          <p className="min-h-6 text-style-body text-mpm-text">
-            {stallLabel ? `Stall ${stallLabel}` : "\u00A0"}
+        ) : selectedStallId && stall ? (
+          <p className="flex size-full items-center justify-center font-[family-name:var(--font-display)] text-5xl uppercase text-mpm-text">
+            {selectedStallId}
           </p>
-        </div>
+        ) : (
+          <Image
+            src="/images/logo-square.webp"
+            alt="Madison Public Market square logo with MSN PM text and a star icon in teal and orange"
+            fill
+            className="object-contain p-8"
+            sizes="300px"
+          />
+        )}
+      </div>
 
-        <div className="flex min-h-[52px] shrink-0 items-end justify-center">
+      <div className="flex h-[8.75rem] w-full flex-col items-center gap-3 overflow-hidden px-2">
+        <h2 className="font-[family-name:var(--font-display)] text-[2rem] leading-[0.9] text-mpm-text uppercase">
+          {title}
+        </h2>
+        <p className="min-h-6 text-style-body text-mpm-text">{detail}</p>
+      </div>
+
+      <div className="flex h-[52px] shrink-0 items-end justify-center">
+        {selectedMerchant ? (
           <ButtonLink href={getMerchantHref(selectedMerchant.slug)}>
             Learn More
           </ButtonLink>
-        </div>
+        ) : null}
       </div>
-    );
-  }
-
-  if (selectedStallId && stall) {
-    return (
-      <div
-        className={`${PANEL} text-mpm-text`}
-      >
-        <div className="flex size-[300px] shrink-0 items-center justify-center border-[10px] border-[#323232] bg-secondary/20">
-          <p className="font-[family-name:var(--font-display)] text-5xl uppercase">
-            {selectedStallId}
-          </p>
-        </div>
-
-        <div className="flex flex-col items-center gap-3 px-2">
-          <h2 className="font-[family-name:var(--font-display)] text-[2rem] leading-[0.9] uppercase">
-            {stall.kiosk ? "Kiosk Stall" : "Market Stall"} {selectedStallId}
-          </h2>
-          <p className="min-h-6 text-style-body text-mpm-text">
-            Merchant coming soon!
-          </p>
-        </div>
-
-        <div className="min-h-[52px] shrink-0" aria-hidden="true" />
-      </div>
-    );
-  }
-
-  return (
-    <div className={PANEL}>
-      <div className="relative size-[300px] shrink-0 border-[10px] border-[#323232] bg-secondary">
-        <Image
-          src="/images/logo-square.webp"
-          alt="Madison Public Market square logo with MSN PM text and a star icon in teal and orange"
-          fill
-          className="object-contain p-8"
-          sizes="300px"
-        />
-      </div>
-      <p className="max-w-[16rem] font-[family-name:var(--font-display)] text-[1.75rem] uppercase leading-none text-mpm-text">
-        Hover a stall to see the merchant.
-      </p>
     </div>
   );
 }
