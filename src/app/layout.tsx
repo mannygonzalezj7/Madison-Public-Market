@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Koulen, Lalezar, Roboto } from "next/font/google";
 import { GoogleAds } from "@/components/analytics/GoogleAds";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import { siteMeta } from "@/content/home";
 import {
   DEFAULT_OG_IMAGE,
@@ -94,6 +95,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <GoogleAds />
         <JsonLd data={buildOrganizationJsonLd()} />
         {children}
+        <ScrollToTop />
       </body>
     </html>
   );
