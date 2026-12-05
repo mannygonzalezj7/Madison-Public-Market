@@ -3,6 +3,10 @@
 import { AccentBar } from "@/components/ui/AccentBar";
 import { useMerchantsSelection } from "@/components/merchants/MerchantsSelectionProvider";
 import type { MerchantCategory } from "@/content/merchants";
+import {
+  SEARCH_QUERY_MAX_LENGTH,
+  sanitizeSearchQuery,
+} from "@/lib/sanitize-input";
 
 export function CategoryFilterSection() {
   const {
@@ -26,7 +30,14 @@ export function CategoryFilterSection() {
           <input
             type="search"
             value={searchQuery}
-            onChange={(event) => setSearchQuery(event.target.value)}
+            maxLength={SEARCH_QUERY_MAX_LENGTH}
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="search"
+            onChange={(event) =>
+              setSearchQuery(sanitizeSearchQuery(event.target.value))
+            }
             placeholder="Search..."
             className="w-full rounded-full border-none bg-[#d6d1c4] px-8 py-4 font-[family-name:var(--font-body)] text-xl text-mpm-text placeholder:text-mpm-text/80 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-primary"
           />

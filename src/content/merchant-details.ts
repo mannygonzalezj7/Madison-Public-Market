@@ -288,9 +288,9 @@ export const merchantDetails: Record<string, MerchantDetailContent> = {
     location: "320 Pearl Lane",
     website: "https://www.qbsid.com/",
     hours: [
-      "Wednesday - Friday: 5:00pm - 8:00pm",
+      "Wednesday - Friday: 11:00am - 8:00pm",
       "Saturday: 10:00am - 8:00pm",
-      "Sunday: 10:00am - 7:00pm",
+      "Sunday: 10:00am - 6:00pm",
     ],
     social: {
       instagram: "https://www.instagram.com/qbsmagneticjewelry/",

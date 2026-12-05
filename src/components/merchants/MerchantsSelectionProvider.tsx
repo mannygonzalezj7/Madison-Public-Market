@@ -9,13 +9,13 @@ import {
   type ReactNode,
 } from "react";
 import {
-  defaultMapMerchantSlug,
   getMerchantStallIds,
   merchantCategories,
   type Merchant,
   type MerchantCategory,
 } from "@/content/merchants";
 import { marketStalls } from "@/content/market-map";
+import { sanitizeSearchQuery } from "@/lib/sanitize-input";
 
 type MerchantsSelectionContextValue = {
   merchants: Merchant[];
@@ -65,23 +65,16 @@ export function MerchantsSelectionProvider({
     [merchants],
   );
 
-  const [selectedStallId, setSelectedStallId] = useState<string | null>(() => {
-    const merchant =
-      merchants.find((item) => item.slug === defaultMapMerchantSlug) ??
-      merchants[0] ??
-      null;
-    return merchant ? (getMerchantStallIds(merchant)[0] ?? null) : null;
-  });
-  const [selectedMerchantSlug, setSelectedMerchantSlug] = useState<string>(
-    () =>
-      merchants.some((item) => item.slug === defaultMapMerchantSlug)
-        ? defaultMapMerchantSlug
-        : (merchants[0]?.slug ?? ""),
-  );
+  const [selectedStallId, setSelectedStallId] = useState<string | null>(null);
+  const [selectedMerchantSlug, setSelectedMerchantSlug] = useState("");
   const [activeCategory, setActiveCategory] = useState<
     MerchantCategory | "all"
   >("all");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQueryState] = useState("");
+  const setSearchQuery = useCallback(
+    (query: string) => setSearchQueryState(sanitizeSearchQuery(query)),
+    [],
+  );
 
   const selectedMerchant = useMemo(() => {
     if (!selectedMerchantSlug) return null;

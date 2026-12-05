@@ -4,6 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { getMerchantHref, type Merchant } from "@/content/merchants";
+import {
+  SEARCH_QUERY_MAX_LENGTH,
+  sanitizeSearchQuery,
+} from "@/lib/sanitize-input";
 
 type DirectoryFilter = "all" | "food" | "retail";
 
@@ -58,7 +62,14 @@ export function MerchantsDirectorySection({
             <input
               type="search"
               value={search}
-              onChange={(event) => setSearch(event.target.value)}
+              maxLength={SEARCH_QUERY_MAX_LENGTH}
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
+              enterKeyHint="search"
+              onChange={(event) =>
+                setSearch(sanitizeSearchQuery(event.target.value))
+              }
               placeholder="Search merchants"
               className="h-full w-full border border-mpm-text/25 bg-white px-4 py-3 font-[family-name:var(--font-body)] text-lg text-mpm-text placeholder:text-mpm-text/50 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-primary"
             />

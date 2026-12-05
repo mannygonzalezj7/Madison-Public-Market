@@ -335,9 +335,9 @@ export const merchants: Merchant[] = [
     stallId: "320",
     location: "320",
     directoryHours: [
-      "Wednesday - Friday: 5:00pm - 8:00pm",
+      "Wednesday - Friday: 11:00am - 8:00pm",
       "Saturday: 10:00am - 8:00pm",
-      "Sunday: 10:00am - 5:00pm",
+      "Sunday: 10:00am - 6:00pm",
     ],
   },
   {
@@ -403,7 +403,4 @@ export const merchants: Merchant[] = [
     ],
   },
 ];
-
-/** Default merchant shown in map info panel (Figma prototype uses Cinn City Smash) */
-export const defaultMapMerchantSlug = "cinn-city-smash";
 

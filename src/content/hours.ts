@@ -123,9 +123,9 @@ export const hoursPage = {
           logo: "/images/merchants/qbs-magnetic-creations/logo-new-black.jpg",
           href: "/merchants/qbs-magnetic-creations",
           hours: [
-            "Wednesday - Friday: 5:00pm - 8:00pm",
+            "Wednesday - Friday: 11:00am - 8:00pm",
             "Saturday: 10:00am - 8:00pm",
-            "Sunday: 10:00am - 7:00pm",
+            "Sunday: 10:00am - 6:00pm",
           ],
         },
         {

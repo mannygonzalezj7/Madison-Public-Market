@@ -74,11 +74,18 @@ export function MerchantInfoPanel() {
   }
 
   return (
-    <div
-      className={`${PANEL} justify-center text-mpm-text`}
-    >
-      <p className="text-style-body">
-        Hover a stall on the map to view merchant details.
+    <div className={PANEL}>
+      <div className="relative size-[300px] shrink-0 border-[10px] border-[#323232] bg-secondary">
+        <Image
+          src="/images/logo-square.webp"
+          alt="Madison Public Market square logo with MSN PM text and a star icon in teal and orange"
+          fill
+          className="object-contain p-8"
+          sizes="300px"
+        />
+      </div>
+      <p className="max-w-[16rem] font-[family-name:var(--font-display)] text-[1.75rem] uppercase leading-none text-mpm-text">
+        Hover a stall to see the merchant.
       </p>
     </div>
   );

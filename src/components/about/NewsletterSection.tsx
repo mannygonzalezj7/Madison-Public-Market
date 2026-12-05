@@ -47,7 +47,9 @@ export function NewsletterSection({
               type="email"
               name="MERGE0"
               required
+              maxLength={254}
               autoComplete="email"
+              inputMode="email"
               placeholder="Enter Your Email"
               className="min-h-[56px] flex-1 border-[5px] border-accent bg-secondary px-4 text-left font-[family-name:var(--font-body)] text-base text-mpm-text outline-none placeholder:text-mpm-text/70"
             />
